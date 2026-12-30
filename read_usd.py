@@ -63,7 +63,7 @@ def material(prim, tc, double):
 
 def corner_vals(pv, tc, idx, fi, corner0):
     """Value of a primvar at each corner of face fi."""
-    v = pv.ComputeFlattened(tc); ip = pv.GetInterpolation()
+    v, ip = pv
     if v is None or len(v) == 0: return None
     L = lambda x: [float(q) for q in x] if hasattr(x, "__len__") else [float(x)]
     if ip == "faceVarying": return [L(v[corner0 + k]) for k in range(len(idx))]
@@ -83,9 +83,12 @@ def mesh_faces(prim, M, tc, cache_pts=None):
     for s in UsdShade.MaterialBindingAPI(prim).GetMaterialBindSubsets():
         for f in s.GetIndicesAttr().Get(tc) or []: per[f] = material(s.GetPrim(), tc, dbl)
     pvs = {p.GetPrimvarName(): p for p in UsdGeom.PrimvarsAPI(prim).FindPrimvarsWithInheritance() if p.HasValue()}
+    flat = {n: (p.ComputeFlattened(tc), p.GetInterpolation()) for n, p in pvs.items()}       # once for each mesh, since a real mesh has many faces
     uvn = [n for n, p in pvs.items() if str(p.GetTypeName()) in ('texCoord2f[]', 'float2[]')]
     uvn.sort(key=lambda n: (n != "st", n))
-    np_inv = np.linalg.inv(M[:3, :3]).T; out = []; c0 = 0
+    try: np_inv = np.linalg.inv(M[:3, :3]).T
+    except np.linalg.LinAlgError: np_inv = np.linalg.pinv(M[:3, :3]).T      # a part scaled to nothing
+    out = []; c0 = 0
     nv = me.GetNormalsAttr().Get(tc); ni = me.GetNormalsInterpolation()
     if "normals" in pvs: nv, ni = pvs["normals"].ComputeFlattened(tc), pvs["normals"].GetInterpolation()
     for fi, n in enumerate(cnt):
@@ -93,26 +96,26 @@ def mesh_faces(prim, M, tc, cache_pts=None):
         if fi in holes: c0 += n; continue
         mt = per.get(fi, whole); mt = dict(mt) if mt else None
         f = dict(p=[Pw[i].tolist() for i in idx], mat=mt, uv0=None, uv1=None, tuv=None, col=None, nrm=None)
-        for k, nme in enumerate(uvn[:2]): f[f"uv{k}"] = corner_vals(pvs[nme], tc, idx, fi, c0)
+        for k, nme in enumerate(uvn[:2]): f[f"uv{k}"] = corner_vals(flat[nme], tc, idx, fi, c0)
         tx = mt.pop("_tex", None) if mt else None
         if tx and tx[0] in pvs:
-            uv = corner_vals(pvs[tx[0]], tc, idx, fi, c0)
+            uv = corner_vals(flat[tx[0]], tc, idx, fi, c0)
             if tx[1]:
                 sc, ro, tr = tx[1]; c, s = math.cos(math.radians(ro)), math.sin(math.radians(ro))
                 uv = [[c * u * sc[0] - s * v * sc[1] + tr[0], s * u * sc[0] + c * v * sc[1] + tr[1]] for u, v in uv]
             f["tuv"] = uv
         cn = "displayColor" if "displayColor" in pvs else next((k for k, p in pvs.items() if "color" in str(p.GetTypeName())), None)
-        if cn: f["col"] = [v[:3] for v in corner_vals(pvs[cn], tc, idx, fi, c0)]
+        if cn: f["col"] = [v[:3] for v in corner_vals(flat[cn], tc, idx, fi, c0) or []] or None
         for k, p in pvs.items():
             if k not in uvn and k not in ("displayColor", "displayOpacity", "normals") and "skel" not in k:
-                try: f["attr_" + k.lower().lstrip("_")] = corner_vals(p, tc, idx, fi, c0)
+                try: f["attr_" + k.lower().lstrip("_")] = corner_vals(flat[k], tc, idx, fi, c0)
                 except (TypeError, IndexError): pass
         if nv:
             q = [nv[c0 + k] if ni == "faceVarying" else nv[fi] if ni == "uniform" else nv[i] for k, i in enumerate(idx)]
         else:                                   # no authored normals: take them from the winding
             a, b, c = (np.array(P[i]) for i in idx[:3]); q = [np.cross(b - a, c - a) * (-1 if left else 1)] * n
         if True:
-            q = [np_inv @ np.array(x, float) for x in q]; f["nrm"] = [(x / np.linalg.norm(x)).tolist() for x in q]
+            q = [np_inv @ np.array(x, float) for x in q]; f["nrm"] = [(x / max(np.linalg.norm(x), 1e-30)).tolist() for x in q]
         out.append(f); c0 += n
     return out
 

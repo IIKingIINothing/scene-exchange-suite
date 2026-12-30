@@ -1,4 +1,4 @@
-# Scene Exchange Suite (release candidate 0.2)
+# Scene Exchange Suite (release candidate 0.3)
 
 Small 3D scenes with answers known in advance, used to find out what a glTF or OpenUSD conversion loses, changes or keeps.
 
@@ -29,13 +29,23 @@ Two Blender versions take about 50 seconds on four cores. `--only name` runs par
 
 The plugins are free under the Apache 2.0 licence and are not part of this package. The script fetches and builds a fixed version. Only their glTF part is built. The FBX part needs Autodesk's own kit and is left off.
 
+### Public files
+
+    python real/fetch_polyhaven.py ph 40                   # CC0 models, picked at random with a fixed seed
+    python real/make_list.py ph KHRONOS_CLONE USDWG_CLONE list.csv
+    python real/run_real.py list.csv out_real --blender /path/to/blender --adobe adobe
+    python real/analyse.py out_real/real_facts.csv out_real
+    python real/causes.py out_causes --blender /path/to/blender --adobe adobe
+
+Clone [glTF-Sample-Assets](https://github.com/KhronosGroup/glTF-Sample-Assets) at `6927e3f7` and the [USD Working Group assets](https://github.com/usd-wg/assets) at `091bb5c6` for the same files. The full run takes about 18 minutes on four cores. The files themselves are not in this package. Each keeps its own licence, listed with its credit in `results/real_files.csv`.
+
 ## Files
 
-`cases_export.py` Blender scenes and expected values. `refs.py` hand written glTF and USD files. `read_gltf.py`, `read_usd.py`, `dump_blender.py` the three readers. `common.py` the comparison. `convert_adobe.py`, `build_adobe.sh` the second application. `findings.csv` every known loss, with its cause, public report and tested workaround. `results/` the run behind REPORT.md.
+`cases_export.py` Blender scenes and expected values. `refs.py` hand written glTF and USD files. `read_gltf.py`, `read_usd.py`, `dump_blender.py` the three readers. `common.py` the comparison. `convert_adobe.py`, `build_adobe.sh` the second application. `findings.csv` every known loss, with its cause, public report and tested workaround. `return_trips.py` faults that a return trip hides. `real/` the public files. `results/` the runs behind REPORT.md.
 
 ## Limits
 
-Two applications so far, both on Linux. Scenes are chosen to probe single features, so the counts say nothing about how often a loss happens in real work. Light strength in the file itself is not judged, only after a full round trip.
+Two applications so far, both on Linux. Scenes are chosen to probe single features, so their counts say nothing about how often a loss happens in real work. The public files give rates for three collections only. Light strength in the file itself is not judged, only after a full round trip.
 
 ## Licence
 
