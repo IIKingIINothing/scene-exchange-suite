@@ -1,0 +1,11 @@
+version,route,facts,preserved,changed,lost,announced,documented,format or app limit,undocumented,unexplained,not judged
+5.2.6,"Blender to gltf, full settings",98,86,5,7,1,5,3,3,0,2
+5.2.6,hand written gltf into Blender,46,44,2,0,0,1,0,1,0,0
+5.2.6,"Blender to usd, full settings",89,69,10,10,2,7,2,9,0,2
+5.2.6,hand written usd into Blender,52,42,9,1,0,2,1,7,0,0
+5.3.1,"Blender to gltf, full settings",98,82,5,11,5,5,3,3,0,2
+5.3.1,hand written gltf into Blender,46,44,2,0,0,1,0,1,0,0
+5.3.1,"Blender to usd, full settings",89,69,10,10,2,7,2,9,0,2
+5.3.1,hand written usd into Blender,52,42,9,1,0,2,1,7,0,0
+Adobe plugins 2026.12 (58ef483),hand written gltf to usd,46,31,9,6,6,0,0,9,0,0
+Adobe plugins 2026.12 (58ef483),hand written usd to gltf,52,39,6,7,0,2,1,10,0,0
