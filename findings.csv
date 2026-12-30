@@ -1,0 +1,64 @@
+case,format,side,class,what,public_report,workaround
+xf_shear_parent_inverse,gltf,export,documented,"Turned part parented with Keep Transform to a stretched parent changes shape. glTF nodes cannot hold the skew and no message is given",manual: Flatten Object Hierarchy,"Flatten Object Hierarchy (tested, exact)"
+xf_shear_parent_inverse,usd,import,format or app limit,"The file is exact in matrix mode, but a Blender object keeps only move, turn and scale, so the skew is dropped on import",,
+xf_centimetre_scene,gltf,export,undocumented,"Scene unit scale 0.01 is ignored, so 2 m arrives as 200 m",https://github.com/KhronosGroup/glTF-Blender-IO/issues/365,apply the scale before export
+xf_centimetre_scene,usd,export,undocumented,"Scene unit scale 0.01 is ignored, so 2 m arrives as 200 m",https://projects.blender.org/blender/blender/issues/100448,apply the scale before export
+geo_nodes_instances,usd,export,announced,"With instancing and animation both on, every scattered part is written twice at the same place. The console message names another cause",none found,turn off either option
+geo_shared_mesh_two_materials,gltf,export,format or app limit,"One mesh with two object materials becomes two meshes, because glTF stores the material on the mesh",,
+geo_shared_mesh_two_materials,usd,export,undocumented,"One mesh with two object materials becomes two full copies. Linked duplicates are not shared even with instancing on",none found,
+geo_hidden_object,gltf,export,documented,"An object switched off for viewport and render is exported as a visible part",manual: Limit to,"Renderable Objects (tested)"
+mat_factors,usd,export,format or app limit,"UsdPreviewSurface has no transmission input. Blender writes it as opacity",,
+mat_alpha,usd,export,undocumented,"Alpha 0.5 is written as opacity 1",https://projects.blender.org/blender/blender/issues/157832,
+mat_alpha_and_transmission,usd,export,undocumented,"Transmission replaces alpha in the opacity input",https://projects.blender.org/blender/blender/issues/157832,
+mat_texture_transform,usd,export,undocumented,"With a Mapping node, the texture reads a UV set called UVMap while the mesh carries it as st, so the texture has no coordinates",none found for this trigger; similar: https://projects.blender.org/blender/blender/issues/112407,"Rename UV Maps off (tested, exact)"
+mat_texture_two_uv_maps,usd,export,undocumented,"The same broken link appears when another UV map happens to be selected in the interface",none found for this trigger; similar: https://projects.blender.org/blender/blender/issues/112407,"Rename UV Maps off (tested, exact)"
+mat_texture_tint,usd,export,documented,"A colour multiplied over a texture is dropped",manual: only some nodes are converted,
+mat_constant_mix,usd,export,documented,"A mixed plain colour becomes the default grey",manual: only some nodes are converted,
+mat_roughness_math,usd,export,documented,"A computed roughness becomes the default 0.5",manual: only some nodes are converted,
+mat_procedural,gltf,export,format or app limit,"A checker node cannot be stored. The colour falls back to a constant with no message",,bake to an image
+mat_procedural,usd,export,documented,"A checker node cannot be stored. The colour falls back to a constant with no message",manual: only some nodes are converted,bake to an image
+mat_single_sided,usd,import,undocumented,"doubleSided false in the file is not read back",none found,
+u_preview_factors,usd,import,undocumented,"Opacity 0.5 becomes transmission 0.5 (glass), alpha stays 1; doubleSided false is not read",none found,
+cam_shift,gltf,export,format or app limit,"Lens shift has no place in a glTF camera and is dropped with no message",,
+cam_ortho,usd,export,documented,"Orthographic cameras are left out of the file",manual: only perspective cameras,
+light_area,gltf,export,announced,"Area light is left out, with a warning",manual,
+anim_fps_and_start,usd,import,undocumented,"The importer keeps the scene at 24 frames a second, so a 60 fps clip plays 2.5 times too slowly",none found for import; export side: https://projects.blender.org/blender/blender/issues/164371,set the scene frame rate by hand
+u_sixty_fps,usd,import,undocumented,"The importer keeps the scene at 24 frames a second, so a 60 fps clip plays 2.5 times too slowly",none found for import; export side: https://projects.blender.org/blender/blender/issues/164371,set the scene frame rate by hand
+anim_step_keys,gltf,export,documented,"A jump becomes a slide lasting one frame, because motion is sampled per frame",manual: Always Sample Animations,"Actions mode with sampling off (tested)"
+anim_step_keys,usd,export,undocumented,"A jump becomes a slide lasting one frame, because motion is sampled per frame",none found,
+anim_visibility,gltf,export,documented,"A part switched off during the clip stays visible",manual: other animated properties are ignored,
+anim_visibility,usd,export,undocumented,"A part switched off during the clip stays visible",none found,
+anim_material_color,usd,export,undocumented,"An animated colour is frozen at its first value",none found,
+anim_light_energy,usd,import,undocumented,"The file holds the animated brightness, and the importer keeps only the first value",none found,
+anim_modifier_deform,gltf,export,documented,"Motion made by a modifier is dropped",manual: other animated properties are ignored,
+clips_constrained,gltf,export,undocumented,"With several clips, parts held by a constraint stand still, even with Bake All Objects Animations",https://github.com/KhronosGroup/glTF-Blender-IO/issues/2588,parent the part
+data_names,usd,export,format or app limit,"USD names cannot hold a dot or a space. Blender keeps the original in a custom property and its own importer does not use it",,
+g_cubic_spline,gltf,import,undocumented,"Cubic curve tangents are replaced by automatic ones, so the path between keys changes",https://github.com/KhronosGroup/glTF-Blender-IO/pull/2830,
+g_hidden_node,gltf,import,documented,"KHR_node_visibility is not read, so a hidden node appears",manual: not in the list of extensions,
+u_sheared_matrix,usd,import,format or app limit,"A Blender object cannot hold a skewed matrix. The skew is dropped with no message",,
+u_reset_stack,usd,import,undocumented,"resetXformStack is ignored, so the part moves with its parent",https://projects.blender.org/blender/blender/issues/165615,
+u_visibility_animated,usd,import,undocumented,"Animated visibility is ignored",none found,
+u_faceted,usd,import,undocumented,"A polygon mesh with no normals comes in smooth. USD says it must look faceted",none found,Shade Flat
+u_camera_ortho,usd,import,undocumented,"An orthographic camera comes in ten times too wide. The aperture is in tenths of a unit",none found,divide by 10
+u_names,usd,import,documented,"The object takes the mesh's name and the parent's name is lost",manual: Merge parent transform,"Merge parent transform off (tested)"
+g_sparse_positions,gltf,adobe,undocumented,"Sparse accessor edits are ignored, so the moved point stays where it was",,
+g_gpu_instancing,gltf,adobe,announced,"EXT_mesh_gpu_instancing is not read, so one copy arrives where three belong. The console names it and the README lists it",README: EXT_mesh_gpu_instancing not supported,
+g_camera_ortho,gltf,adobe,undocumented,"xmag is half the width in glTF and is passed on as the full width, so the view is half as wide",,
+g_cubic_spline,gltf,adobe,announced,"Cubic spline animation is rejected and the part stands still. The console says so",,
+g_step,gltf,adobe,undocumented,"Stepped keys become ordinary USD samples, which are blended, so a jump becomes a slide",,
+g_morph,gltf,adobe,announced,"Blend shapes are not supported. The console names the animation",README: Mesh blend shapes not supported,
+g_hidden_node,gltf,adobe,announced,"KHR_node_visibility is not read, so the hidden part is shown. The console names it",,
+g_pointer_color,gltf,adobe,announced,"KHR_animation_pointer is not read, so the colour stands still. The console names it",README: KHR_animation_pointer not supported,
+g_second_scene,gltf,adobe,undocumented,"The parts of every scene are imported together, though the file names one scene to show",,
+g_extras,gltf,adobe,undocumented,"Custom properties (extras) are dropped",,
+u_reset_stack,usd,adobe,undocumented,"!resetXformStack! is ignored, so the parent's move is added",,
+u_point_instancer,usd,adobe,undocumented,"The prototype is drawn as an extra copy and a switched off point is still written. The source counts all points while the transform list holds only the visible ones",,
+u_visibility_animated,usd,adobe,documented,"Animated visibility is dropped. glTF needs KHR_animation_pointer for it, which the README lists as not supported",README: KHR_animation_pointer not supported,
+u_proxy_purpose,usd,adobe,undocumented,"The proxy stand in is written as a normal visible part",,
+u_sixty_fps,usd,adobe,undocumented,"Object animation times are written as frame numbers where glTF wants seconds, so one second lasts sixty. Skeleton animation is converted in the same source file",,set timeCodesPerSecond to 1 and retime the keys first
+u_layer_offset,usd,adobe,undocumented,"Same cause as u_sixty_fps: frame numbers are written as seconds",,set timeCodesPerSecond to 1 and retime the keys first
+u_animated_points,usd,adobe,documented,"Animated points need blend shapes in glTF, which the README lists as not supported",README: Mesh blend shapes not supported,
+u_cube,usd,adobe,undocumented,"A Cube is written as an empty node with no message",,turn basic shapes into meshes first
+u_camera,usd,adobe,format or app limit,"glTF cameras have no lens shift",,
+u_camera_ortho,usd,adobe,undocumented,"The full width is written as xmag, which is half the width in glTF, so the view is twice as wide",,
+u_custom_data,usd,adobe,undocumented,"Custom properties are dropped",,
