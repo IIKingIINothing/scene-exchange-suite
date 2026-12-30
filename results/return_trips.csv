@@ -1,0 +1,290 @@
+application,start,case,what,middle,back
+Adobe plugins,gltf,g_stretched_parent,points:Part,preserved,preserved
+Adobe plugins,gltf,g_sparse_positions,points:Part,changed,changed
+Adobe plugins,gltf,g_uv_normalized,corner:uv0,preserved,preserved
+Adobe plugins,gltf,g_vertex_color,corner:col,preserved,preserved
+Adobe plugins,gltf,g_texture_second_uv,material:base_tex,preserved,preserved
+Adobe plugins,gltf,g_texture_second_uv,material:base,preserved,preserved
+Adobe plugins,gltf,g_texture_second_uv,corner:tuv,preserved,preserved
+Adobe plugins,gltf,g_material_factors,material:base,preserved,preserved
+Adobe plugins,gltf,g_material_factors,material:alpha,preserved,preserved
+Adobe plugins,gltf,g_material_factors,material:metallic,preserved,preserved
+Adobe plugins,gltf,g_material_factors,material:roughness,preserved,preserved
+Adobe plugins,gltf,g_material_factors,material:ior,preserved,preserved
+Adobe plugins,gltf,g_material_factors,material:transmission,preserved,preserved
+Adobe plugins,gltf,g_material_factors,material:coat,preserved,preserved
+Adobe plugins,gltf,g_material_factors,material:coat_rough,preserved,preserved
+Adobe plugins,gltf,g_material_factors,material:emission,preserved,preserved
+Adobe plugins,gltf,g_material_factors,material:double_sided,preserved,preserved
+Adobe plugins,gltf,g_gpu_instancing,points:,changed,changed
+Adobe plugins,gltf,g_gpu_instancing,sharing:,preserved,preserved
+Adobe plugins,gltf,g_gpu_instancing,placements:,changed,changed
+Adobe plugins,gltf,g_shared_mesh,sharing:,preserved,preserved
+Adobe plugins,gltf,g_shared_mesh,placements:,preserved,preserved
+Adobe plugins,gltf,g_camera,camera:vfov,preserved,preserved
+Adobe plugins,gltf,g_camera,camera:pos,preserved,preserved
+Adobe plugins,gltf,g_camera,camera:forward,preserved,preserved
+Adobe plugins,gltf,g_camera,camera:near,preserved,preserved
+Adobe plugins,gltf,g_camera,camera:far,preserved,preserved
+Adobe plugins,gltf,g_camera_ortho,camera:type,preserved,preserved
+Adobe plugins,gltf,g_camera_ortho,camera:width,changed,preserved
+Adobe plugins,gltf,g_camera_ortho,camera:height,changed,preserved
+Adobe plugins,gltf,g_spot,light:type,preserved,preserved
+Adobe plugins,gltf,g_spot,light:outer,preserved,preserved
+Adobe plugins,gltf,g_spot,light:dir,preserved,preserved
+Adobe plugins,gltf,g_spot,light:color,preserved,preserved
+Adobe plugins,gltf,g_cubic_spline,motion:Part,lost,lost
+Adobe plugins,gltf,g_step,motion:Part,changed,changed
+Adobe plugins,gltf,g_keys_between_frames,motion:Part,preserved,preserved
+Adobe plugins,gltf,g_morph,motion:Part,lost,lost
+Adobe plugins,gltf,g_hidden_node,visible:Spare,changed,changed
+Adobe plugins,gltf,g_hidden_node,visible:Part,preserved,preserved
+Adobe plugins,gltf,g_pointer_color,motion_value:base,lost,lost
+Adobe plugins,gltf,g_second_scene,placements:,changed,changed
+Adobe plugins,gltf,g_second_scene,points:,changed,changed
+Adobe plugins,gltf,g_extras,prop:count,lost,lost
+Adobe plugins,gltf,g_extras,prop:wood,lost,lost
+Adobe plugins,gltf,g_extras,prop:grid,lost,lost
+Adobe plugins,usd,u_centimetre_y_up,points:Part,preserved,preserved
+Adobe plugins,usd,u_pivot,points:Part,preserved,preserved
+Adobe plugins,usd,u_sheared_matrix,points:Part,preserved,preserved
+Adobe plugins,usd,u_reset_stack,points:Part,changed,changed
+Adobe plugins,usd,u_reference,points:Part,preserved,preserved
+Adobe plugins,usd,u_payload,points:Part,preserved,preserved
+Adobe plugins,usd,u_variant,points:Part,preserved,preserved
+Adobe plugins,usd,u_instanceable,points:,preserved,preserved
+Adobe plugins,usd,u_instanceable,sharing:,preserved,preserved
+Adobe plugins,usd,u_instanceable,placements:,preserved,preserved
+Adobe plugins,usd,u_point_instancer,points:,changed,changed
+Adobe plugins,usd,u_point_instancer,sharing:,preserved,preserved
+Adobe plugins,usd,u_point_instancer,placements:,changed,changed
+Adobe plugins,usd,u_hidden,visible:Spare,preserved,preserved
+Adobe plugins,usd,u_hidden,visible:Part,preserved,preserved
+Adobe plugins,usd,u_visibility_animated,visible:Part,lost,lost
+Adobe plugins,usd,u_proxy_purpose,visible:Stand,changed,changed
+Adobe plugins,usd,u_proxy_purpose,visible:Part,preserved,preserved
+Adobe plugins,usd,u_sixty_fps,motion:Part,changed,changed
+Adobe plugins,usd,u_layer_offset,motion:Part,lost,lost
+Adobe plugins,usd,u_animated_points,motion:Part,lost,lost
+Adobe plugins,usd,u_material_on_parent,material:base,preserved,preserved
+Adobe plugins,usd,u_material_stronger,material:base,preserved,preserved
+Adobe plugins,usd,u_face_subsets,material:base,preserved,preserved
+Adobe plugins,usd,u_face_subsets,material:base,preserved,preserved
+Adobe plugins,usd,u_preview_factors,material:base,preserved,preserved
+Adobe plugins,usd,u_preview_factors,material:alpha,preserved,preserved
+Adobe plugins,usd,u_preview_factors,material:metallic,preserved,preserved
+Adobe plugins,usd,u_preview_factors,material:roughness,preserved,preserved
+Adobe plugins,usd,u_preview_factors,material:ior,preserved,preserved
+Adobe plugins,usd,u_preview_factors,material:coat,preserved,preserved
+Adobe plugins,usd,u_preview_factors,material:coat_rough,preserved,preserved
+Adobe plugins,usd,u_preview_factors,material:emission,preserved,preserved
+Adobe plugins,usd,u_preview_factors,material:double_sided,preserved,preserved
+Adobe plugins,usd,u_texture_transform,material:base_tex,preserved,preserved
+Adobe plugins,usd,u_texture_transform,material:base,preserved,preserved
+Adobe plugins,usd,u_texture_transform,corner:tuv,preserved,preserved
+Adobe plugins,usd,u_left_handed,corner:nrm,preserved,preserved
+Adobe plugins,usd,u_faceted,corner:nrm,preserved,preserved
+Adobe plugins,usd,u_display_color,corner:col,preserved,preserved
+Adobe plugins,usd,u_cube,points:Box,lost,lost
+Adobe plugins,usd,u_camera,camera:hfov,preserved,preserved
+Adobe plugins,usd,u_camera,camera:pos,preserved,preserved
+Adobe plugins,usd,u_camera,camera:near,preserved,preserved
+Adobe plugins,usd,u_camera,camera:far,preserved,preserved
+Adobe plugins,usd,u_camera,camera:shift,lost,changed
+Adobe plugins,usd,u_camera_ortho,camera:type,preserved,preserved
+Adobe plugins,usd,u_camera_ortho,camera:width,changed,preserved
+Adobe plugins,usd,u_custom_data,prop:count,lost,lost
+Adobe plugins,usd,u_custom_data,prop:wood,lost,lost
+Adobe plugins,usd,u_names,name:,preserved,preserved
+Adobe plugins,usd,u_names,name:,preserved,preserved
+Blender 5.2.6,blend to gltf,xf_shear_chain,points:Part,preserved,preserved
+Blender 5.2.6,blend to usd,xf_shear_chain,points:Part,preserved,preserved
+Blender 5.2.6,blend to gltf,xf_shear_parent_inverse,points:Part,changed,changed
+Blender 5.2.6,blend to usd,xf_shear_parent_inverse,points:Part,preserved,changed
+Blender 5.2.6,blend to gltf,xf_mirror,points:Part,preserved,preserved
+Blender 5.2.6,blend to usd,xf_mirror,points:Part,preserved,preserved
+Blender 5.2.6,blend to gltf,xf_delta,points:Part,preserved,preserved
+Blender 5.2.6,blend to usd,xf_delta,points:Part,preserved,preserved
+Blender 5.2.6,blend to gltf,xf_axis_angle,points:Part,preserved,preserved
+Blender 5.2.6,blend to usd,xf_axis_angle,points:Part,preserved,preserved
+Blender 5.2.6,blend to gltf,xf_centimetre_scene,points:Part,changed,changed
+Blender 5.2.6,blend to usd,xf_centimetre_scene,points:Part,changed,changed
+Blender 5.2.6,blend to gltf,geo_two_uv,corner:uv0,preserved,preserved
+Blender 5.2.6,blend to gltf,geo_two_uv,corner:uv1,preserved,preserved
+Blender 5.2.6,blend to usd,geo_two_uv,corner:uv0,preserved,preserved
+Blender 5.2.6,blend to usd,geo_two_uv,corner:uv1,preserved,preserved
+Blender 5.2.6,blend to gltf,geo_attributes,corner:col,preserved,preserved
+Blender 5.2.6,blend to gltf,geo_attributes,corner:attr_wear,preserved,preserved
+Blender 5.2.6,blend to usd,geo_attributes,corner:col,preserved,preserved
+Blender 5.2.6,blend to usd,geo_attributes,corner:attr_wear,preserved,preserved
+Blender 5.2.6,blend to gltf,geo_array_modifier,points:Part,preserved,preserved
+Blender 5.2.6,blend to usd,geo_array_modifier,points:Part,preserved,preserved
+Blender 5.2.6,blend to gltf,geo_nodes_instances,points:,preserved,preserved
+Blender 5.2.6,blend to gltf,geo_nodes_instances,sharing:,preserved,preserved
+Blender 5.2.6,blend to gltf,geo_nodes_instances,placements:,preserved,preserved
+Blender 5.2.6,blend to usd,geo_nodes_instances,points:,preserved,preserved
+Blender 5.2.6,blend to usd,geo_nodes_instances,sharing:,lost,lost
+Blender 5.2.6,blend to usd,geo_nodes_instances,placements:,changed,changed
+Blender 5.2.6,blend to gltf,geo_nested_collections,points:Part,preserved,preserved
+Blender 5.2.6,blend to gltf,geo_nested_collections,sharing:Part,preserved,preserved
+Blender 5.2.6,blend to gltf,geo_nested_collections,placements:Part,preserved,preserved
+Blender 5.2.6,blend to usd,geo_nested_collections,points:Part,preserved,preserved
+Blender 5.2.6,blend to usd,geo_nested_collections,sharing:Part,preserved,preserved
+Blender 5.2.6,blend to usd,geo_nested_collections,placements:Part,preserved,preserved
+Blender 5.2.6,blend to gltf,geo_shared_mesh_two_materials,sharing:,lost,lost
+Blender 5.2.6,blend to gltf,geo_shared_mesh_two_materials,material:base,preserved,preserved
+Blender 5.2.6,blend to gltf,geo_shared_mesh_two_materials,material:base,preserved,preserved
+Blender 5.2.6,blend to usd,geo_shared_mesh_two_materials,sharing:,lost,lost
+Blender 5.2.6,blend to usd,geo_shared_mesh_two_materials,material:base,preserved,preserved
+Blender 5.2.6,blend to usd,geo_shared_mesh_two_materials,material:base,preserved,preserved
+Blender 5.2.6,blend to gltf,geo_face_materials,material:base,preserved,preserved
+Blender 5.2.6,blend to gltf,geo_face_materials,material:base,preserved,preserved
+Blender 5.2.6,blend to usd,geo_face_materials,material:base,preserved,preserved
+Blender 5.2.6,blend to usd,geo_face_materials,material:base,preserved,preserved
+Blender 5.2.6,blend to gltf,geo_curve,points:Rail,preserved,preserved
+Blender 5.2.6,blend to gltf,geo_hidden_object,visible:Spare,changed,changed
+Blender 5.2.6,blend to gltf,geo_hidden_object,visible:Part,preserved,preserved
+Blender 5.2.6,blend to usd,geo_hidden_object,visible:Spare,preserved,preserved
+Blender 5.2.6,blend to usd,geo_hidden_object,visible:Part,preserved,preserved
+Blender 5.2.6,blend to gltf,mat_factors,material:base,preserved,preserved
+Blender 5.2.6,blend to gltf,mat_factors,material:metallic,preserved,preserved
+Blender 5.2.6,blend to gltf,mat_factors,material:roughness,preserved,preserved
+Blender 5.2.6,blend to gltf,mat_factors,material:ior,preserved,preserved
+Blender 5.2.6,blend to gltf,mat_factors,material:transmission,preserved,preserved
+Blender 5.2.6,blend to gltf,mat_factors,material:coat,preserved,preserved
+Blender 5.2.6,blend to gltf,mat_factors,material:coat_rough,preserved,preserved
+Blender 5.2.6,blend to gltf,mat_factors,material:emission,preserved,preserved
+Blender 5.2.6,blend to usd,mat_factors,material:base,preserved,preserved
+Blender 5.2.6,blend to usd,mat_factors,material:metallic,preserved,preserved
+Blender 5.2.6,blend to usd,mat_factors,material:roughness,preserved,preserved
+Blender 5.2.6,blend to usd,mat_factors,material:ior,preserved,preserved
+Blender 5.2.6,blend to usd,mat_factors,material:transmission,lost,preserved
+Blender 5.2.6,blend to usd,mat_factors,material:coat,preserved,preserved
+Blender 5.2.6,blend to usd,mat_factors,material:coat_rough,preserved,preserved
+Blender 5.2.6,blend to usd,mat_factors,material:emission,preserved,preserved
+Blender 5.2.6,blend to gltf,mat_alpha,material:alpha,preserved,preserved
+Blender 5.2.6,blend to usd,mat_alpha,material:alpha,changed,changed
+Blender 5.2.6,blend to gltf,mat_alpha_and_transmission,material:alpha,preserved,preserved
+Blender 5.2.6,blend to usd,mat_alpha_and_transmission,material:alpha,changed,changed
+Blender 5.2.6,blend to gltf,mat_texture_transform,material:base_tex,preserved,preserved
+Blender 5.2.6,blend to gltf,mat_texture_transform,corner:tuv,preserved,preserved
+Blender 5.2.6,blend to usd,mat_texture_transform,material:base_tex,preserved,preserved
+Blender 5.2.6,blend to usd,mat_texture_transform,corner:tuv,lost,lost
+Blender 5.2.6,blend to gltf,mat_texture_two_uv_maps,material:base_tex,preserved,preserved
+Blender 5.2.6,blend to gltf,mat_texture_two_uv_maps,corner:tuv,preserved,preserved
+Blender 5.2.6,blend to usd,mat_texture_two_uv_maps,material:base_tex,preserved,preserved
+Blender 5.2.6,blend to usd,mat_texture_two_uv_maps,corner:tuv,lost,lost
+Blender 5.2.6,blend to gltf,mat_texture_tint,material:base_tex,preserved,preserved
+Blender 5.2.6,blend to gltf,mat_texture_tint,material:base,preserved,preserved
+Blender 5.2.6,blend to usd,mat_texture_tint,material:base_tex,preserved,preserved
+Blender 5.2.6,blend to usd,mat_texture_tint,material:base,changed,changed
+Blender 5.2.6,blend to gltf,mat_constant_mix,material:base,preserved,preserved
+Blender 5.2.6,blend to usd,mat_constant_mix,material:base,changed,changed
+Blender 5.2.6,blend to gltf,mat_roughness_math,material:roughness,preserved,preserved
+Blender 5.2.6,blend to usd,mat_roughness_math,material:roughness,changed,changed
+Blender 5.2.6,blend to gltf,mat_procedural,material:base_tex,changed,changed
+Blender 5.2.6,blend to usd,mat_procedural,material:base_tex,changed,changed
+Blender 5.2.6,blend to gltf,mat_single_sided,material:double_sided,preserved,preserved
+Blender 5.2.6,blend to usd,mat_single_sided,material:double_sided,preserved,changed
+Blender 5.2.6,blend to gltf,cam_landscape,camera:hfov,preserved,preserved
+Blender 5.2.6,blend to gltf,cam_landscape,camera:vfov,preserved,preserved
+Blender 5.2.6,blend to gltf,cam_landscape,camera:pos,preserved,preserved
+Blender 5.2.6,blend to gltf,cam_landscape,camera:near,preserved,preserved
+Blender 5.2.6,blend to gltf,cam_landscape,camera:far,preserved,preserved
+Blender 5.2.6,blend to usd,cam_landscape,camera:hfov,preserved,preserved
+Blender 5.2.6,blend to usd,cam_landscape,camera:vfov,preserved,preserved
+Blender 5.2.6,blend to usd,cam_landscape,camera:pos,preserved,preserved
+Blender 5.2.6,blend to usd,cam_landscape,camera:near,preserved,preserved
+Blender 5.2.6,blend to usd,cam_landscape,camera:far,preserved,preserved
+Blender 5.2.6,blend to gltf,cam_portrait,camera:vfov,preserved,preserved
+Blender 5.2.6,blend to gltf,cam_portrait,camera:hfov,preserved,preserved
+Blender 5.2.6,blend to usd,cam_portrait,camera:vfov,preserved,preserved
+Blender 5.2.6,blend to usd,cam_portrait,camera:hfov,preserved,preserved
+Blender 5.2.6,blend to gltf,cam_shift,camera:shift,lost,changed
+Blender 5.2.6,blend to usd,cam_shift,camera:shift,preserved,preserved
+Blender 5.2.6,blend to gltf,cam_ortho,camera:type,preserved,preserved
+Blender 5.2.6,blend to gltf,cam_ortho,camera:width,preserved,preserved
+Blender 5.2.6,blend to gltf,cam_ortho,camera:height,preserved,preserved
+Blender 5.2.6,blend to usd,cam_ortho,camera:type,lost,lost
+Blender 5.2.6,blend to usd,cam_ortho,camera:width,lost,lost
+Blender 5.2.6,blend to usd,cam_ortho,camera:height,lost,lost
+Blender 5.2.6,blend to gltf,light_spot,light:type,preserved,preserved
+Blender 5.2.6,blend to gltf,light_spot,light:outer,preserved,preserved
+Blender 5.2.6,blend to gltf,light_spot,light:dir,preserved,preserved
+Blender 5.2.6,blend to gltf,light_spot,light:color,preserved,preserved
+Blender 5.2.6,blend to usd,light_spot,light:type,preserved,preserved
+Blender 5.2.6,blend to usd,light_spot,light:outer,preserved,preserved
+Blender 5.2.6,blend to usd,light_spot,light:dir,preserved,preserved
+Blender 5.2.6,blend to usd,light_spot,light:color,preserved,preserved
+Blender 5.2.6,blend to gltf,light_area,light:pos,lost,lost
+Blender 5.2.6,blend to usd,light_area,light:pos,preserved,preserved
+Blender 5.2.6,blend to gltf,light_point,light:type,preserved,preserved
+Blender 5.2.6,blend to gltf,light_point,light:pos,preserved,preserved
+Blender 5.2.6,blend to gltf,light_point,light:strength,unresolved,preserved
+Blender 5.2.6,blend to usd,light_point,light:type,preserved,preserved
+Blender 5.2.6,blend to usd,light_point,light:pos,preserved,preserved
+Blender 5.2.6,blend to usd,light_point,light:strength,unresolved,preserved
+Blender 5.2.6,blend to gltf,anim_keyed,motion:Part,preserved,preserved
+Blender 5.2.6,blend to usd,anim_keyed,motion:Part,preserved,preserved
+Blender 5.2.6,blend to gltf,anim_fps_and_start,motion:Part,preserved,preserved
+Blender 5.2.6,blend to usd,anim_fps_and_start,motion:Part,preserved,changed
+Blender 5.2.6,blend to gltf,anim_step_keys,motion:Part,changed,changed
+Blender 5.2.6,blend to usd,anim_step_keys,motion:Part,changed,changed
+Blender 5.2.6,blend to gltf,anim_child_of,motion:Door,preserved,preserved
+Blender 5.2.6,blend to gltf,anim_child_of,motion:Pull,preserved,preserved
+Blender 5.2.6,blend to usd,anim_child_of,motion:Door,preserved,preserved
+Blender 5.2.6,blend to usd,anim_child_of,motion:Pull,preserved,preserved
+Blender 5.2.6,blend to gltf,anim_copy_location,motion:Pull,preserved,preserved
+Blender 5.2.6,blend to usd,anim_copy_location,motion:Pull,preserved,preserved
+Blender 5.2.6,blend to gltf,anim_driver,motion:Part,preserved,preserved
+Blender 5.2.6,blend to gltf,anim_driver,motion:Slave,preserved,preserved
+Blender 5.2.6,blend to usd,anim_driver,motion:Part,preserved,preserved
+Blender 5.2.6,blend to usd,anim_driver,motion:Slave,preserved,preserved
+Blender 5.2.6,blend to gltf,anim_custom_property_driver,motion:Part,preserved,preserved
+Blender 5.2.6,blend to usd,anim_custom_property_driver,motion:Part,preserved,preserved
+Blender 5.2.6,blend to gltf,anim_parent_switch,motion:Part,preserved,preserved
+Blender 5.2.6,blend to usd,anim_parent_switch,motion:Part,preserved,preserved
+Blender 5.2.6,blend to gltf,anim_follow_path,motion:Part,preserved,preserved
+Blender 5.2.6,blend to usd,anim_follow_path,motion:Part,preserved,preserved
+Blender 5.2.6,blend to gltf,anim_visibility,visible:Part,lost,lost
+Blender 5.2.6,blend to usd,anim_visibility,visible:Part,lost,lost
+Blender 5.2.6,blend to gltf,anim_material_color,motion_value:base,preserved,preserved
+Blender 5.2.6,blend to usd,anim_material_color,motion_value:base,lost,lost
+Blender 5.2.6,blend to gltf,anim_camera_lens,motion_value:hfov,preserved,preserved
+Blender 5.2.6,blend to usd,anim_camera_lens,motion_value:hfov,preserved,preserved
+Blender 5.2.6,blend to gltf,anim_light_energy,motion_value:strength,unresolved,preserved
+Blender 5.2.6,blend to usd,anim_light_energy,motion_value:strength,unresolved,lost
+Blender 5.2.6,blend to gltf,anim_shape_key,motion:Part,preserved,preserved
+Blender 5.2.6,blend to usd,anim_shape_key,motion:Part,preserved,preserved
+Blender 5.2.6,blend to gltf,anim_modifier_deform,motion:Part,lost,lost
+Blender 5.2.6,blend to usd,anim_modifier_deform,motion:Part,preserved,preserved
+Blender 5.2.6,blend to gltf,anim_skin,motion:Part,preserved,preserved
+Blender 5.2.6,blend to usd,anim_skin,motion:Part,preserved,preserved
+Blender 5.2.6,blend to gltf,anim_bone_parent,motion:Part,preserved,preserved
+Blender 5.2.6,blend to usd,anim_bone_parent,motion:Part,preserved,preserved
+Blender 5.2.6,blend to gltf,clips_parented,motion:Door@Open,preserved,unresolved
+Blender 5.2.6,blend to gltf,clips_parented,motion:Pull@Open,preserved,unresolved
+Blender 5.2.6,blend to gltf,clips_parented,motion:Lid@Lift,preserved,unresolved
+Blender 5.2.6,blend to gltf,clips_parented,motion:Knob@Lift,preserved,unresolved
+Blender 5.2.6,blend to gltf,clips_constrained,motion:Door@Open,preserved,unresolved
+Blender 5.2.6,blend to gltf,clips_constrained,motion:Pull@Open,lost,unresolved
+Blender 5.2.6,blend to gltf,clips_constrained,motion:Lid@Lift,preserved,unresolved
+Blender 5.2.6,blend to gltf,clips_constrained,motion:Knob@Lift,lost,unresolved
+Blender 5.2.6,blend to gltf,ref_linked_library,points:Part,preserved,preserved
+Blender 5.2.6,blend to gltf,ref_linked_library,sharing:Part,preserved,preserved
+Blender 5.2.6,blend to usd,ref_linked_library,points:Part,preserved,preserved
+Blender 5.2.6,blend to usd,ref_linked_library,sharing:Part,preserved,preserved
+Blender 5.2.6,blend to gltf,data_custom_properties,prop:count,preserved,preserved
+Blender 5.2.6,blend to gltf,data_custom_properties,prop:gap,preserved,preserved
+Blender 5.2.6,blend to gltf,data_custom_properties,prop:wood,preserved,preserved
+Blender 5.2.6,blend to gltf,data_custom_properties,prop:grid,preserved,preserved
+Blender 5.2.6,blend to gltf,data_custom_properties,prop:fire_rated,preserved,preserved
+Blender 5.2.6,blend to usd,data_custom_properties,prop:count,preserved,preserved
+Blender 5.2.6,blend to usd,data_custom_properties,prop:gap,preserved,preserved
+Blender 5.2.6,blend to usd,data_custom_properties,prop:wood,preserved,preserved
+Blender 5.2.6,blend to usd,data_custom_properties,prop:grid,preserved,preserved
+Blender 5.2.6,blend to usd,data_custom_properties,prop:fire_rated,preserved,preserved
+Blender 5.2.6,blend to gltf,data_names,name:,preserved,preserved
+Blender 5.2.6,blend to gltf,data_names,name:,preserved,preserved
+Blender 5.2.6,blend to usd,data_names,name:,changed,changed
+Blender 5.2.6,blend to usd,data_names,name:,preserved,changed
