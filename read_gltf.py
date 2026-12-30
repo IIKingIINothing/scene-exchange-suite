@@ -27,7 +27,7 @@ class G:
     def _view(s, bv, off, dt, n, nc):
         v = s.j["bufferViews"][bv]; dt = np.dtype(dt); stride = v.get("byteStride") or dt.itemsize * nc
         b = s.bufs[v["buffer"]]; o = v.get("byteOffset", 0) + off
-        return np.array([np.frombuffer(b, dt, nc, o + i * stride) for i in range(n)]).reshape(n, nc)
+        return np.ndarray((n, nc), dt, b, o, (stride, dt.itemsize)).copy() if n else np.zeros((0, nc), dt)
 
     def acc(s, i):
         a = s.j["accessors"][i]; nc, dt = NC[a["type"]], CT[a["componentType"]]
@@ -40,6 +40,15 @@ class G:
         if a.get("normalized"):
             m = np.iinfo(np.dtype(dt)).max; r = np.maximum(r.astype(float) / m, -1)
         return r
+
+
+def inv(M):
+    """Inverse for normals. A part scaled to nothing has none, so take the nearest thing to one."""
+    try: return np.linalg.inv(M)
+    except np.linalg.LinAlgError: return np.linalg.pinv(M)
+
+
+def unit(N): return N / np.maximum(np.linalg.norm(N, axis=1), 1e-30)[:, None]
 
 
 def quat(q):
@@ -97,7 +106,7 @@ def material(g, i, extra):
              transmission=e.get("KHR_materials_transmission", {}).get("transmissionFactor", 0.0),
              coat=e.get("KHR_materials_clearcoat", {}).get("clearcoatFactor", 0.0),
              coat_rough=e.get("KHR_materials_clearcoat", {}).get("clearcoatRoughnessFactor", 0.0),
-             double_sided=m.get("doubleSided", False), base_tex=tex is not None)
+             double_sided=m.get("doubleSided", False), base_tex=tex is not None, unlit="KHR_materials_unlit" in e)
     if tex:
         x = tex.get("extensions", {}).get("KHR_texture_transform", {})
         r["_uv"] = (x.get("texCoord", tex.get("texCoord", 0)), x.get("offset", [0, 0]), x.get("rotation", 0.0), x.get("scale", [1, 1]))
@@ -160,23 +169,27 @@ def frame(g, t, anims):
             for M in Ms:
                 faces = []
                 for pr in me["primitives"]:
-                    if pr.get("mode", 4) != 4: continue
+                    if pr.get("mode", 4) not in (4, 5, 6): continue
                     at = pr["attributes"]; P = g.acc(at["POSITION"]).astype(float)
                     N = g.acc(at["NORMAL"]).astype(float) if "NORMAL" in at else None
                     if w is not None:
                         for q, tg in enumerate(pr.get("targets", [])):
                             if "POSITION" in tg: P = P + float(w[q]) * g.acc(tg["POSITION"])
+                            if "NORMAL" in tg and N is not None: N = N + float(w[q]) * g.acc(tg["NORMAL"])
                     if "skin" in n:
                         sk = j["skins"][n["skin"]]; J, Q = g.acc(at["JOINTS_0"]), g.acc(at["WEIGHTS_0"]).astype(float)
                         ib = g.acc(sk["inverseBindMatrices"]).reshape(-1, 4, 4).transpose(0, 2, 1) if "inverseBindMatrices" in sk else [np.eye(4)] * len(sk["joints"])
                         JM = np.array([W[q] @ b for q, b in zip(sk["joints"], ib)])
-                        Pw = np.array([(np.einsum("k,kij->ij", q, JM[jj]) @ [*p, 1])[:3] for p, jj, q in zip(P, J, Q)]); Nw = None
+                        B = np.einsum("vk,vkij->vij", Q, JM[J]); Pw = np.einsum("vij,vj->vi", B, np.c_[P, np.ones(len(P))])[:, :3]
+                        Nw = None if N is None else unit(np.einsum("vji,vj->vi", inv(B[:, :3, :3]), N))
                     else:
                         Pw = (M @ np.c_[P, np.ones(len(P))].T).T[:, :3]
                         Nw = None
                         if N is not None:
-                            Nw = (np.linalg.inv(M[:3, :3]).T @ N.T).T; Nw /= np.linalg.norm(Nw, axis=1)[:, None]
+                            Nw = unit(N @ inv(M[:3, :3]))
                     ix = g.acc(pr["indices"])[:, 0] if "indices" in pr else np.arange(len(P))
+                    if pr.get("mode", 4) == 5: ix = ix[[k for q in range(len(ix) - 2) for k in ((q, q + 1, q + 2) if q % 2 == 0 else (q, q + 2, q + 1))]]      # strip
+                    elif pr.get("mode", 4) == 6: ix = ix[[k for q in range(len(ix) - 2) for k in (q + 1, q + 2, 0)]]      # fan
                     mi = pr.get("material")
                     mt = material(g, mi, {k[2:]: x for k, x in ptr.items() if k[0] == "materials" and int(k[1]) == mi})
                     U = [uv_up(g.acc(at[f"TEXCOORD_{q}"])) if f"TEXCOORD_{q}" in at else None for q in (0, 1)]
@@ -194,10 +207,9 @@ def frame(g, t, anims):
                         for key, arr in (("uv0", U[0]), ("uv1", U[1]), ("tuv", tu), ("col", C)):
                             f[key] = [list(arr[x]) for x in q] if arr is not None else None
                         if Nw is not None: f["nrm"] = [Nw[x].tolist() for x in q]
-                        elif N is None and "skin" not in n:        # glTF 2.0: with no normals stored, a viewer must use flat ones
-                            fl = np.linalg.inv(M[:3, :3]).T @ np.cross(P[q[1]] - P[q[0]], P[q[2]] - P[q[0]]); ln = np.linalg.norm(fl)
+                        else:        # glTF 2.0: with no normals stored, a viewer must use flat ones
+                            fl = np.cross(Pw[q[1]] - Pw[q[0]], Pw[q[2]] - Pw[q[0]]) * (-1 if "skin" not in n and np.linalg.det(M[:3, :3]) < 0 else 1); ln = np.linalg.norm(fl)
                             f["nrm"] = [(fl / ln).tolist()] * 3 if ln else None
-                        else: f["nrm"] = None
                         for k, arr in cust.items(): f["attr_" + k] = [arr[x].tolist() for x in q]
                         faces.append(f)
                 out["objects"].append(dict(name=path[-1], path=path[:-1], data=n["mesh"], visible=v, faces=faces))

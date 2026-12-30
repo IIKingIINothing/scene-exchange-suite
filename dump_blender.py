@@ -11,6 +11,8 @@ def _const(sock, sub=None):
         return ([float(x) for x in v][:3] if hasattr(v, "__len__") else float(v)), None
     n = sock.links[0].from_node; o = sock.links[0].from_socket
     if n.type == "TEX_IMAGE": return [1.0, 1.0, 1.0], n
+    if n.type == "REROUTE": return _const(n.inputs[0])
+    if n.type == "VERTEX_COLOR" and o.name == "Color": return [1.0, 1.0, 1.0], None      # colours stored on the mesh are judged on their own
     if n.type == "RGB": return [float(x) for x in n.outputs[0].default_value][:3], None
     if n.type == "VALUE": return float(n.outputs[0].default_value), None
     if n.type == "SEPARATE_COLOR": v = _const(n.inputs[0]); return v if isinstance(v, str) else (1.0, v[1])
@@ -44,7 +46,7 @@ def material(ma):
         if k == "base": tex = None if isinstance(v, str) else v[1]
     e, st = _const(I["Emission Color"]), _const(I["Emission Strength"])
     r["emission"] = e if isinstance(e, str) else st if isinstance(st, str) else [x * st[0] for x in e[0]]
-    r["base_tex"] = tex is not None or (isinstance(r["base"], str) and "TEX_" in r["base"])
+    r["base_tex"] = True if tex is not None else ("TEX_" in r["base"] or None) if isinstance(r["base"], str) else False      # None: not known
     if tex is not None:
         uv, xf = None, None; s = tex.inputs["Vector"]
         while s.is_linked:
@@ -57,7 +59,7 @@ def material(ma):
             elif n.type in ("TEX_COORD", "REROUTE"):
                 if n.type == "TEX_COORD": break
                 s = n.inputs[0]
-            else: r["_uv"] = "unresolved"; break
+            else: r["_uv"] = "unresolved"; r["uv_unknown"] = True; break
         r.setdefault("_uv", (uv, xf))
     return r
 
@@ -89,7 +91,7 @@ def frame(sec, unit):
             if me is None: continue
             faces = []; P = np.array([v.co for v in me.vertices]); mats = {}
             rnd = [u for u in me.uv_layers if u.active_render][:1]; uvs = rnd + [u for u in me.uv_layers if not u.active_render]      # the one used for rendering first
-            Ni = np.linalg.inv(M[:3, :3]).T
+            Ni = (np.linalg.inv if abs(np.linalg.det(M[:3, :3])) > 0 else np.linalg.pinv)(M[:3, :3]).T
             for p in me.polygons:
                 li = list(p.loop_indices); idx = list(p.vertices)
                 sl = ob.material_slots[p.material_index].material if p.material_index < len(ob.material_slots) else None

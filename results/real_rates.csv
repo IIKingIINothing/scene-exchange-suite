@@ -1,0 +1,334 @@
+group,kind,route,aspect,files,affected,share,low95,high95,affected_no_message,affected_loss_not_named
+Khronos feature tests,gltf,Adobe plugins,ANY,91,17,0.187,0.12,0.279,9,10
+Khronos feature tests,gltf,Adobe plugins,cameras,5,1,0.2,0.036,0.624,1,1
+Khronos feature tests,gltf,Adobe plugins,lights,6,0,0.0,0,0.39,0,0
+Khronos feature tests,gltf,Adobe plugins,material alpha,75,0,0.0,0.0,0.049,0,0
+Khronos feature tests,gltf,Adobe plugins,material base,76,2,0.026,0.007,0.091,1,2
+Khronos feature tests,gltf,Adobe plugins,material emission,72,0,0.0,0,0.051,0,0
+Khronos feature tests,gltf,Adobe plugins,material metallic,66,0,0.0,0,0.055,0,0
+Khronos feature tests,gltf,Adobe plugins,material picture,76,0,0.0,0,0.048,0,0
+Khronos feature tests,gltf,Adobe plugins,material roughness,66,2,0.03,0.008,0.104,2,2
+Khronos feature tests,gltf,Adobe plugins,motion,11,5,0.455,0.213,0.72,2,2
+Khronos feature tests,gltf,Adobe plugins,normals,86,0,0.0,0,0.043,0,0
+Khronos feature tests,gltf,Adobe plugins,shape,89,10,0.112,0.062,0.195,5,5
+Khronos feature tests,gltf,Adobe plugins,texture coordinates,63,0,0.0,0,0.057,0,0
+Khronos feature tests,gltf,Adobe plugins,texture placement,53,1,0.019,0.003,0.099,0,1
+Khronos feature tests,gltf,Adobe plugins,vertex colours,6,0,0.0,0,0.39,0,0
+Khronos feature tests,gltf,Adobe plugins and back,ANY,91,19,0.209,0.138,0.303,10,16
+Khronos feature tests,gltf,Adobe plugins and back,cameras,5,0,0.0,0,0.434,0,0
+Khronos feature tests,gltf,Adobe plugins and back,file,3,3,1.0,0.439,1,0,3
+Khronos feature tests,gltf,Adobe plugins and back,lights,6,0,0.0,0,0.39,0,0
+Khronos feature tests,gltf,Adobe plugins and back,material alpha,74,0,0.0,0,0.049,0,0
+Khronos feature tests,gltf,Adobe plugins and back,material base,74,1,0.014,0.002,0.073,0,1
+Khronos feature tests,gltf,Adobe plugins and back,material emission,73,0,0.0,0,0.05,0,0
+Khronos feature tests,gltf,Adobe plugins and back,material metallic,73,0,0.0,0,0.05,0,0
+Khronos feature tests,gltf,Adobe plugins and back,material picture,74,1,0.014,0.002,0.073,0,1
+Khronos feature tests,gltf,Adobe plugins and back,material roughness,73,5,0.068,0.03,0.151,2,2
+Khronos feature tests,gltf,Adobe plugins and back,motion,11,5,0.455,0.213,0.72,5,5
+Khronos feature tests,gltf,Adobe plugins and back,normals,83,0,0.0,0,0.044,0,0
+Khronos feature tests,gltf,Adobe plugins and back,shape,86,8,0.093,0.048,0.173,6,8
+Khronos feature tests,gltf,Adobe plugins and back,texture coordinates,61,0,0.0,0,0.059,0,0
+Khronos feature tests,gltf,Adobe plugins and back,texture placement,51,1,0.02,0.003,0.103,0,0
+Khronos feature tests,gltf,Adobe plugins and back,vertex colours,5,0,0.0,0,0.434,0,0
+Khronos feature tests,gltf,Blender and back,ANY,91,10,0.11,0.061,0.191,10,10
+Khronos feature tests,gltf,Blender and back,cameras,5,1,0.2,0.036,0.624,1,1
+Khronos feature tests,gltf,Blender and back,lights,6,2,0.333,0.097,0.7,2,2
+Khronos feature tests,gltf,Blender and back,material alpha,75,0,0.0,0.0,0.049,0,0
+Khronos feature tests,gltf,Blender and back,material base,75,0,0.0,0.0,0.049,0,0
+Khronos feature tests,gltf,Blender and back,material emission,74,0,0.0,0,0.049,0,0
+Khronos feature tests,gltf,Blender and back,material metallic,74,0,0.0,0,0.049,0,0
+Khronos feature tests,gltf,Blender and back,material picture,75,0,0.0,0.0,0.049,0,0
+Khronos feature tests,gltf,Blender and back,material roughness,74,0,0.0,0,0.049,0,0
+Khronos feature tests,gltf,Blender and back,motion,11,5,0.455,0.213,0.72,5,5
+Khronos feature tests,gltf,Blender and back,normals,83,1,0.012,0.002,0.065,1,1
+Khronos feature tests,gltf,Blender and back,shape,89,5,0.056,0.024,0.125,5,5
+Khronos feature tests,gltf,Blender and back,texture coordinates,62,0,0.0,0,0.058,0,0
+Khronos feature tests,gltf,Blender and back,texture placement,52,0,0.0,0,0.069,0,0
+Khronos feature tests,gltf,Blender and back,vertex colours,6,0,0.0,0,0.39,0,0
+Khronos feature tests,gltf,Blender import,ANY,91,8,0.088,0.045,0.164,5,5
+Khronos feature tests,gltf,Blender import,cameras,5,1,0.2,0.036,0.624,0,0
+Khronos feature tests,gltf,Blender import,lights,6,2,0.333,0.097,0.7,0,0
+Khronos feature tests,gltf,Blender import,material alpha,73,0,0.0,0,0.05,0,0
+Khronos feature tests,gltf,Blender import,material base,74,0,0.0,0,0.049,0,0
+Khronos feature tests,gltf,Blender import,material emission,74,0,0.0,0,0.049,0,0
+Khronos feature tests,gltf,Blender import,material metallic,74,0,0.0,0,0.049,0,0
+Khronos feature tests,gltf,Blender import,material picture,74,0,0.0,0,0.049,0,0
+Khronos feature tests,gltf,Blender import,material roughness,74,0,0.0,0,0.049,0,0
+Khronos feature tests,gltf,Blender import,motion,11,4,0.364,0.152,0.646,3,3
+Khronos feature tests,gltf,Blender import,normals,83,1,0.012,0.002,0.065,1,1
+Khronos feature tests,gltf,Blender import,shape,89,4,0.045,0.018,0.11,1,1
+Khronos feature tests,gltf,Blender import,texture coordinates,62,0,0.0,0,0.058,0,0
+Khronos feature tests,gltf,Blender import,texture placement,51,0,0.0,0,0.07,0,0
+Khronos feature tests,gltf,Blender import,vertex colours,6,0,0.0,0,0.39,0,0
+Khronos objects,gltf,Adobe plugins,ANY,42,8,0.19,0.1,0.333,5,8
+Khronos objects,gltf,Adobe plugins,cameras,6,0,0.0,0,0.39,0,0
+Khronos objects,gltf,Adobe plugins,custom properties,2,2,1.0,0.342,1,1,2
+Khronos objects,gltf,Adobe plugins,lights,7,2,0.286,0.082,0.641,1,2
+Khronos objects,gltf,Adobe plugins,material alpha,42,4,0.095,0.038,0.221,4,4
+Khronos objects,gltf,Adobe plugins,material base,42,1,0.024,0.004,0.123,0,1
+Khronos objects,gltf,Adobe plugins,material emission,39,0,0.0,0,0.09,0,0
+Khronos objects,gltf,Adobe plugins,material metallic,26,0,0.0,0,0.129,0,0
+Khronos objects,gltf,Adobe plugins,material picture,42,0,0.0,0,0.084,0,0
+Khronos objects,gltf,Adobe plugins,material roughness,25,0,0.0,0,0.133,0,0
+Khronos objects,gltf,Adobe plugins,motion,5,0,0.0,0,0.434,0,0
+Khronos objects,gltf,Adobe plugins,normals,39,0,0.0,0,0.09,0,0
+Khronos objects,gltf,Adobe plugins,shape,42,0,0.0,0,0.084,0,0
+Khronos objects,gltf,Adobe plugins,texture coordinates,41,0,0.0,0,0.086,0,0
+Khronos objects,gltf,Adobe plugins,texture placement,39,0,0.0,0,0.09,0,0
+Khronos objects,gltf,Adobe plugins,vertex colours,4,0,0.0,0,0.49,0,0
+Khronos objects,gltf,Adobe plugins and back,ANY,42,4,0.095,0.038,0.221,2,4
+Khronos objects,gltf,Adobe plugins and back,cameras,6,0,0.0,0,0.39,0,0
+Khronos objects,gltf,Adobe plugins and back,custom properties,2,2,1.0,0.342,1,1,2
+Khronos objects,gltf,Adobe plugins and back,lights,7,2,0.286,0.082,0.641,1,2
+Khronos objects,gltf,Adobe plugins and back,material alpha,42,0,0.0,0,0.084,0,0
+Khronos objects,gltf,Adobe plugins and back,material base,42,0,0.0,0,0.084,0,0
+Khronos objects,gltf,Adobe plugins and back,material emission,42,0,0.0,0,0.084,0,0
+Khronos objects,gltf,Adobe plugins and back,material metallic,42,0,0.0,0,0.084,0,0
+Khronos objects,gltf,Adobe plugins and back,material picture,42,0,0.0,0,0.084,0,0
+Khronos objects,gltf,Adobe plugins and back,material roughness,42,0,0.0,0,0.084,0,0
+Khronos objects,gltf,Adobe plugins and back,motion,5,0,0.0,0,0.434,0,0
+Khronos objects,gltf,Adobe plugins and back,normals,39,0,0.0,0,0.09,0,0
+Khronos objects,gltf,Adobe plugins and back,shape,42,0,0.0,0,0.084,0,0
+Khronos objects,gltf,Adobe plugins and back,texture coordinates,41,0,0.0,0,0.086,0,0
+Khronos objects,gltf,Adobe plugins and back,texture placement,39,0,0.0,0,0.09,0,0
+Khronos objects,gltf,Adobe plugins and back,vertex colours,4,0,0.0,0,0.49,0,0
+Khronos objects,gltf,Blender and back,ANY,42,1,0.024,0.004,0.123,0,1
+Khronos objects,gltf,Blender and back,cameras,6,0,0.0,0,0.39,0,0
+Khronos objects,gltf,Blender and back,custom properties,2,0,0.0,0,0.658,0,0
+Khronos objects,gltf,Blender and back,lights,7,0,0.0,0,0.354,0,0
+Khronos objects,gltf,Blender and back,material alpha,42,0,0.0,0,0.084,0,0
+Khronos objects,gltf,Blender and back,material base,42,0,0.0,0,0.084,0,0
+Khronos objects,gltf,Blender and back,material emission,42,0,0.0,0,0.084,0,0
+Khronos objects,gltf,Blender and back,material metallic,42,0,0.0,0,0.084,0,0
+Khronos objects,gltf,Blender and back,material picture,42,0,0.0,0,0.084,0,0
+Khronos objects,gltf,Blender and back,material roughness,42,0,0.0,0,0.084,0,0
+Khronos objects,gltf,Blender and back,motion,5,1,0.2,0.036,0.624,0,1
+Khronos objects,gltf,Blender and back,normals,39,0,0.0,0,0.09,0,0
+Khronos objects,gltf,Blender and back,shape,42,0,0.0,0,0.084,0,0
+Khronos objects,gltf,Blender and back,texture coordinates,41,0,0.0,0,0.086,0,0
+Khronos objects,gltf,Blender and back,texture placement,39,0,0.0,0,0.09,0,0
+Khronos objects,gltf,Blender and back,vertex colours,4,0,0.0,0,0.49,0,0
+Khronos objects,gltf,Blender import,ANY,42,0,0.0,0,0.084,0,0
+Khronos objects,gltf,Blender import,cameras,6,0,0.0,0,0.39,0,0
+Khronos objects,gltf,Blender import,custom properties,2,0,0.0,0,0.658,0,0
+Khronos objects,gltf,Blender import,lights,7,0,0.0,0,0.354,0,0
+Khronos objects,gltf,Blender import,material alpha,42,0,0.0,0,0.084,0,0
+Khronos objects,gltf,Blender import,material base,42,0,0.0,0,0.084,0,0
+Khronos objects,gltf,Blender import,material emission,42,0,0.0,0,0.084,0,0
+Khronos objects,gltf,Blender import,material metallic,42,0,0.0,0,0.084,0,0
+Khronos objects,gltf,Blender import,material picture,42,0,0.0,0,0.084,0,0
+Khronos objects,gltf,Blender import,material roughness,42,0,0.0,0,0.084,0,0
+Khronos objects,gltf,Blender import,motion,5,0,0.0,0,0.434,0,0
+Khronos objects,gltf,Blender import,normals,39,0,0.0,0,0.09,0,0
+Khronos objects,gltf,Blender import,shape,42,0,0.0,0,0.084,0,0
+Khronos objects,gltf,Blender import,texture coordinates,41,0,0.0,0,0.086,0,0
+Khronos objects,gltf,Blender import,texture placement,39,0,0.0,0,0.09,0,0
+Khronos objects,gltf,Blender import,vertex colours,4,0,0.0,0,0.49,0,0
+Poly Haven,blend,Blender to gltf.default,ANY,37,17,0.459,0.31,0.616,6,17
+Poly Haven,blend,Blender to gltf.default,material alpha,35,0,0.0,0,0.099,0,0
+Poly Haven,blend,Blender to gltf.default,material base,35,0,0.0,0,0.099,0,0
+Poly Haven,blend,Blender to gltf.default,material emission,35,0,0.0,0,0.099,0,0
+Poly Haven,blend,Blender to gltf.default,material metallic,35,0,0.0,0,0.099,0,0
+Poly Haven,blend,Blender to gltf.default,material picture,35,0,0.0,0,0.099,0,0
+Poly Haven,blend,Blender to gltf.default,material roughness,35,0,0.0,0,0.099,0,0
+Poly Haven,blend,Blender to gltf.default,normals,34,10,0.294,0.168,0.462,2,10
+Poly Haven,blend,Blender to gltf.default,shape,37,7,0.189,0.095,0.342,4,7
+Poly Haven,blend,Blender to gltf.default,texture coordinates,36,0,0.0,0,0.096,0,0
+Poly Haven,blend,Blender to gltf.default,texture placement,34,0,0.0,0,0.102,0,0
+Poly Haven,blend,Blender to gltf.default,vertex colours,1,0,0.0,0,0.793,0,0
+Poly Haven,blend,Blender to gltf.full,ANY,37,4,0.108,0.043,0.247,1,4
+Poly Haven,blend,Blender to gltf.full,material alpha,36,0,0.0,0,0.096,0,0
+Poly Haven,blend,Blender to gltf.full,material base,36,0,0.0,0,0.096,0,0
+Poly Haven,blend,Blender to gltf.full,material emission,36,0,0.0,0,0.096,0,0
+Poly Haven,blend,Blender to gltf.full,material metallic,36,0,0.0,0,0.096,0,0
+Poly Haven,blend,Blender to gltf.full,material picture,36,0,0.0,0,0.096,0,0
+Poly Haven,blend,Blender to gltf.full,material roughness,36,0,0.0,0,0.096,0,0
+Poly Haven,blend,Blender to gltf.full,normals,35,0,0.0,0,0.099,0,0
+Poly Haven,blend,Blender to gltf.full,shape,37,4,0.108,0.043,0.247,1,4
+Poly Haven,blend,Blender to gltf.full,texture coordinates,37,0,0.0,0,0.094,0,0
+Poly Haven,blend,Blender to gltf.full,texture placement,35,0,0.0,0,0.099,0,0
+Poly Haven,blend,Blender to gltf.full,vertex colours,1,0,0.0,0,0.793,0,0
+Poly Haven,blend,Blender to usd.default,ANY,37,2,0.054,0.015,0.177,1,1
+Poly Haven,blend,Blender to usd.default,material alpha,36,0,0.0,0,0.096,0,0
+Poly Haven,blend,Blender to usd.default,material base,36,0,0.0,0,0.096,0,0
+Poly Haven,blend,Blender to usd.default,material emission,36,0,0.0,0,0.096,0,0
+Poly Haven,blend,Blender to usd.default,material metallic,16,0,0.0,0,0.194,0,0
+Poly Haven,blend,Blender to usd.default,material picture,36,0,0.0,0,0.096,0,0
+Poly Haven,blend,Blender to usd.default,material roughness,3,0,0.0,0,0.561,0,0
+Poly Haven,blend,Blender to usd.default,normals,35,0,0.0,0,0.099,0,0
+Poly Haven,blend,Blender to usd.default,shape,37,2,0.054,0.015,0.177,1,1
+Poly Haven,blend,Blender to usd.default,texture coordinates,37,0,0.0,0,0.094,0,0
+Poly Haven,blend,Blender to usd.default,texture placement,35,0,0.0,0,0.099,0,0
+Poly Haven,blend,Blender to usd.default,vertex colours,1,0,0.0,0,0.793,0,0
+Poly Haven,blend,Blender to usd.full,ANY,37,1,0.027,0.005,0.138,0,0
+Poly Haven,blend,Blender to usd.full,material alpha,36,0,0.0,0,0.096,0,0
+Poly Haven,blend,Blender to usd.full,material base,36,0,0.0,0,0.096,0,0
+Poly Haven,blend,Blender to usd.full,material emission,36,0,0.0,0,0.096,0,0
+Poly Haven,blend,Blender to usd.full,material metallic,16,0,0.0,0,0.194,0,0
+Poly Haven,blend,Blender to usd.full,material picture,36,0,0.0,0,0.096,0,0
+Poly Haven,blend,Blender to usd.full,material roughness,3,0,0.0,0,0.561,0,0
+Poly Haven,blend,Blender to usd.full,normals,35,0,0.0,0,0.099,0,0
+Poly Haven,blend,Blender to usd.full,shape,37,1,0.027,0.005,0.138,0,0
+Poly Haven,blend,Blender to usd.full,texture coordinates,37,0,0.0,0,0.094,0,0
+Poly Haven,blend,Blender to usd.full,texture placement,35,0,0.0,0,0.099,0,0
+Poly Haven,blend,Blender to usd.full,vertex colours,1,0,0.0,0,0.793,0,0
+Poly Haven,gltf,Adobe plugins,ANY,36,1,0.028,0.005,0.142,1,1
+Poly Haven,gltf,Adobe plugins,material alpha,34,0,0.0,0,0.102,0,0
+Poly Haven,gltf,Adobe plugins,material base,36,0,0.0,0,0.096,0,0
+Poly Haven,gltf,Adobe plugins,material emission,36,0,0.0,0,0.096,0,0
+Poly Haven,gltf,Adobe plugins,material metallic,16,0,0.0,0,0.194,0,0
+Poly Haven,gltf,Adobe plugins,material picture,36,0,0.0,0,0.096,0,0
+Poly Haven,gltf,Adobe plugins,material roughness,2,0,0.0,0,0.658,0,0
+Poly Haven,gltf,Adobe plugins,normals,35,0,0.0,0,0.099,0,0
+Poly Haven,gltf,Adobe plugins,shape,36,1,0.028,0.005,0.142,1,1
+Poly Haven,gltf,Adobe plugins,texture coordinates,36,0,0.0,0,0.096,0,0
+Poly Haven,gltf,Adobe plugins,texture placement,36,0,0.0,0,0.096,0,0
+Poly Haven,gltf,Adobe plugins,vertex colours,1,0,0.0,0,0.793,0,0
+Poly Haven,gltf,Adobe plugins and back,ANY,36,1,0.028,0.005,0.142,0,1
+Poly Haven,gltf,Adobe plugins and back,material alpha,36,0,0.0,0,0.096,0,0
+Poly Haven,gltf,Adobe plugins and back,material base,36,0,0.0,0,0.096,0,0
+Poly Haven,gltf,Adobe plugins and back,material emission,36,0,0.0,0,0.096,0,0
+Poly Haven,gltf,Adobe plugins and back,material metallic,36,0,0.0,0,0.096,0,0
+Poly Haven,gltf,Adobe plugins and back,material picture,36,0,0.0,0,0.096,0,0
+Poly Haven,gltf,Adobe plugins and back,material roughness,36,0,0.0,0,0.096,0,0
+Poly Haven,gltf,Adobe plugins and back,normals,35,0,0.0,0,0.099,0,0
+Poly Haven,gltf,Adobe plugins and back,shape,36,1,0.028,0.005,0.142,0,1
+Poly Haven,gltf,Adobe plugins and back,texture coordinates,36,0,0.0,0,0.096,0,0
+Poly Haven,gltf,Adobe plugins and back,texture placement,36,0,0.0,0,0.096,0,0
+Poly Haven,gltf,Adobe plugins and back,vertex colours,1,0,0.0,0,0.793,0,0
+Poly Haven,gltf,Blender and back,ANY,36,0,0.0,0,0.096,0,0
+Poly Haven,gltf,Blender and back,material alpha,36,0,0.0,0,0.096,0,0
+Poly Haven,gltf,Blender and back,material base,36,0,0.0,0,0.096,0,0
+Poly Haven,gltf,Blender and back,material emission,36,0,0.0,0,0.096,0,0
+Poly Haven,gltf,Blender and back,material metallic,36,0,0.0,0,0.096,0,0
+Poly Haven,gltf,Blender and back,material picture,36,0,0.0,0,0.096,0,0
+Poly Haven,gltf,Blender and back,material roughness,36,0,0.0,0,0.096,0,0
+Poly Haven,gltf,Blender and back,normals,35,0,0.0,0,0.099,0,0
+Poly Haven,gltf,Blender and back,shape,36,0,0.0,0,0.096,0,0
+Poly Haven,gltf,Blender and back,texture coordinates,36,0,0.0,0,0.096,0,0
+Poly Haven,gltf,Blender and back,texture placement,36,0,0.0,0,0.096,0,0
+Poly Haven,gltf,Blender and back,vertex colours,1,0,0.0,0,0.793,0,0
+Poly Haven,gltf,Blender import,ANY,36,0,0.0,0,0.096,0,0
+Poly Haven,gltf,Blender import,material alpha,34,0,0.0,0,0.102,0,0
+Poly Haven,gltf,Blender import,material base,36,0,0.0,0,0.096,0,0
+Poly Haven,gltf,Blender import,material emission,36,0,0.0,0,0.096,0,0
+Poly Haven,gltf,Blender import,material metallic,36,0,0.0,0,0.096,0,0
+Poly Haven,gltf,Blender import,material picture,36,0,0.0,0,0.096,0,0
+Poly Haven,gltf,Blender import,material roughness,36,0,0.0,0,0.096,0,0
+Poly Haven,gltf,Blender import,normals,35,0,0.0,0,0.099,0,0
+Poly Haven,gltf,Blender import,shape,36,0,0.0,0,0.096,0,0
+Poly Haven,gltf,Blender import,texture coordinates,36,0,0.0,0,0.096,0,0
+Poly Haven,gltf,Blender import,texture placement,36,0,0.0,0,0.096,0,0
+Poly Haven,gltf,Blender import,vertex colours,1,0,0.0,0,0.793,0,0
+Poly Haven,usd,Adobe plugins,ANY,37,36,0.973,0.862,0.995,19,22
+Poly Haven,usd,Adobe plugins,custom properties,6,6,1.0,0.61,1,4,6
+Poly Haven,usd,Adobe plugins,material alpha,36,0,0.0,0,0.096,0,0
+Poly Haven,usd,Adobe plugins,material base,36,18,0.5,0.345,0.655,1,1
+Poly Haven,usd,Adobe plugins,material emission,36,16,0.444,0.295,0.604,1,1
+Poly Haven,usd,Adobe plugins,material metallic,16,0,0.0,0,0.194,0,0
+Poly Haven,usd,Adobe plugins,material picture,36,36,1.0,0.904,1,19,19
+Poly Haven,usd,Adobe plugins,material roughness,2,1,0.5,0.095,0.905,1,1
+Poly Haven,usd,Adobe plugins,normals,34,0,0.0,0,0.102,0,0
+Poly Haven,usd,Adobe plugins,shape,37,1,0.027,0.005,0.138,0,1
+Poly Haven,usd,Adobe plugins,texture coordinates,37,0,0.0,0,0.094,0,0
+Poly Haven,usd,Adobe plugins,texture placement,36,36,1.0,0.904,1,19,19
+Poly Haven,usd,Adobe plugins,vertex colours,1,1,1.0,0.207,1,1,1
+Poly Haven,usd,Adobe plugins and back,ANY,37,36,0.973,0.862,0.995,36,36
+Poly Haven,usd,Adobe plugins and back,custom properties,6,6,1.0,0.61,1,6,6
+Poly Haven,usd,Adobe plugins and back,material alpha,36,0,0.0,0,0.096,0,0
+Poly Haven,usd,Adobe plugins and back,material base,36,18,0.5,0.345,0.655,18,18
+Poly Haven,usd,Adobe plugins and back,material emission,36,16,0.444,0.295,0.604,16,16
+Poly Haven,usd,Adobe plugins and back,material metallic,16,0,0.0,0,0.194,0,0
+Poly Haven,usd,Adobe plugins and back,material picture,36,36,1.0,0.904,1,36,36
+Poly Haven,usd,Adobe plugins and back,material roughness,2,1,0.5,0.095,0.905,1,1
+Poly Haven,usd,Adobe plugins and back,normals,34,0,0.0,0,0.102,0,0
+Poly Haven,usd,Adobe plugins and back,shape,37,1,0.027,0.005,0.138,1,1
+Poly Haven,usd,Adobe plugins and back,texture coordinates,37,0,0.0,0,0.094,0,0
+Poly Haven,usd,Adobe plugins and back,texture placement,36,36,1.0,0.904,1,36,36
+Poly Haven,usd,Adobe plugins and back,vertex colours,1,1,1.0,0.207,1,1,1
+Poly Haven,usd,Blender and back,ANY,37,0,0.0,0,0.094,0,0
+Poly Haven,usd,Blender and back,custom properties,6,0,0.0,0,0.39,0,0
+Poly Haven,usd,Blender and back,material alpha,36,0,0.0,0,0.096,0,0
+Poly Haven,usd,Blender and back,material base,36,0,0.0,0,0.096,0,0
+Poly Haven,usd,Blender and back,material emission,36,0,0.0,0,0.096,0,0
+Poly Haven,usd,Blender and back,material metallic,16,0,0.0,0,0.194,0,0
+Poly Haven,usd,Blender and back,material picture,36,0,0.0,0,0.096,0,0
+Poly Haven,usd,Blender and back,material roughness,2,0,0.0,0,0.658,0,0
+Poly Haven,usd,Blender and back,normals,34,0,0.0,0,0.102,0,0
+Poly Haven,usd,Blender and back,shape,37,0,0.0,0,0.094,0,0
+Poly Haven,usd,Blender and back,texture coordinates,37,0,0.0,0,0.094,0,0
+Poly Haven,usd,Blender and back,texture placement,36,0,0.0,0,0.096,0,0
+Poly Haven,usd,Blender and back,vertex colours,1,0,0.0,0,0.793,0,0
+Poly Haven,usd,Blender import,ANY,37,2,0.054,0.015,0.177,2,2
+Poly Haven,usd,Blender import,custom properties,6,2,0.333,0.097,0.7,2,2
+Poly Haven,usd,Blender import,material alpha,36,0,0.0,0,0.096,0,0
+Poly Haven,usd,Blender import,material base,36,0,0.0,0,0.096,0,0
+Poly Haven,usd,Blender import,material emission,36,0,0.0,0,0.096,0,0
+Poly Haven,usd,Blender import,material metallic,16,0,0.0,0,0.194,0,0
+Poly Haven,usd,Blender import,material picture,36,0,0.0,0,0.096,0,0
+Poly Haven,usd,Blender import,material roughness,2,0,0.0,0,0.658,0,0
+Poly Haven,usd,Blender import,normals,34,0,0.0,0,0.102,0,0
+Poly Haven,usd,Blender import,shape,37,0,0.0,0,0.094,0,0
+Poly Haven,usd,Blender import,texture coordinates,37,0,0.0,0,0.094,0,0
+Poly Haven,usd,Blender import,texture placement,36,0,0.0,0,0.096,0,0
+Poly Haven,usd,Blender import,vertex colours,1,0,0.0,0,0.793,0,0
+USD Working Group,usd,Adobe plugins,ANY,12,4,0.333,0.138,0.609,1,3
+USD Working Group,usd,Adobe plugins,cameras,2,0,0.0,0,0.658,0,0
+USD Working Group,usd,Adobe plugins,lights,1,1,1.0,0.207,1,0,1
+USD Working Group,usd,Adobe plugins,material alpha,12,0,0.0,0,0.242,0,0
+USD Working Group,usd,Adobe plugins,material base,12,0,0.0,0,0.242,0,0
+USD Working Group,usd,Adobe plugins,material emission,11,0,0.0,0,0.259,0,0
+USD Working Group,usd,Adobe plugins,material metallic,12,0,0.0,0,0.242,0,0
+USD Working Group,usd,Adobe plugins,material picture,12,3,0.25,0.089,0.532,0,1
+USD Working Group,usd,Adobe plugins,material roughness,12,1,0.083,0.015,0.354,0,1
+USD Working Group,usd,Adobe plugins,motion,2,2,1.0,0.342,1,1,2
+USD Working Group,usd,Adobe plugins,normals,7,0,0.0,0,0.354,0,0
+USD Working Group,usd,Adobe plugins,shape,12,1,0.083,0.015,0.354,1,1
+USD Working Group,usd,Adobe plugins,texture coordinates,12,0,0.0,0,0.242,0,0
+USD Working Group,usd,Adobe plugins,texture placement,5,3,0.6,0.231,0.882,0,1
+USD Working Group,usd,Adobe plugins,vertex colours,12,0,0.0,0,0.242,0,0
+USD Working Group,usd,Adobe plugins and back,ANY,12,4,0.333,0.138,0.609,4,4
+USD Working Group,usd,Adobe plugins and back,cameras,2,0,0.0,0,0.658,0,0
+USD Working Group,usd,Adobe plugins and back,lights,1,1,1.0,0.207,1,1,1
+USD Working Group,usd,Adobe plugins and back,material alpha,12,0,0.0,0,0.242,0,0
+USD Working Group,usd,Adobe plugins and back,material base,12,0,0.0,0,0.242,0,0
+USD Working Group,usd,Adobe plugins and back,material emission,11,0,0.0,0,0.259,0,0
+USD Working Group,usd,Adobe plugins and back,material metallic,12,0,0.0,0,0.242,0,0
+USD Working Group,usd,Adobe plugins and back,material picture,12,3,0.25,0.089,0.532,3,3
+USD Working Group,usd,Adobe plugins and back,material roughness,12,1,0.083,0.015,0.354,1,1
+USD Working Group,usd,Adobe plugins and back,motion,2,2,1.0,0.342,1,2,2
+USD Working Group,usd,Adobe plugins and back,normals,7,0,0.0,0,0.354,0,0
+USD Working Group,usd,Adobe plugins and back,shape,12,1,0.083,0.015,0.354,1,1
+USD Working Group,usd,Adobe plugins and back,texture coordinates,12,0,0.0,0,0.242,0,0
+USD Working Group,usd,Adobe plugins and back,texture placement,5,3,0.6,0.231,0.882,3,3
+USD Working Group,usd,Adobe plugins and back,vertex colours,12,0,0.0,0,0.242,0,0
+USD Working Group,usd,Blender and back,ANY,12,1,0.083,0.015,0.354,1,1
+USD Working Group,usd,Blender and back,cameras,2,0,0.0,0,0.658,0,0
+USD Working Group,usd,Blender and back,lights,1,0,0.0,0,0.793,0,0
+USD Working Group,usd,Blender and back,material alpha,12,0,0.0,0,0.242,0,0
+USD Working Group,usd,Blender and back,material base,12,0,0.0,0,0.242,0,0
+USD Working Group,usd,Blender and back,material emission,11,0,0.0,0,0.259,0,0
+USD Working Group,usd,Blender and back,material metallic,12,0,0.0,0,0.242,0,0
+USD Working Group,usd,Blender and back,material picture,12,0,0.0,0,0.242,0,0
+USD Working Group,usd,Blender and back,material roughness,12,0,0.0,0,0.242,0,0
+USD Working Group,usd,Blender and back,motion,2,1,0.5,0.095,0.905,1,1
+USD Working Group,usd,Blender and back,normals,7,0,0.0,0,0.354,0,0
+USD Working Group,usd,Blender and back,shape,12,0,0.0,0,0.242,0,0
+USD Working Group,usd,Blender and back,texture coordinates,12,0,0.0,0,0.242,0,0
+USD Working Group,usd,Blender and back,texture placement,5,0,0.0,0,0.434,0,0
+USD Working Group,usd,Blender and back,vertex colours,12,0,0.0,0,0.242,0,0
+USD Working Group,usd,Blender import,ANY,12,1,0.083,0.015,0.354,0,1
+USD Working Group,usd,Blender import,cameras,2,0,0.0,0,0.658,0,0
+USD Working Group,usd,Blender import,lights,1,0,0.0,0,0.793,0,0
+USD Working Group,usd,Blender import,material alpha,12,0,0.0,0,0.242,0,0
+USD Working Group,usd,Blender import,material base,10,0,0.0,0,0.278,0,0
+USD Working Group,usd,Blender import,material emission,11,0,0.0,0,0.259,0,0
+USD Working Group,usd,Blender import,material metallic,12,0,0.0,0,0.242,0,0
+USD Working Group,usd,Blender import,material picture,10,0,0.0,0,0.278,0,0
+USD Working Group,usd,Blender import,material roughness,12,0,0.0,0,0.242,0,0
+USD Working Group,usd,Blender import,motion,2,1,0.5,0.095,0.905,0,1
+USD Working Group,usd,Blender import,normals,7,0,0.0,0,0.354,0,0
+USD Working Group,usd,Blender import,shape,12,0,0.0,0,0.242,0,0
+USD Working Group,usd,Blender import,texture coordinates,12,0,0.0,0,0.242,0,0
+USD Working Group,usd,Blender import,texture placement,3,0,0.0,0,0.561,0,0
+USD Working Group,usd,Blender import,vertex colours,12,0,0.0,0,0.242,0,0
