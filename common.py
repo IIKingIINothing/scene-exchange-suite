@@ -133,6 +133,11 @@ def check(dump, fact):
                 return "changed", f"no corner at {p}"
             worst = max(worst, min(float(np.abs(np.array(x) - np.array(v)).max()) for x in g))
         return ("preserved" if worst <= tol else "changed"), f"max error {worst:.4g}"
+    if kind == "outward":           # on a convex part, the mean stored normal of every face points away from the middle, whether the shading is smooth or flat
+        objs = pick(f0, obj); P = [q for o in objs for f in o["faces"] for q in f["p"]]
+        if not P: return "lost", "object absent"
+        c = np.mean(np.unique(np.round(P, 6), axis=0), 0); d = [float(np.dot(np.mean(f.get("nrm") or [[0, 0, 0]], 0), np.mean(f["p"], 0) - c)) for o in objs for f in o["faces"]]
+        return ("preserved" if min(d) > 0 else "changed"), f"{sum(x > 0 for x in d)} of {len(d)} faces point outward"
     if kind == "material":
         objs = pick(f0, obj)
         if not objs:

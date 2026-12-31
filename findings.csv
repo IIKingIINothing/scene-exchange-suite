@@ -7,7 +7,6 @@ geo_nodes_instances,usd,export,announced,"With instancing and animation both on,
 geo_shared_mesh_two_materials,gltf,export,format or app limit,"One mesh with two object materials becomes two meshes, because glTF stores the material on the mesh",,
 geo_shared_mesh_two_materials,usd,export,undocumented,"One mesh with two object materials becomes two full copies. Linked duplicates are not shared even with instancing on",none found,
 geo_hidden_object,gltf,export,documented,"An object switched off for viewport and render is exported as a visible part",manual: Limit to,"Renderable Objects (tested)"
-mat_factors,usd,export,format or app limit,"UsdPreviewSurface has no transmission input. Blender writes it as opacity",,
 mat_alpha,usd,export,undocumented,"Alpha 0.5 is written as opacity 1",https://projects.blender.org/blender/blender/issues/157832,
 mat_alpha_and_transmission,usd,export,undocumented,"Transmission replaces alpha in the opacity input",https://projects.blender.org/blender/blender/issues/157832,
 mat_texture_transform,usd,export,undocumented,"With a Mapping node, the texture reads a UV set called UVMap while the mesh carries it as st, so the texture has no coordinates",none found for this trigger; similar: https://projects.blender.org/blender/blender/issues/112407,"Rename UV Maps off (tested, exact)"
@@ -18,7 +17,7 @@ mat_roughness_math,usd,export,documented,"A computed roughness becomes the defau
 mat_procedural,gltf,export,format or app limit,"A checker node cannot be stored. The colour falls back to a constant with no message",,bake to an image
 mat_procedural,usd,export,documented,"A checker node cannot be stored. The colour falls back to a constant with no message",manual: only some nodes are converted,bake to an image
 mat_single_sided,usd,import,undocumented,"doubleSided false in the file is not read back",none found,
-u_preview_factors,usd,import,undocumented,"Opacity 0.5 becomes transmission 0.5 (glass), alpha stays 1; doubleSided false is not read",none found,
+u_preview_factors,usd,import,undocumented,"doubleSided false is not read",none found,
 cam_shift,gltf,export,format or app limit,"Lens shift has no place in a glTF camera and is dropped with no message",,
 cam_ortho,usd,export,documented,"Orthographic cameras are left out of the file",manual: only perspective cameras,
 light_area,gltf,export,announced,"Area light is left out, with a warning",manual,
@@ -62,3 +61,4 @@ u_cube,usd,adobe,undocumented,"A Cube is written as an empty node with no messag
 u_camera,usd,adobe,format or app limit,"glTF cameras have no lens shift",,
 u_camera_ortho,usd,adobe,undocumented,"The full width is written as xmag, which is half the width in glTF, so the view is twice as wide",,
 u_custom_data,usd,adobe,undocumented,"Custom properties are dropped",,
+u_left_handed,usd,adobe,undocumented,"A mesh marked leftHanded is written with its winding unchanged and its normals pointing inward, so the surface is inside out. glTF front faces are always counterclockwise",none found in the plugins' README,

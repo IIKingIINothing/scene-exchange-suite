@@ -89,8 +89,11 @@ def sample(tm, v, mode, t, rot):
     return a + u * (b - a)
 
 
+DEFAULT = dict(name=None, base=[1.0, 1.0, 1.0], alpha=1.0, see=0.0, metallic=1.0, roughness=1.0, emission=[0.0, 0.0, 0.0], ior=1.5, transmission=0.0, coat=0.0, coat_rough=0.0, double_sided=False, base_tex=False, unlit=False, implicit=True)
+
+
 def material(g, i, extra):
-    if i is None: return None
+    if i is None: return dict(DEFAULT)          # glTF 2.0 gives a part with no material these values
     m = json.loads(json.dumps(g.j["materials"][i]))
     for path, val in extra.items():             # animated pointers: /materials/i/...
         d = m; keys = path
@@ -107,6 +110,7 @@ def material(g, i, extra):
              coat=e.get("KHR_materials_clearcoat", {}).get("clearcoatFactor", 0.0),
              coat_rough=e.get("KHR_materials_clearcoat", {}).get("clearcoatRoughnessFactor", 0.0),
              double_sided=m.get("doubleSided", False), base_tex=tex is not None, unlit="KHR_materials_unlit" in e)
+    tr = r["transmission"]; r["see"] = "unresolved: textured transmission" if "transmissionTexture" in e.get("KHR_materials_transmission", {}) else 1 - r["alpha"] * (1 - tr)      # how much light goes straight through, whichever way it is written
     if tex:
         x = tex.get("extensions", {}).get("KHR_texture_transform", {})
         r["_uv"] = (x.get("texCoord", tex.get("texCoord", 0)), x.get("offset", [0, 0]), x.get("rotation", 0.0), x.get("scale", [1, 1]))
@@ -130,7 +134,7 @@ def frame(g, t, anims):
                     for q, nd in enumerate(nodes):
                         if (q if pt[0] == "nodes" else nd.get("mesh")) == int(pt[1]): tr[(q, "weights")] = w
                     continue
-                val = sample(tm, v, mode, t, pt[-1] == "rotation"); val = val.tolist() if len(val) > 1 else float(val[0])
+                val = sample(tm, v, mode, t, pt[0] == "nodes" and pt[-1] == "rotation"); val = val.tolist() if len(val) > 1 else float(val[0])
                 if pt[0] == "nodes" and pt[-1] in ("translation", "rotation", "scale"): tr[(int(pt[1]), pt[-1])] = val
                 elif pt[0] == "nodes" and pt[-1] == "visible": vis[int(pt[1])] = bool(val)
                 else: ptr[tuple(pt)] = val
@@ -168,7 +172,7 @@ def frame(g, t, anims):
                                  A["SCALE"][q] if "SCALE" in A else [1, 1, 1]) for q in range(k)]
             for M in Ms:
                 faces = []
-                for pr in me["primitives"]:
+                for pr in me["primitives"] or []:         # the Adobe plugins write null for a mesh they could not fill
                     if pr.get("mode", 4) not in (4, 5, 6): continue
                     at = pr["attributes"]; P = g.acc(at["POSITION"]).astype(float)
                     N = g.acc(at["NORMAL"]).astype(float) if "NORMAL" in at else None
@@ -177,7 +181,7 @@ def frame(g, t, anims):
                             if "POSITION" in tg: P = P + float(w[q]) * g.acc(tg["POSITION"])
                             if "NORMAL" in tg and N is not None: N = N + float(w[q]) * g.acc(tg["NORMAL"])
                     if "skin" in n:
-                        sk = j["skins"][n["skin"]]; J, Q = g.acc(at["JOINTS_0"]), g.acc(at["WEIGHTS_0"]).astype(float)
+                        sk = j["skins"][n["skin"]]; sets = [q for q in range(9) if f"JOINTS_{q}" in at]; J = np.concatenate([g.acc(at[f"JOINTS_{q}"]) for q in sets], 1); Q = np.concatenate([g.acc(at[f"WEIGHTS_{q}"]).astype(float) for q in sets], 1)
                         ib = g.acc(sk["inverseBindMatrices"]).reshape(-1, 4, 4).transpose(0, 2, 1) if "inverseBindMatrices" in sk else [np.eye(4)] * len(sk["joints"])
                         JM = np.array([W[q] @ b for q, b in zip(sk["joints"], ib)])
                         B = np.einsum("vk,vkij->vij", Q, JM[J]); Pw = np.einsum("vij,vj->vi", B, np.c_[P, np.ones(len(P))])[:, :3]
@@ -225,7 +229,7 @@ def frame(g, t, anims):
                 q = c["orthographic"]; d.update(width=2 * q["xmag"], height=2 * q["ymag"], near=q["znear"], far=q["zfar"])
             out["cameras"].append(d)
         li = n.get("extensions", {}).get("KHR_lights_punctual")
-        if li:
+        if li and v:              # KHR_node_visibility holds for lights too
             l = json.loads(json.dumps(j["extensions"]["KHR_lights_punctual"]["lights"][li["light"]])); M = W[i]
             for k, x in ptr.items():
                 if k[:3] == ("extensions", "KHR_lights_punctual", "lights") and int(k[3]) == li["light"]: l[k[4]] = x

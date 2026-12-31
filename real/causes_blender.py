@@ -8,7 +8,7 @@ def tri(n, z=0.0):
     m = bpy.data.meshes.new(n); m.from_pydata([(0, 0, z), (1, 0, z), (0, 1, z)], [], [(0, 1, 2)]); o = bpy.data.objects.new(n, m); bpy.context.collection.objects.link(o); return o
 def out(n, **k):
     bpy.context.view_layer.update()
-    bpy.ops.export_scene.gltf(filepath=f"{d}/{n}.glb", **k); bpy.ops.wm.usd_export(filepath=f"{d}/{n}.usdc")
+    bpy.ops.export_scene.gltf(filepath=f"{d}/{n}.glb", **k); bpy.ops.wm.usd_export(filepath=f"{d}/{n}.usdc"); bpy.ops.wm.usd_export(filepath=f"{d}/{n}_animation.usdc", export_animation=True)
 
 
 fresh(); o = tri("key"); o.shape_key_add(name="Basis"); k = o.shape_key_add(name="up"); [setattr(p, "co", (p.co[0], p.co[1], 2)) for p in k.data]; k.value = 1.0; out("shape_key_held")

@@ -111,3 +111,86 @@ def test_strip_and_fan_give_the_same_square(tmp_path):
             bufferViews=[dict(buffer=k, byteLength=x.nbytes) for k, x in enumerate((P, I))], accessors=[dict(bufferView=0, componentType=5126, count=4, type="VEC3"), dict(bufferView=1, componentType=5123, count=4, type="SCALAR")])
         p = tmp_path / f"{mode}.gltf"; p.write_text(json.dumps(g)); F = read_gltf.read(str(p), ["0"])["frames"]["0"]["objects"][0]["faces"]
         assert len(F) == 2 and all(np.ptp([f["nrm"][0][k] for f in F]) < 1e-9 for k in range(3))
+
+
+def test_colour_from_the_geometry_is_no_picture(tmp_path):
+    p = str(tmp_path / "a.usda"); open(p, "w").write('''#usda 1.0
+def Xform "r" (prepend apiSchemas = ["MaterialBindingAPI"]) {
+    rel material:binding = </r/m>
+    def Mesh "t" {
+        int[] faceVertexCounts = [3]
+        int[] faceVertexIndices = [0, 1, 2]
+        point3f[] points = [(0, 0, 0), (1, 0, 0), (0, 1, 0)]
+        color3f[] primvars:displayColor = [(1, 0, 0)]
+    }
+    def Material "m" {
+        token outputs:surface.connect = </r/m/s.outputs:surface>
+        def Shader "s" {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor.connect = </r/m/c.outputs:result>
+            token outputs:surface
+        }
+        def Shader "c" {
+            uniform token info:id = "UsdPrimvarReader_float3"
+            string inputs:varname = "displayColor"
+            float3 outputs:result
+        }
+    }
+}
+''')
+    m = read_usd.read(p, ["0"])["frames"]["0"]["objects"][0]["faces"][0]["mat"]; assert m["base_tex"] is False and str(m["base"]).startswith("unresolved")
+
+
+def test_mesh_with_null_primitives_is_empty(tmp_path):
+    p = str(tmp_path / "a.gltf"); json.dump(dict(asset=dict(version="2.0"), scene=0, scenes=[dict(nodes=[0])], nodes=[dict(mesh=0)], meshes=[dict(primitives=None)]), open(p, "w"))
+    assert not any(o["faces"] for o in read_gltf.read(p, ["0"])["frames"]["0"]["objects"])
+
+
+# ------------------------------------------------- raised by an outside review
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "real"))
+import compare as RC
+
+
+def scene(faces, **k): return dict(frames={"0": dict(objects=[dict(visible=True, faces=faces)], cameras=k.get("cameras", []), lights=k.get("lights", []))}, props=k.get("props", {}))
+def tri(x=0, mat=None, tuv=None, n=(0, 0, 1)): return dict(p=[[x, 0, 0], [x + 1, 0, 0], [x, 1, 0]], mat=mat, tuv=tuv, nrm=[list(n)] * 3, uv0=None, col=None)
+def m(**k): return dict(dict(base=[1, 1, 1], alpha=1.0, see=0.0, metallic=0.0, roughness=.5, emission=[0, 0, 0], base_tex=False), **k)
+def light(x, s, d=(0, 0, -1), t="spot"): return dict(type=t, pos=[x, 0, 0], dir=list(d), color=[1, 1, 1], outer=30.0, strength=s)
+
+
+def test_flipped_normals_are_caught():
+    f = dict(kind="outward", obj="Part", expected=True, key="nrm"); face = lambda s: dict(p=[[0, 0, 1], [1, 0, 1], [0, 1, 1]], nrm=[[0, 0, s]] * 3)
+    base = dict(p=[[0, 0, 0], [0, 1, 0], [1, 0, 0]], nrm=[[0, 0, -1]] * 3)
+    assert [common.check(dict(frames={"0": dict(objects=[dict(name="Part", faces=[base, face(s)])])}, clips={}), f)[0] for s in (1, -1, 0)] == ["preserved", "changed", "changed"]
+
+
+def test_verdict_needs_half_of_the_corners():
+    a = scene([tri(x, m()) for x in range(0, 40, 2)]); b = scene([tri(0, m())] + [tri(x + .02, m()) for x in range(2, 40, 2)]); r = RC.compare(a, b, ["0"])
+    assert r["shape"][0] == "preserved" and r["normals"][0] == "unresolved" and r["material base"][0] == "unresolved"
+
+
+def test_lost_picture_is_counted_once():
+    uv = [[0, 0], [1, 0], [0, 1]]; r = RC.compare(scene([tri(0, m(base_tex=True), uv), tri(5, m())]), scene([tri(0, m()), tri(5, m())]), ["0"])
+    assert r["material picture"][0] == "lost" and r["texture placement"][0] == "unresolved"
+
+
+def test_glass_and_opacity_are_the_same_look():
+    glass = m(see=1.0, transmission=1.0); f = lambda b: RC.compare(scene([tri(0, glass)]), scene([tri(0, b)]), ["0"])["material alpha"][0]
+    assert f(m(alpha=0.0, see=1.0, mixed=True)) == "preserved" and f(m(alpha=1.0, see=0.0, mixed=True)) == "lost"
+
+
+def test_lights_match_one_to_one_with_direction_and_brightness():
+    L = [light(0, 10), light(5, 5)]; f = lambda *y: RC.compare(scene([tri()], lights=L), scene([tri()], lights=list(y)), ["0"])["lights"][0]
+    assert f(light(0, 200), light(5, 100)) == "preserved" and f(light(0, 200), light(5, 200)) == "changed" and f(light(0, 2), light(5, 1, (1, 0, 0))) == "changed" and f(light(0, 10), light(0, 10)) == "changed"
+
+
+def test_property_value_counts():
+    f = lambda v: RC.compare(scene([tri()], props=dict(a=7)), scene([tri()], props=dict(a=v)), ["0"])["custom properties"][0]
+    assert f(7.0) == "preserved" and f(8) == "lost"
+
+
+def test_colour_that_stops_changing_is_caught():
+    s = lambda c1: dict(frames={t: dict(objects=[dict(visible=True, faces=[tri(0, m(base=c))])], cameras=[], lights=[]) for t, c in (("0", [1, 0, 0]), ("1", c1))}, props={})
+    assert RC.compare(s([0, 1, 0]), s([1, 0, 0]), ["0", "1"])["animated material"][0] == "lost" and RC.compare(s([0, 1, 0]), s([0, 1, 0]), ["0", "1"])["animated material"][0] == "preserved"
+
+
+def test_part_without_material_has_the_gltf_defaults(): assert read_gltf.material(None, None, {})["metallic"] == 1.0

@@ -190,7 +190,7 @@ def _():
 
 
 # ---------------------------------------------------------------- materials
-@case("mat_factors", "materials", [F("material", v, "Part", key=k) for k, v in dict(base=[.2, .4, .6], metallic=.3, roughness=.7, ior=1.33, transmission=.25,
+@case("mat_factors", "materials", [F("material", v, "Part", key=k) for k, v in dict(base=[.2, .4, .6], metallic=.3, roughness=.7, ior=1.33, see=.25,
       coat=.6, coat_rough=.2, emission=[3, 1.5, 0]).items()])
 def _():
     o = tet(); m, _, _ = principled("M", Base_Color=(.2, .4, .6, 1), Metallic=.3, Roughness=.7, IOR=1.33, Transmission_Weight=.25, Coat_Weight=.6,

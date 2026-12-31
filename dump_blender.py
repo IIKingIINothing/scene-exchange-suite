@@ -47,6 +47,7 @@ def material(ma):
     e, st = _const(I["Emission Color"]), _const(I["Emission Strength"])
     r["emission"] = e if isinstance(e, str) else st if isinstance(st, str) else [x * st[0] for x in e[0]]
     r["base_tex"] = True if tex is not None else ("TEX_" in r["base"] or None) if isinstance(r["base"], str) else False      # None: not known
+    r["see"] = "unresolved: see through" if isinstance(r["alpha"], str) or isinstance(r["transmission"], str) else 1 - float(np.mean(r["alpha"])) * (1 - float(np.mean(r["transmission"])))      # a picture leaves its factor, once per channel
     if tex is not None:
         uv, xf = None, None; s = tex.inputs["Vector"]
         while s.is_linked:
@@ -122,7 +123,7 @@ def frame(sec, unit):
             if c.type == "PERSP": d.update(type="perspective", vfov=math.degrees(2 * math.atan(h / 2 / z)), hfov=math.degrees(2 * math.atan(w / 2 / z)), shift=[c.shift_x, c.shift_y])
             else: d.update(type="orthographic", width=w * unit, height=h * unit)
             out["cameras"].append(d)
-        elif ob.type == "LIGHT":
+        elif ob.type == "LIGHT" and vis:
             l = ob.data; d = dict(type={"SUN": "directional"}.get(l.type, l.type.lower()), color=list(l.color), strength=l.energy * 2 ** getattr(l, "exposure", 0),
                                   pos=M[:3, 3].tolist(), dir=(-M[:3, 2] / np.linalg.norm(M[:3, 2])).tolist())
             if l.type == "SPOT": d.update(outer=math.degrees(l.spot_size) / 2, inner=None)
@@ -141,6 +142,6 @@ def dump(times, clips=(), select=None):
         if select and select(c): d["clips"][c] = {t: frame(float(t), unit) for t in times}
     if select: select(None)
     d["frames"] = {t: frame(float(t), unit) for t in times}
-    d["props"] = {k: _py(v) for o in bpy.data.objects for k, v in o.items() if isinstance(v, (int, float, str)) or hasattr(v, "to_list")}
+    d["props"] = {k: _py(v) for g in (bpy.data.materials, bpy.data.lights, bpy.data.cameras, bpy.data.meshes, bpy.data.objects) for o in g for k, v in o.items() if isinstance(v, (int, float, str)) or hasattr(v, "to_list")}
     d["names"] = [o.name for o in bpy.data.objects]
     return d

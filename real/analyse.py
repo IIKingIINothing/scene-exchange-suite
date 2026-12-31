@@ -2,7 +2,7 @@
 import csv, math, os, re, sys, collections as C
 # A message counts for a loss only if it is about that kind of content. "Said something" is a lower bar, and is counted as well.
 GEO = r"blend weight|node_visibility|gpu_instancing|unsupported mode|animation_pointer|subdivision|script error|'animations'"
-ABOUT = {"shape": GEO, "motion": GEO, "normals": GEO, "lights": r"node_visibility|script error", "cameras": r"node_visibility|script error"}
+ABOUT = {"animated material": r"animation_pointer", "shape": GEO, "motion": GEO, "normals": GEO, "lights": r"node_visibility|script error", "cameras": r"node_visibility|script error"}
 MATERIAL = r"layerReadMaterial|Expected shader|KHR_materials_unlit|animation_pointer"
 
 
@@ -39,7 +39,7 @@ def trips(rows):
     for mid, end in (("Adobe plugins", "Adobe plugins and back"), ("Blender import", "Blender and back")):
         for (i, k, route, a), r in M.items():
             e = M.get((i, k, end, a))
-            if route == mid and e and "unresolved" not in (r["status"], e["status"]): out.append(dict(id=i, kind=k, group=r["group"], application=mid.split()[0], aspect=a, middle="right" if r["status"] == "preserved" else "wrong", end="right" if e["status"] == "preserved" else "wrong", middle_detail=r["detail"], end_detail=e["detail"]))
+            if route == mid and e and {r["status"], e["status"]} <= {"preserved", "changed", "lost"}: out.append(dict(id=i, kind=k, group=r["group"], application=mid.split()[0], aspect=a, middle="right" if r["status"] == "preserved" else "wrong", end="right" if e["status"] == "preserved" else "wrong", middle_detail=r["detail"], end_detail=e["detail"]))
     return out
 
 
@@ -48,6 +48,8 @@ if __name__ == "__main__":
     with open(os.path.join(sys.argv[2], "real_rates.csv"), "w", newline="") as fh: w = csv.DictWriter(fh, T[0].keys()); w.writeheader(); w.writerows(T)
     for t in T:
         if t["affected"] or t["aspect"] == "ANY": print(f"{t['group']:24} {t['kind']:5} {t['route']:24} {t['aspect']:18} {t['affected']:3}/{t['files']:<3} no message {t['affected_no_message']}, loss not named {t['affected_loss_not_named']}")
+    for r in rows:
+        if r["status"] == "refused": print("stopped:", r["group"], r["kind"], r["id"], r["route"], r["detail"][:140])
     sk = C.Counter((r["group"], r["kind"], r["detail"][:60]) for r in rows if r["route"] == "all")
     for k, n in sorted(sk.items()): print("skipped", n, *k)
     J = trips(rows)
