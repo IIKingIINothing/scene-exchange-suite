@@ -18,7 +18,7 @@ def wilson(k, n, z=1.959964):
 def table(rows):
     BAD = ("changed", "lost"); seen = C.defaultdict(dict); sig = C.defaultdict(str); about = {}
     for r in rows:
-        if r["route"] in ("info", "all"): continue
+        if r["route"] in ("info", "all") or r["aspect"].startswith("preview surface"): continue      # reported on its own
         k = (r["group"], r["kind"], r["route"], r["id"]); seen[k][r["aspect"]] = r["status"]; sig[k] += r["signals"] + r["error"]; about[k + (r["aspect"],)] = named(r)
     out = []
     for g in sorted({k[:3] for k in seen}):
@@ -39,7 +39,7 @@ def trips(rows):
     for mid, end in (("Adobe plugins", "Adobe plugins and back"), ("Blender import", "Blender and back")):
         for (i, k, route, a), r in M.items():
             e = M.get((i, k, end, a))
-            if route == mid and e and {r["status"], e["status"]} <= {"preserved", "changed", "lost"}: out.append(dict(id=i, kind=k, group=r["group"], application=mid.split()[0], aspect=a, middle="right" if r["status"] == "preserved" else "wrong", end="right" if e["status"] == "preserved" else "wrong", middle_detail=r["detail"], end_detail=e["detail"]))
+            if route == mid and not a.startswith("preview surface") and e and {r["status"], e["status"]} <= {"preserved", "changed", "lost"}: out.append(dict(id=i, kind=k, group=r["group"], application=mid.split()[0], aspect=a, middle="right" if r["status"] == "preserved" else "wrong", end="right" if e["status"] == "preserved" else "wrong", middle_detail=r["detail"], end_detail=e["detail"]))
     return out
 
 

@@ -1,29 +1,36 @@
 # What glTF and USD conversion loses without saying so
 
-December 31, 2026, release candidate 0.4. Blender 5.2.6 LTS and 5.3.1 for Linux, OpenUSD 26.11, Khronos glTF validator 2.0.0-dev.3.10, Adobe USD-Fileformat-plugins 2026.12 (commit 58ef483) on OpenUSD 25.11. The counted run and its summary ran in Claude Science in the cloud. Scene writing, single fault checks and the short reproductions ran in the same container's shell, outside Claude Science.
+December 31, 2026, release candidate 0.5. Blender 5.2.6 LTS and 5.3.1 for Linux, OpenUSD 26.11, Khronos glTF validator 2.0.0-dev.3.10, Adobe USD-Fileformat-plugins 2026.12 (commit 58ef483) on OpenUSD 25.11. The counted run and its summary ran in Claude Science in the cloud. Scene writing, single fault checks and the short reproductions ran in the same container's shell, outside Claude Science.
+
+## What changed in release candidate 0.5
+
+Gemini reviewed the paper and code after release candidate 0.4 and found 15 points. Each was checked against the files, and what held up is corrected here. The main ones:
+
+* **Every kind of picture is checked now.** Release candidate 0.4 looked at base colour alone. Roughness, metallic, emission, opacity and normal pictures are now followed as well, and the picture file must exist.
+* **Glass has one rule.** It counts as kept when the file holds it in any material. What a program sees that reads the common USD material alone is reported apart. This removes 15 files from the losses of the Adobe plugins and lists 20 where the common material alone is opaque.
+* **The Blender total no longer mixes settings.** The main table uses one set of options for every scene. The older total had options chosen scene by scene, which is now reported next to it.
+* **A new fault:** the Adobe plugins turn on a white glow in 16 Poly Haven files.
+* **The cause of three small rotation differences is proved** (`real/causes_rotation.py`).
+* **Reader faults fixed**, each with a test: percent signs in file names, properties on every part, cut out materials, chained texture transforms, more kinds of texture coordinates, one normal for a whole mesh, normals of bent outlines, lamp size and colour temperature, and times that fall just before a frame.
 
 ## What changed in release candidate 0.4
 
-GPT reviewed the paper and code. Each criticism was checked against the files, and the errors that held up are corrected here. The main ones:
-
-* **The cause of the missing Adobe pictures was explained too narrowly.** Release candidate 0.3 put all 36 files down to a MaterialX Standard Surface. The files show two causes: 19 use a surface that the plugins do not support, and 17 use OpenPBR, which they do support, with the colour behind a conversion node that they do not follow.
-* **The two faults said to be hidden by Blender's return trips were our own measuring errors.** One compared glass with opacity, the other missed custom properties that sat on another part. Both are withdrawn.
-* **Runs in which an application stops are kept apart from losses**, and a verdict now needs at least half of the sampled corners. A lost picture is counted once.
-* **Glass is judged by how much light passes**, whichever input holds it. This clears Blender's USD export of one fault and adds 15 files in which the plugins leave glass opaque in the common USD material.
-* **One new fault:** the plugins write left-handed USD meshes inside out.
+GPT reviewed release candidate 0.3. The errors that held up: the cause of the missing Adobe pictures was explained too narrowly (there are two), two faults said to be hidden by Blender's return trips were our own measuring errors, runs in which an application stops are kept apart from losses, a verdict needs at least half of the sampled corners, and the plugins write left-handed USD meshes inside out.
 
 ## Result
 
-On Blender 5.2.6 with every preserving option on, 285 expected values were checked and 243 came through. Of the 42 that did not, 39 gave no warning at all. The validators passed every wrong file that Blender wrote with these options. That is expected, since a validator sees only the file and has nothing to compare it with, and it shows why "it validates" is weak evidence.
+On Blender 5.2.6 with one set of preserving options for every scene, 287 expected values were checked and 241 came through. Of the 46 that did not, 42 gave no warning at all. The validators raised no error on any wrong file that Blender wrote with these options. That is expected, since a validator sees only the file and has nothing to compare it with, and it shows why "it validates" is weak evidence.
 
 | Route | Checked | Kept | Announced | Silent, in the manual | Silent, format or app limit | Silent, undocumented |
 |---|---:|---:|---:|---:|---:|---:|
-| Blender to glTF | 98 | 86 | 1 | 5 | 3 | 3 |
+| Blender to glTF | 99 | 84 | 2 | 6 | 3 | 4 |
 | Hand written glTF into Blender | 46 | 44 | 0 | 1 | 0 | 1 |
-| Blender to USD | 89 | 70 | 2 | 7 | 1 | 9 |
+| Blender to USD | 90 | 70 | 2 | 7 | 1 | 10 |
 | Hand written USD into Blender | 52 | 43 | 0 | 2 | 1 | 6 |
 
-Blender 5.3.1 gives the same results with one difference: glTF export stops with an error for the curve scene and the scattered instances when every preserving option is on. 5.2.6 exports the same scenes.
+Of the 189 exported values, Blender keeps 107 at default settings, 154 with the one set and 158 with options chosen for each scene. No single set keeps everything that some setting can keep.
+
+Blender 5.3.1 with the one set stops with an error on glTF export for the curve scene and the scattered instances, which 5.2.6 exports, and keeps an animated colour and an animated lens that 5.2.6 needs another animation mode for.
 
 These counts describe scenes chosen to probe single features. The section on public files below gives rates.
 
@@ -33,17 +40,17 @@ Adobe's open source USD plugins read glTF as USD and write USD as glTF. They are
 
 | Route | Checked | Kept | Announced | Silent, in the README | Silent, format limit | Silent, undocumented |
 |---|---:|---:|---:|---:|---:|---:|
-| Hand written glTF to USD | 46 | 31 | 6 | 0 | 0 | 9 |
+| Hand written glTF to USD | 46 | 30 | 7 | 0 | 0 | 9 |
 | Hand written USD to glTF | 52 | 38 | 0 | 2 | 1 | 11 |
 
-Of 98 expected values, 69 came through and 29 did not. Six losses were announced and 23 were silent. Reading glTF, the plugins usually name an extension they cannot use. Writing USD to glTF, no loss was announced.
+Of 98 expected values, 68 came through and 30 did not. Seven losses were announced and 23 were silent. Reading glTF, the plugins usually name an extension they cannot use. Writing USD to glTF, no loss was announced.
 
 **A round trip through one application can hide a fault.** Two faults here cancel on the way back:
 
 * glTF stores half the width of an orthographic view and USD stores the full width. The plugins copy the number across in both directions. A 6 m view becomes 12 m in glTF, then 6 m again in USD.
 * USD to glTF writes object animation times as frame numbers where glTF wants seconds, so a 2 second clip at 24 frames a second lasts 48 seconds. The file reads back at one frame a second, so a check that compares keys sees the same numbers. The exporter's source converts the times for skeletons and does not for objects.
 
-`repro/adobe_self_round_trip.py` shows both starts and the camera returning to its first value. `return_trips.py` counts how often this happens. Across both applications, 58 values were wrong in the middle file and three of them looked right at the end, all of them orthographic width. The other 55 showed up at the end, with nothing to say which half was wrong.
+`repro/adobe_self_round_trip.py` shows both starts and the camera returning to its first value. `return_trips.py` counts how often this happens. Across both applications, 59 values were wrong in the middle file and three of them looked right at the end, all from the one fault with orthographic width. The other 56 showed up at the end, with nothing to say which half was wrong.
 
 **Other silent faults in the plugins:** left-handed meshes arrive inside out, scattered copies gain an extra one and a switched off point is still written, a child that resets its transform still follows its parent, stepped motion becomes a slide, sparse edits are ignored, every scene in a file is imported together, basic shapes such as Cube vanish, proxy stand ins become visible, and custom properties are dropped.
 
@@ -66,7 +73,7 @@ Found on both versions. Brief web searches only, so a report may exist. Three ha
 
 The suite found these on its own, which is some evidence that it works: alpha written as 1 in USD ([157832](https://projects.blender.org/blender/blender/issues/157832)), parent transform applied despite a reset ([165615](https://projects.blender.org/blender/blender/issues/165615), fixed in the current source, still in 5.3.1), scene unit scale ignored ([365](https://github.com/KhronosGroup/glTF-Blender-IO/issues/365), [100448](https://projects.blender.org/blender/blender/issues/100448)), glTF cubic curves replaced ([2830](https://github.com/KhronosGroup/glTF-Blender-IO/pull/2830)), and constrained parts standing still in multi clip glTF ([2588](https://github.com/KhronosGroup/glTF-Blender-IO/issues/2588)).
 
-All 63 entries, with workarounds, are in [findings.csv](findings.csv).
+All 68 entries, with workarounds, are in [findings.csv](findings.csv).
 
 ## What already exists
 
@@ -93,33 +100,36 @@ The scripts in `real/` took 287 public files through both applications: 40 Poly 
 | glTF into Blender, feature tests | 5 of 88 | 2 to 13% |
 | USD into Blender | 1 of 49 | 0 to 11% |
 | glTF to USD, Adobe, Poly Haven | 1 of 36 | 0 to 14% |
-| glTF to USD, Adobe, Khronos objects | 11 of 42 | 15 to 41% |
-| glTF to USD, Adobe, feature tests | 27 of 90 | 22 to 40% |
+| glTF to USD, Adobe, Khronos objects | 5 of 42 | 5 to 25% |
+| glTF to USD, Adobe, feature tests | 18 of 90 | 13 to 29% |
 | USD to glTF, Adobe, Poly Haven | 36 of 37 | 86 to 100% |
 | USD to glTF, Adobe, Working Group | 3 of 12 | 9 to 53% |
 
-Blender also refused two feature tests that require an extension for hidden nodes, with a clear message. Those are not counted as losses.
+The intervals treat files as independent. Many are related, so the true uncertainty is wider. Blender also refused two feature tests that require an extension for hidden nodes, with a clear message. Those are not counted as losses.
 
 A few causes explain most of it. `real/causes.py` shows all but the last in files of a few triangles, each with a control. `real/options.py` exported every Blender file again with each option alone and combined (`results/options.csv`). `real/causes_public.py` converted the Poly Haven USD files again without MaterialX (`results/causes_public.csv`).
 
-* **Pictures dropped by the Adobe plugins, 36 files, two causes.** The Poly Haven USD files hold a MaterialX material beside a preview surface, and the plugins read the MaterialX one. In 19 files it is a kind they do not support (Standard Surface or a plain MaterialX surface), and the picture is lost with no message. In 17 it is OpenPBR, which they do support, with the base colour behind an `ND_convert_color4_color3` node that they do not follow; the picture is lost with a warning and the colour comes out black. They do not fall back to the preview surface in either case. With MaterialX removed, 31 of the 36 came through with pictures and placement. The other five raise an error over a roughness picture that is missing from the published package, and the file left behind holds the base colour pictures. A separate check of all 40 models, without the size limit, found 22 with an unsupported surface, 17 with OpenPBR and one with no preview surface.
-* **Glass left opaque, 15 files.** From glTF to USD, the plugins keep transmission in OpenPBR and write an opacity of 1 in the preview surface, which has no input made for glass. Without these files the rates are 5 of 42 objects and 18 of 90 feature tests.
-* **Modifiers left out, 13 files.** Blender's glTF export leaves them out by default. Apply Modifiers brings all 13 back.
+* **Pictures dropped by the Adobe plugins, 36 files, two causes.** Base colour and normal pictures go in all 36, roughness in 31, metallic in 23 and opacity in four. The Poly Haven USD files hold a MaterialX material beside a preview surface, and the plugins read the MaterialX one. In 19 files it is a kind they do not support (Standard Surface or a plain MaterialX surface), and the picture is lost with no message. In 17 it is OpenPBR, which they do support, with the base colour behind an `ND_convert_color4_color3` node that they do not follow; the picture is lost with a warning and the colour comes out black. They do not fall back to the preview surface in either case. With MaterialX removed, 31 of the 36 came through with pictures and placement. The other five raise an error over a roughness picture that is missing from the published package, and the file left behind holds the base colour pictures. A separate check of all 40 models, without the size limit, found 22 with an unsupported surface, 17 with OpenPBR and one with no preview surface.
+* **White glow, 16 files.** One is a laptop screen with too few corners for the sampled comparison, which counts 15. OpenPBR holds a colour of emission and a strength. These files set the strength to zero. The plugins write the colour to glTF and leave the strength out, so the material glows at full strength. No message mentions it.
+* **Modifiers left out, 14 files.** Blender's glTF export leaves them out by default. Apply Modifiers brings back 13, and the last also needs Rest Position Armature off.
 * **Parts switched off, singly or with their collection, are exported as visible, 3 files.** Visible Objects fixes all three.
 * **A pose held without animation is reset, 2 files.** Turning Rest Position Armature off fixes both, one of them together with Apply Modifiers.
 * **A light with no colour in glTF becomes black in the plugins' USD, 2 files.** glTF says the default is white.
 * **A shape key held without animation is dropped from USD, 1 file.** Turning Animation on fixes it.
 * **Simple subdivision is not supported by Blender's USD exporter, 1 file.** Blender says so. USD itself has a bilinear scheme.
 
-Turned on alone in all 37 models, Apply Modifiers leaves 5 affected, Visible Objects 15 and Rest Position Armature off 17. All three together leave none, and none of them harmed a model that was sound before.
+Turned on alone in all 37 models, Apply Modifiers leaves 5 affected, Visible Objects 15 and Rest Position Armature off 17. All three together leave none, and none of them harmed a model that was sound before. These are still objects: Apply Modifiers drops shape keys and needs care with animated characters.
 
-On return trips, 124 values were wrong in the Adobe middle files and 19 looked right at the end. All 19 started as glTF, where 42 were wrong: 15 are the glass above. In Blender it was none of 6.
+**Glass in the common material alone, 20 files.** From glTF to USD, the plugins keep glass in OpenPBR and write an opacity of 1 in the preview surface, which has no input made for it. The table counts these as kept. A program that reads the preview surface alone shows solid objects.
+
+On return trips, 200 values were wrong in the Adobe middle files and four looked right at the end, all of which started as glTF. In Blender it was none of six.
 
 ## How far to trust it
 
-* Public files are judged against our own reader. Of 127 values that the plugins changed, Blender's importer agreed with the reader in 121.
+* Public files are judged against our own reader. Blender's importer serves as a second opinion on 206 values that the plugins changed. It agreed on all 174 from Poly Haven, whose files Blender wrote, and on 27 of the 32 others.
 * The public collections are no sample of all work. Poly Haven's glTF and USD files were written by Blender, which may favour Blender's importer.
-* Tangents, clearcoat, sheen, points, lines, picture contents and renders are not compared in public files. Custom properties of Blender files, and motion in files with several clips, are left out.
+* The counted public table joins three passes of the final readers over the files: Blender, the Adobe plugins, and 42 files again after one last small fix. The 1021 Adobe values that ran twice agree in full.
+* Tangents, clearcoat, sheen, points, lines, occlusion, colour spaces, picture contents and renders are not compared in public files. A number that an application moves into a new picture is left unresolved. The brightness of a scene's only light of its type always passes. Custom properties of Blender files, and motion in files with several clips, are left out.
 * The readers use none of the exporters or importers under test. They do rest on the OpenUSD library and on Blender's own evaluation of a scene, so a fault inside those would not show.
 * The suite holds 101 scenes: 54 built in Blender and 47 files written by hand. Every control passes, so each expected value matches Blender's own scene or the hand written file as read by a separate reader.
 * The controls caught mistakes of mine in four scenes and several in the readers. All were fixed before the counted run.

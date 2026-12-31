@@ -1,0 +1,655 @@
+id,group,kind,file,errors,warnings,error_codes,validator
+ClassicNightstand_01,Poly Haven,gltf,source,0,1,,2.0.0-dev.3.10
+Television_01,Poly Haven,gltf,source,0,1,,2.0.0-dev.3.10
+anthurium_botany_01,Poly Haven,gltf,source,0,6,,2.0.0-dev.3.10
+bench_vice_01,Poly Haven,gltf,source,0,4,,2.0.0-dev.3.10
+bronze_ray_statue,Poly Haven,gltf,source,0,1,,2.0.0-dev.3.10
+cassette_player,Poly Haven,gltf,source,0,3,,2.0.0-dev.3.10
+cigarette_pack,Poly Haven,gltf,source,0,4,,2.0.0-dev.3.10
+classic_laptop,Poly Haven,gltf,source,0,3,,2.0.0-dev.3.10
+cleaner_tin_01,Poly Haven,gltf,source,0,1,,2.0.0-dev.3.10
+dead_quiver_branch_02,Poly Haven,gltf,source,0,1,,2.0.0-dev.3.10
+fish_knife,Poly Haven,gltf,source,0,2,,2.0.0-dev.3.10
+gothic_coffee_table,Poly Haven,gltf,source,0,1,,2.0.0-dev.3.10
+grass_bermuda_01,Poly Haven,gltf,source,0,21,,2.0.0-dev.3.10
+horse_statue_01,Poly Haven,gltf,source,0,2,,2.0.0-dev.3.10
+industrial_wall_sconce,Poly Haven,gltf,source,0,1,,2.0.0-dev.3.10
+island_tree_02,Poly Haven,gltf,source,0,3,,2.0.0-dev.3.10
+lantern_chandelier_01,Poly Haven,gltf,source,0,2,,2.0.0-dev.3.10
+lemon,Poly Haven,gltf,source,0,1,,2.0.0-dev.3.10
+metal_jerrycan,Poly Haven,gltf,source,0,1,,2.0.0-dev.3.10
+metal_jug,Poly Haven,gltf,source,0,1,,2.0.0-dev.3.10
+metal_stool_03,Poly Haven,gltf,source,0,1,,2.0.0-dev.3.10
+modified_thermos,Poly Haven,gltf,source,0,1,,2.0.0-dev.3.10
+moon_rock_05,Poly Haven,gltf,source,0,1,,2.0.0-dev.3.10
+mountainside,Poly Haven,gltf,source,0,1,,2.0.0-dev.3.10
+namaqualand_rocks_01,Poly Haven,gltf,source,0,4,,2.0.0-dev.3.10
+pastic_torch_6v,Poly Haven,gltf,source,0,2,,2.0.0-dev.3.10
+pine_sapling_small,Poly Haven,gltf,source,0,6,,2.0.0-dev.3.10
+plastic_jerrycan,Poly Haven,gltf,source,0,1,,2.0.0-dev.3.10
+portable_cassette_player,Poly Haven,gltf,source,0,5,,2.0.0-dev.3.10
+potted_plant_01,Poly Haven,gltf,source,0,4,,2.0.0-dev.3.10
+potted_plant_02,Poly Haven,gltf,source,0,3,,2.0.0-dev.3.10
+rubber_boots,Poly Haven,gltf,source,0,4,,2.0.0-dev.3.10
+shrub_04,Poly Haven,gltf,source,0,1,,2.0.0-dev.3.10
+steel_frame_shelves_02,Poly Haven,gltf,source,0,1,,2.0.0-dev.3.10
+stick_grenade,Poly Haven,gltf,source,0,1,,2.0.0-dev.3.10
+television_02,Poly Haven,gltf,source,0,1,,2.0.0-dev.3.10
+vintage_electric_kettle,Poly Haven,gltf,source,0,2,,2.0.0-dev.3.10
+vintage_stapler,Poly Haven,gltf,source,0,4,,2.0.0-dev.3.10
+vintage_video_camera,Poly Haven,gltf,source,0,2,,2.0.0-dev.3.10
+wooden_military_crate,Poly Haven,gltf,source,0,3,,2.0.0-dev.3.10
+ABeautifulGame,Khronos objects,gltf,source,0,15,,2.0.0-dev.3.10
+AlphaBlendModeTest,Khronos feature tests,gltf,source,0,0,,2.0.0-dev.3.10
+AnimatedColorsCube,Khronos feature tests,gltf,source,0,0,,2.0.0-dev.3.10
+AnimatedCube,Khronos feature tests,gltf,source,0,0,,2.0.0-dev.3.10
+AnimatedMorphCube,Khronos feature tests,gltf,source,0,0,,2.0.0-dev.3.10
+AnimatedTriangle,Khronos feature tests,gltf,source,0,0,,2.0.0-dev.3.10
+AnimationPointerUVs,Khronos feature tests,gltf,source,0,12,,2.0.0-dev.3.10
+AnisotropyBarnLamp,Khronos objects,gltf,source,0,0,,2.0.0-dev.3.10
+AnisotropyDiscTest,Khronos feature tests,gltf,source,0,0,,2.0.0-dev.3.10
+AnisotropyRotationTest,Khronos feature tests,gltf,source,0,0,,2.0.0-dev.3.10
+AnisotropyStrengthTest,Khronos feature tests,gltf,source,0,0,,2.0.0-dev.3.10
+AntiqueCamera,Khronos objects,gltf,source,0,2,,2.0.0-dev.3.10
+AttenuationTest,Khronos feature tests,gltf,source,0,0,,2.0.0-dev.3.10
+Avocado,Khronos objects,gltf,source,0,0,,2.0.0-dev.3.10
+BarramundiFish,Khronos objects,gltf,source,0,0,,2.0.0-dev.3.10
+BoomBox,Khronos objects,gltf,source,0,0,,2.0.0-dev.3.10
+BoomBoxWithAxes,Khronos feature tests,gltf,source,0,0,,2.0.0-dev.3.10
+Box_With_Spaces,Khronos feature tests,gltf,source,0,1,,2.0.0-dev.3.10
+Box,Khronos feature tests,gltf,source,0,0,,2.0.0-dev.3.10
+BoxAnimated,Khronos feature tests,gltf,source,0,0,,2.0.0-dev.3.10
+BoxInterleaved,Khronos feature tests,gltf,source,0,0,,2.0.0-dev.3.10
+BoxTextured,Khronos feature tests,gltf,source,0,0,,2.0.0-dev.3.10
+BoxTexturedNonPowerOfTwo,Khronos feature tests,gltf,source,0,0,,2.0.0-dev.3.10
+BoxVertexColors,Khronos feature tests,gltf,source,0,0,,2.0.0-dev.3.10
+Cameras,Khronos feature tests,gltf,source,0,0,,2.0.0-dev.3.10
+CarConcept,Khronos objects,gltf,source,0,0,,2.0.0-dev.3.10
+CarbonFibre,Khronos feature tests,gltf,source,0,1,,2.0.0-dev.3.10
+CesiumMan,Khronos objects,gltf,source,0,1,,2.0.0-dev.3.10
+CesiumMilkTruck,Khronos objects,gltf,source,0,0,,2.0.0-dev.3.10
+ChairDamaskPurplegold,Khronos objects,gltf,source,0,9,,2.0.0-dev.3.10
+ChronographWatch,Khronos objects,gltf,source,0,0,,2.0.0-dev.3.10
+ClearCoatCarPaint,Khronos feature tests,gltf,source,0,1,,2.0.0-dev.3.10
+ClearCoatTest,Khronos feature tests,gltf,source,0,0,,2.0.0-dev.3.10
+ClearcoatWicker,Khronos feature tests,gltf,source,0,1,,2.0.0-dev.3.10
+CommercialRefrigerator,Khronos objects,gltf,source,0,0,,2.0.0-dev.3.10
+CompareAlphaCoverage,Khronos feature tests,gltf,source,0,6,,2.0.0-dev.3.10
+CompareAmbientOcclusion,Khronos feature tests,gltf,source,0,0,,2.0.0-dev.3.10
+CompareAnisotropy,Khronos feature tests,gltf,source,0,4,,2.0.0-dev.3.10
+CompareBaseColor,Khronos feature tests,gltf,source,0,0,,2.0.0-dev.3.10
+CompareClearcoat,Khronos feature tests,gltf,source,0,0,,2.0.0-dev.3.10
+CompareDispersion,Khronos feature tests,gltf,source,0,0,,2.0.0-dev.3.10
+CompareEmissiveStrength,Khronos feature tests,gltf,source,0,0,,2.0.0-dev.3.10
+CompareIor,Khronos feature tests,gltf,source,0,0,,2.0.0-dev.3.10
+CompareIridescence,Khronos feature tests,gltf,source,0,0,,2.0.0-dev.3.10
+CompareMetallic,Khronos feature tests,gltf,source,0,0,,2.0.0-dev.3.10
+CompareNormal,Khronos feature tests,gltf,source,0,1,,2.0.0-dev.3.10
+CompareRoughness,Khronos feature tests,gltf,source,0,0,,2.0.0-dev.3.10
+CompareSheen,Khronos feature tests,gltf,source,0,2,,2.0.0-dev.3.10
+CompareSpecular,Khronos feature tests,gltf,source,0,0,,2.0.0-dev.3.10
+CompareTransmission,Khronos feature tests,gltf,source,0,0,,2.0.0-dev.3.10
+CompareVolume,Khronos feature tests,gltf,source,0,0,,2.0.0-dev.3.10
+Corset,Khronos objects,gltf,source,0,0,,2.0.0-dev.3.10
+Cube,Khronos feature tests,gltf,source,0,0,,2.0.0-dev.3.10
+CubeVisibility,Khronos feature tests,gltf,source,0,0,,2.0.0-dev.3.10
+DiffuseTransmissionPlant,Khronos objects,gltf,source,0,9,,2.0.0-dev.3.10
+DiffuseTransmissionTeacup,Khronos objects,gltf,source,0,2,,2.0.0-dev.3.10
+DiffuseTransmissionTest,Khronos objects,gltf,source,0,0,,2.0.0-dev.3.10
+DirectionalLight,Khronos feature tests,gltf,source,0,0,,2.0.0-dev.3.10
+DispersionTest,Khronos feature tests,gltf,source,0,0,,2.0.0-dev.3.10
+EmissiveStrengthTest,Khronos feature tests,gltf,source,0,0,,2.0.0-dev.3.10
+FlightHelmet,Khronos objects,gltf,source,0,0,,2.0.0-dev.3.10
+Fox,Khronos objects,gltf,source,0,0,,2.0.0-dev.3.10
+GlamVelvetSofa,Khronos objects,gltf,source,0,1,,2.0.0-dev.3.10
+GlassBrokenWindow,Khronos objects,gltf,source,0,1,,2.0.0-dev.3.10
+GlassHurricaneCandleHolder,Khronos objects,gltf,source,0,0,,2.0.0-dev.3.10
+GlassVaseFlowers,Khronos objects,gltf,source,0,1,,2.0.0-dev.3.10
+IORTestGrid,Khronos feature tests,gltf,source,0,0,,2.0.0-dev.3.10
+InterpolationTest,Khronos feature tests,gltf,source,0,0,,2.0.0-dev.3.10
+IridescenceAbalone,Khronos feature tests,gltf,source,0,1,,2.0.0-dev.3.10
+IridescenceDielectricSpheres,Khronos feature tests,gltf,source,0,0,,2.0.0-dev.3.10
+IridescenceLamp,Khronos objects,gltf,source,0,0,,2.0.0-dev.3.10
+IridescenceMetallicSpheres,Khronos feature tests,gltf,source,0,0,,2.0.0-dev.3.10
+IridescenceSuzanne,Khronos feature tests,gltf,source,0,0,,2.0.0-dev.3.10
+IridescentDishWithOlives,Khronos objects,gltf,source,0,3,,2.0.0-dev.3.10
+Lantern,Khronos objects,gltf,source,0,0,,2.0.0-dev.3.10
+LightVisibility,Khronos feature tests,gltf,source,0,0,,2.0.0-dev.3.10
+LightsPunctualLamp,Khronos objects,gltf,source,0,0,,2.0.0-dev.3.10
+MandarinOrange,Khronos objects,gltf,source,0,1,,2.0.0-dev.3.10
+MaterialsVariantsShoe,Khronos objects,gltf,source,0,1,,2.0.0-dev.3.10
+MeshPrimitiveModes,Khronos feature tests,gltf,source,0,0,,2.0.0-dev.3.10
+MeshoptCubeTest,Khronos feature tests,gltf,source,0,0,,2.0.0-dev.3.10
+MetalRoughSpheres,Khronos feature tests,gltf,source,0,0,,2.0.0-dev.3.10
+MetalRoughSpheresNoTextures,Khronos feature tests,gltf,source,0,0,,2.0.0-dev.3.10
+MorphPrimitivesTest,Khronos feature tests,gltf,source,0,0,,2.0.0-dev.3.10
+MorphStressTest,Khronos feature tests,gltf,source,0,0,,2.0.0-dev.3.10
+MosquitoInAmber,Khronos objects,gltf,source,0,0,,2.0.0-dev.3.10
+MultiUVTest,Khronos feature tests,gltf,source,0,0,,2.0.0-dev.3.10
+MultipleScenes,Khronos feature tests,gltf,source,0,0,,2.0.0-dev.3.10
+NegativeScaleTest,Khronos feature tests,gltf,source,0,0,,2.0.0-dev.3.10
+NodePerformanceTest,Khronos feature tests,gltf,source,0,0,,2.0.0-dev.3.10
+NodeVisibilityTest,Khronos feature tests,gltf,source,0,0,,2.0.0-dev.3.10
+NormalTangentMirrorTest,Khronos feature tests,gltf,source,0,0,,2.0.0-dev.3.10
+NormalTangentTest,Khronos feature tests,gltf,source,0,1,,2.0.0-dev.3.10
+OrientationTest,Khronos feature tests,gltf,source,0,0,,2.0.0-dev.3.10
+PointLightIntensityTest,Khronos feature tests,gltf,source,0,0,,2.0.0-dev.3.10
+PotOfCoals,Khronos objects,gltf,source,0,2,,2.0.0-dev.3.10
+PotOfCoalsAnimationPointer,Khronos objects,gltf,source,0,3,,2.0.0-dev.3.10
+PrimitiveModeNormalsTest,Khronos feature tests,gltf,source,0,0,,2.0.0-dev.3.10
+RecursiveSkeletons,Khronos feature tests,gltf,source,0,0,,2.0.0-dev.3.10
+RiggedFigure,Khronos objects,gltf,source,0,1,,2.0.0-dev.3.10
+RiggedSimple,Khronos feature tests,gltf,source,0,1,,2.0.0-dev.3.10
+ScatterAnemone,Khronos objects,gltf,source,0,0,,2.0.0-dev.3.10
+ScatterAnisotropy,Khronos objects,gltf,source,0,0,,2.0.0-dev.3.10
+ScatterColorAndDensity,Khronos objects,gltf,source,0,0,,2.0.0-dev.3.10
+ScatterPlant,Khronos objects,gltf,source,0,2,,2.0.0-dev.3.10
+ScatterStrength,Khronos objects,gltf,source,0,0,,2.0.0-dev.3.10
+ScatterStrengthThin-Walled,Khronos objects,gltf,source,0,0,,2.0.0-dev.3.10
+ScatterTest,Khronos feature tests,gltf,source,0,0,,2.0.0-dev.3.10
+ScatteringSkull,Khronos feature tests,gltf,source,0,0,,2.0.0-dev.3.10
+SciFiHelmet,Khronos objects,gltf,source,0,0,,2.0.0-dev.3.10
+SheenChair,Khronos objects,gltf,source,0,1,,2.0.0-dev.3.10
+SheenCloth,Khronos objects,gltf,source,0,0,,2.0.0-dev.3.10
+SheenTestGrid,Khronos feature tests,gltf,source,0,0,,2.0.0-dev.3.10
+SheenWoodLeatherSofa,Khronos objects,gltf,source,0,6,,2.0.0-dev.3.10
+SimpleInstancing,Khronos feature tests,gltf,source,0,0,,2.0.0-dev.3.10
+SimpleMaterial,Khronos feature tests,gltf,source,0,0,,2.0.0-dev.3.10
+SimpleMeshes,Khronos feature tests,gltf,source,0,0,,2.0.0-dev.3.10
+SimpleMorph,Khronos feature tests,gltf,source,0,0,,2.0.0-dev.3.10
+SimpleSkin,Khronos feature tests,gltf,source,0,0,,2.0.0-dev.3.10
+SimpleSparseAccessor,Khronos feature tests,gltf,source,0,0,,2.0.0-dev.3.10
+SimpleTexture,Khronos feature tests,gltf,source,0,0,,2.0.0-dev.3.10
+SpecGlossVsMetalRough,Khronos feature tests,gltf,source,0,0,,2.0.0-dev.3.10
+SpecularSilkPouf,Khronos objects,gltf,source,0,1,,2.0.0-dev.3.10
+SpecularTest,Khronos feature tests,gltf,source,0,0,,2.0.0-dev.3.10
+StainedGlassLamp,Khronos objects,gltf,source,0,4,,2.0.0-dev.3.10
+SunglassesKhronos,Khronos objects,gltf,source,0,0,,2.0.0-dev.3.10
+Suzanne,Khronos objects,gltf,source,0,0,,2.0.0-dev.3.10
+TextureCoordinateTest,Khronos feature tests,gltf,source,0,0,,2.0.0-dev.3.10
+TextureEncodingTest,Khronos feature tests,gltf,source,0,4,,2.0.0-dev.3.10
+TextureLinearInterpolationTest,Khronos feature tests,gltf,source,0,0,,2.0.0-dev.3.10
+TextureSettingsTest,Khronos feature tests,gltf,source,0,0,,2.0.0-dev.3.10
+TextureTransformMultiTest,Khronos feature tests,gltf,source,0,0,,2.0.0-dev.3.10
+TextureTransformTest,Khronos feature tests,gltf,source,0,0,,2.0.0-dev.3.10
+ToyCar,Khronos objects,gltf,source,0,2,,2.0.0-dev.3.10
+TrafficCone,Khronos objects,gltf,source,0,0,,2.0.0-dev.3.10
+TransmissionOrderTest,Khronos feature tests,gltf,source,0,0,,2.0.0-dev.3.10
+TransmissionRoughnessTest,Khronos feature tests,gltf,source,0,0,,2.0.0-dev.3.10
+TransmissionTest,Khronos feature tests,gltf,source,0,0,,2.0.0-dev.3.10
+TransmissionThinwallTestGrid,Khronos feature tests,gltf,source,0,0,,2.0.0-dev.3.10
+Triangle,Khronos feature tests,gltf,source,0,0,,2.0.0-dev.3.10
+TriangleWithoutIndices,Khronos feature tests,gltf,source,0,0,,2.0.0-dev.3.10
+TwoSidedPlane,Khronos feature tests,gltf,source,0,0,,2.0.0-dev.3.10
+USDShaderBallForGltf,Khronos objects,gltf,source,0,0,,2.0.0-dev.3.10
+UnlitTest,Khronos feature tests,gltf,source,0,0,,2.0.0-dev.3.10
+VertexColorTest,Khronos feature tests,gltf,source,0,0,,2.0.0-dev.3.10
+WaterBottle,Khronos objects,gltf,source,0,0,,2.0.0-dev.3.10
+XmpMetadataRoundedCube,Khronos feature tests,gltf,source,0,0,,2.0.0-dev.3.10
+ClassicNightstand_01,Poly Haven,blend,"Blender export, defaults",0,1,,2.0.0-dev.3.10
+ClassicNightstand_01,Poly Haven,blend,"Blender export, options on",0,1,,2.0.0-dev.3.10
+ClassicNightstand_01,Poly Haven,gltf,"Adobe plugins, glTF to USD to glTF",0,1,,2.0.0-dev.3.10
+ClassicNightstand_01,Poly Haven,gltf,"Blender, glTF in and out",0,1,,2.0.0-dev.3.10
+ClassicNightstand_01,Poly Haven,usd,"Adobe plugins, USD to glTF",0,0,,2.0.0-dev.3.10
+Television_01,Poly Haven,blend,"Blender export, defaults",0,1,,2.0.0-dev.3.10
+Television_01,Poly Haven,blend,"Blender export, options on",0,1,,2.0.0-dev.3.10
+Television_01,Poly Haven,gltf,"Adobe plugins, glTF to USD to glTF",0,1,,2.0.0-dev.3.10
+Television_01,Poly Haven,gltf,"Blender, glTF in and out",0,1,,2.0.0-dev.3.10
+Television_01,Poly Haven,usd,"Adobe plugins, USD to glTF",0,0,,2.0.0-dev.3.10
+anthurium_botany_01,Poly Haven,blend,"Blender export, defaults",0,6,,2.0.0-dev.3.10
+anthurium_botany_01,Poly Haven,blend,"Blender export, options on",0,6,,2.0.0-dev.3.10
+anthurium_botany_01,Poly Haven,gltf,"Adobe plugins, glTF to USD to glTF",0,6,,2.0.0-dev.3.10
+anthurium_botany_01,Poly Haven,gltf,"Blender, glTF in and out",0,6,,2.0.0-dev.3.10
+anthurium_botany_01,Poly Haven,usd,"Adobe plugins, USD to glTF",0,0,,2.0.0-dev.3.10
+bench_vice_01,Poly Haven,blend,"Blender export, defaults",0,4,,2.0.0-dev.3.10
+bench_vice_01,Poly Haven,blend,"Blender export, options on",0,4,,2.0.0-dev.3.10
+bench_vice_01,Poly Haven,gltf,"Adobe plugins, glTF to USD to glTF",0,8,,2.0.0-dev.3.10
+bench_vice_01,Poly Haven,gltf,"Blender, glTF in and out",0,8,,2.0.0-dev.3.10
+bench_vice_01,Poly Haven,usd,"Adobe plugins, USD to glTF",0,4,,2.0.0-dev.3.10
+bronze_ray_statue,Poly Haven,blend,"Blender export, defaults",0,1,,2.0.0-dev.3.10
+bronze_ray_statue,Poly Haven,blend,"Blender export, options on",0,1,,2.0.0-dev.3.10
+bronze_ray_statue,Poly Haven,gltf,"Adobe plugins, glTF to USD to glTF",0,1,,2.0.0-dev.3.10
+bronze_ray_statue,Poly Haven,gltf,"Blender, glTF in and out",0,1,,2.0.0-dev.3.10
+bronze_ray_statue,Poly Haven,usd,"Adobe plugins, USD to glTF",0,0,,2.0.0-dev.3.10
+cassette_player,Poly Haven,blend,"Blender export, defaults",0,3,,2.0.0-dev.3.10
+cassette_player,Poly Haven,blend,"Blender export, options on",0,3,,2.0.0-dev.3.10
+cassette_player,Poly Haven,gltf,"Adobe plugins, glTF to USD to glTF",0,3,,2.0.0-dev.3.10
+cassette_player,Poly Haven,gltf,"Blender, glTF in and out",0,3,,2.0.0-dev.3.10
+cassette_player,Poly Haven,usd,"Adobe plugins, USD to glTF",0,0,,2.0.0-dev.3.10
+cigarette_pack,Poly Haven,blend,"Blender export, defaults",0,5,,2.0.0-dev.3.10
+cigarette_pack,Poly Haven,blend,"Blender export, options on",0,5,,2.0.0-dev.3.10
+cigarette_pack,Poly Haven,gltf,"Adobe plugins, glTF to USD to glTF",0,4,,2.0.0-dev.3.10
+cigarette_pack,Poly Haven,gltf,"Blender, glTF in and out",0,4,,2.0.0-dev.3.10
+cigarette_pack,Poly Haven,usd,"Adobe plugins, USD to glTF",0,2,,2.0.0-dev.3.10
+classic_laptop,Poly Haven,blend,"Blender export, defaults",0,3,,2.0.0-dev.3.10
+classic_laptop,Poly Haven,blend,"Blender export, options on",0,3,,2.0.0-dev.3.10
+classic_laptop,Poly Haven,gltf,"Adobe plugins, glTF to USD to glTF",0,3,,2.0.0-dev.3.10
+classic_laptop,Poly Haven,gltf,"Blender, glTF in and out",0,3,,2.0.0-dev.3.10
+classic_laptop,Poly Haven,usd,"Adobe plugins, USD to glTF",0,0,,2.0.0-dev.3.10
+cleaner_tin_01,Poly Haven,blend,"Blender export, defaults",0,1,,2.0.0-dev.3.10
+cleaner_tin_01,Poly Haven,blend,"Blender export, options on",0,1,,2.0.0-dev.3.10
+cleaner_tin_01,Poly Haven,gltf,"Adobe plugins, glTF to USD to glTF",0,1,,2.0.0-dev.3.10
+cleaner_tin_01,Poly Haven,gltf,"Blender, glTF in and out",0,1,,2.0.0-dev.3.10
+cleaner_tin_01,Poly Haven,usd,"Adobe plugins, USD to glTF",0,0,,2.0.0-dev.3.10
+dead_quiver_branch_02,Poly Haven,blend,"Blender export, defaults",0,1,,2.0.0-dev.3.10
+dead_quiver_branch_02,Poly Haven,blend,"Blender export, options on",0,1,,2.0.0-dev.3.10
+dead_quiver_branch_02,Poly Haven,gltf,"Adobe plugins, glTF to USD to glTF",0,1,,2.0.0-dev.3.10
+dead_quiver_branch_02,Poly Haven,gltf,"Blender, glTF in and out",0,1,,2.0.0-dev.3.10
+dead_quiver_branch_02,Poly Haven,usd,"Adobe plugins, USD to glTF",0,0,,2.0.0-dev.3.10
+fish_knife,Poly Haven,blend,"Blender export, defaults",0,2,,2.0.0-dev.3.10
+fish_knife,Poly Haven,blend,"Blender export, options on",0,2,,2.0.0-dev.3.10
+fish_knife,Poly Haven,gltf,"Adobe plugins, glTF to USD to glTF",0,2,,2.0.0-dev.3.10
+fish_knife,Poly Haven,gltf,"Blender, glTF in and out",0,2,,2.0.0-dev.3.10
+fish_knife,Poly Haven,usd,"Adobe plugins, USD to glTF",0,0,,2.0.0-dev.3.10
+gothic_coffee_table,Poly Haven,blend,"Blender export, defaults",0,1,,2.0.0-dev.3.10
+gothic_coffee_table,Poly Haven,blend,"Blender export, options on",0,1,,2.0.0-dev.3.10
+gothic_coffee_table,Poly Haven,gltf,"Adobe plugins, glTF to USD to glTF",0,1,,2.0.0-dev.3.10
+gothic_coffee_table,Poly Haven,gltf,"Blender, glTF in and out",0,1,,2.0.0-dev.3.10
+gothic_coffee_table,Poly Haven,usd,"Adobe plugins, USD to glTF",0,0,,2.0.0-dev.3.10
+grass_bermuda_01,Poly Haven,blend,"Blender export, defaults",0,42,,2.0.0-dev.3.10
+grass_bermuda_01,Poly Haven,blend,"Blender export, options on",0,43,,2.0.0-dev.3.10
+grass_bermuda_01,Poly Haven,gltf,"Adobe plugins, glTF to USD to glTF",0,21,,2.0.0-dev.3.10
+grass_bermuda_01,Poly Haven,gltf,"Blender, glTF in and out",0,21,,2.0.0-dev.3.10
+grass_bermuda_01,Poly Haven,usd,"Adobe plugins, USD to glTF",0,0,,2.0.0-dev.3.10
+horse_statue_01,Poly Haven,blend,"Blender export, defaults",0,2,,2.0.0-dev.3.10
+horse_statue_01,Poly Haven,blend,"Blender export, options on",0,2,,2.0.0-dev.3.10
+horse_statue_01,Poly Haven,gltf,"Adobe plugins, glTF to USD to glTF",0,2,,2.0.0-dev.3.10
+horse_statue_01,Poly Haven,gltf,"Blender, glTF in and out",0,2,,2.0.0-dev.3.10
+horse_statue_01,Poly Haven,usd,"Adobe plugins, USD to glTF",0,1,,2.0.0-dev.3.10
+industrial_wall_sconce,Poly Haven,blend,"Blender export, defaults",0,1,,2.0.0-dev.3.10
+industrial_wall_sconce,Poly Haven,blend,"Blender export, options on",0,1,,2.0.0-dev.3.10
+industrial_wall_sconce,Poly Haven,gltf,"Adobe plugins, glTF to USD to glTF",0,1,,2.0.0-dev.3.10
+industrial_wall_sconce,Poly Haven,gltf,"Blender, glTF in and out",0,1,,2.0.0-dev.3.10
+industrial_wall_sconce,Poly Haven,usd,"Adobe plugins, USD to glTF",0,0,,2.0.0-dev.3.10
+island_tree_02,Poly Haven,blend,"Blender export, defaults",0,28,,2.0.0-dev.3.10
+island_tree_02,Poly Haven,blend,"Blender export, options on",0,30,,2.0.0-dev.3.10
+lantern_chandelier_01,Poly Haven,blend,"Blender export, defaults",0,2,,2.0.0-dev.3.10
+lantern_chandelier_01,Poly Haven,blend,"Blender export, options on",0,2,,2.0.0-dev.3.10
+lantern_chandelier_01,Poly Haven,gltf,"Adobe plugins, glTF to USD to glTF",0,2,,2.0.0-dev.3.10
+lantern_chandelier_01,Poly Haven,gltf,"Blender, glTF in and out",0,2,,2.0.0-dev.3.10
+lantern_chandelier_01,Poly Haven,usd,"Adobe plugins, USD to glTF",0,0,,2.0.0-dev.3.10
+lemon,Poly Haven,blend,"Blender export, defaults",0,1,,2.0.0-dev.3.10
+lemon,Poly Haven,blend,"Blender export, options on",0,1,,2.0.0-dev.3.10
+lemon,Poly Haven,gltf,"Adobe plugins, glTF to USD to glTF",0,1,,2.0.0-dev.3.10
+lemon,Poly Haven,gltf,"Blender, glTF in and out",0,1,,2.0.0-dev.3.10
+lemon,Poly Haven,usd,"Adobe plugins, USD to glTF",0,0,,2.0.0-dev.3.10
+metal_jerrycan,Poly Haven,blend,"Blender export, defaults",0,1,,2.0.0-dev.3.10
+metal_jerrycan,Poly Haven,blend,"Blender export, options on",0,1,,2.0.0-dev.3.10
+metal_jerrycan,Poly Haven,gltf,"Adobe plugins, glTF to USD to glTF",0,1,,2.0.0-dev.3.10
+metal_jerrycan,Poly Haven,gltf,"Blender, glTF in and out",0,1,,2.0.0-dev.3.10
+metal_jerrycan,Poly Haven,usd,"Adobe plugins, USD to glTF",0,0,,2.0.0-dev.3.10
+metal_jug,Poly Haven,blend,"Blender export, defaults",0,1,,2.0.0-dev.3.10
+metal_jug,Poly Haven,blend,"Blender export, options on",0,1,,2.0.0-dev.3.10
+metal_jug,Poly Haven,gltf,"Adobe plugins, glTF to USD to glTF",0,1,,2.0.0-dev.3.10
+metal_jug,Poly Haven,gltf,"Blender, glTF in and out",0,1,,2.0.0-dev.3.10
+metal_jug,Poly Haven,usd,"Adobe plugins, USD to glTF",0,0,,2.0.0-dev.3.10
+metal_stool_03,Poly Haven,blend,"Blender export, defaults",0,1,,2.0.0-dev.3.10
+metal_stool_03,Poly Haven,blend,"Blender export, options on",0,1,,2.0.0-dev.3.10
+metal_stool_03,Poly Haven,gltf,"Adobe plugins, glTF to USD to glTF",0,1,,2.0.0-dev.3.10
+metal_stool_03,Poly Haven,gltf,"Blender, glTF in and out",0,1,,2.0.0-dev.3.10
+metal_stool_03,Poly Haven,usd,"Adobe plugins, USD to glTF",0,0,,2.0.0-dev.3.10
+modified_thermos,Poly Haven,blend,"Blender export, defaults",0,1,,2.0.0-dev.3.10
+modified_thermos,Poly Haven,blend,"Blender export, options on",0,1,,2.0.0-dev.3.10
+modified_thermos,Poly Haven,gltf,"Adobe plugins, glTF to USD to glTF",0,1,,2.0.0-dev.3.10
+modified_thermos,Poly Haven,gltf,"Blender, glTF in and out",0,1,,2.0.0-dev.3.10
+modified_thermos,Poly Haven,usd,"Adobe plugins, USD to glTF",0,0,,2.0.0-dev.3.10
+moon_rock_05,Poly Haven,blend,"Blender export, defaults",0,4,,2.0.0-dev.3.10
+moon_rock_05,Poly Haven,blend,"Blender export, options on",0,4,,2.0.0-dev.3.10
+moon_rock_05,Poly Haven,gltf,"Adobe plugins, glTF to USD to glTF",0,1,,2.0.0-dev.3.10
+moon_rock_05,Poly Haven,gltf,"Blender, glTF in and out",0,1,,2.0.0-dev.3.10
+moon_rock_05,Poly Haven,usd,"Adobe plugins, USD to glTF",0,0,,2.0.0-dev.3.10
+mountainside,Poly Haven,blend,"Blender export, defaults",0,4,,2.0.0-dev.3.10
+mountainside,Poly Haven,blend,"Blender export, options on",0,4,,2.0.0-dev.3.10
+namaqualand_rocks_01,Poly Haven,blend,"Blender export, defaults",0,16,,2.0.0-dev.3.10
+namaqualand_rocks_01,Poly Haven,blend,"Blender export, options on",0,16,,2.0.0-dev.3.10
+namaqualand_rocks_01,Poly Haven,gltf,"Adobe plugins, glTF to USD to glTF",0,4,,2.0.0-dev.3.10
+namaqualand_rocks_01,Poly Haven,gltf,"Blender, glTF in and out",0,4,,2.0.0-dev.3.10
+namaqualand_rocks_01,Poly Haven,usd,"Adobe plugins, USD to glTF",0,0,,2.0.0-dev.3.10
+pastic_torch_6v,Poly Haven,blend,"Blender export, defaults",0,2,,2.0.0-dev.3.10
+pastic_torch_6v,Poly Haven,blend,"Blender export, options on",0,2,,2.0.0-dev.3.10
+pastic_torch_6v,Poly Haven,gltf,"Adobe plugins, glTF to USD to glTF",0,2,,2.0.0-dev.3.10
+pastic_torch_6v,Poly Haven,gltf,"Blender, glTF in and out",0,2,,2.0.0-dev.3.10
+pastic_torch_6v,Poly Haven,usd,"Adobe plugins, USD to glTF",0,0,,2.0.0-dev.3.10
+pine_sapling_small,Poly Haven,blend,"Blender export, defaults",0,8,,2.0.0-dev.3.10
+pine_sapling_small,Poly Haven,blend,"Blender export, options on",0,8,,2.0.0-dev.3.10
+plastic_jerrycan,Poly Haven,blend,"Blender export, defaults",0,1,,2.0.0-dev.3.10
+plastic_jerrycan,Poly Haven,blend,"Blender export, options on",0,1,,2.0.0-dev.3.10
+plastic_jerrycan,Poly Haven,gltf,"Adobe plugins, glTF to USD to glTF",0,1,,2.0.0-dev.3.10
+plastic_jerrycan,Poly Haven,gltf,"Blender, glTF in and out",0,1,,2.0.0-dev.3.10
+plastic_jerrycan,Poly Haven,usd,"Adobe plugins, USD to glTF",0,0,,2.0.0-dev.3.10
+portable_cassette_player,Poly Haven,blend,"Blender export, defaults",0,5,,2.0.0-dev.3.10
+portable_cassette_player,Poly Haven,blend,"Blender export, options on",0,5,,2.0.0-dev.3.10
+portable_cassette_player,Poly Haven,gltf,"Adobe plugins, glTF to USD to glTF",0,5,,2.0.0-dev.3.10
+portable_cassette_player,Poly Haven,gltf,"Blender, glTF in and out",0,5,,2.0.0-dev.3.10
+portable_cassette_player,Poly Haven,usd,"Adobe plugins, USD to glTF",0,0,,2.0.0-dev.3.10
+potted_plant_01,Poly Haven,blend,"Blender export, defaults",0,6,,2.0.0-dev.3.10
+potted_plant_01,Poly Haven,blend,"Blender export, options on",0,6,,2.0.0-dev.3.10
+potted_plant_01,Poly Haven,usd,"Adobe plugins, USD to glTF",0,0,,2.0.0-dev.3.10
+potted_plant_02,Poly Haven,blend,"Blender export, defaults",0,5,,2.0.0-dev.3.10
+potted_plant_02,Poly Haven,blend,"Blender export, options on",0,5,,2.0.0-dev.3.10
+potted_plant_02,Poly Haven,gltf,"Adobe plugins, glTF to USD to glTF",0,3,,2.0.0-dev.3.10
+potted_plant_02,Poly Haven,gltf,"Blender, glTF in and out",0,3,,2.0.0-dev.3.10
+potted_plant_02,Poly Haven,usd,"Adobe plugins, USD to glTF",0,0,,2.0.0-dev.3.10
+rubber_boots,Poly Haven,blend,"Blender export, defaults",0,8,,2.0.0-dev.3.10
+rubber_boots,Poly Haven,blend,"Blender export, options on",0,8,,2.0.0-dev.3.10
+rubber_boots,Poly Haven,gltf,"Adobe plugins, glTF to USD to glTF",0,4,,2.0.0-dev.3.10
+rubber_boots,Poly Haven,gltf,"Blender, glTF in and out",0,4,,2.0.0-dev.3.10
+rubber_boots,Poly Haven,usd,"Adobe plugins, USD to glTF",0,0,,2.0.0-dev.3.10
+shrub_04,Poly Haven,blend,"Blender export, defaults",0,12,,2.0.0-dev.3.10
+shrub_04,Poly Haven,blend,"Blender export, options on",0,12,,2.0.0-dev.3.10
+shrub_04,Poly Haven,gltf,"Adobe plugins, glTF to USD to glTF",0,1,,2.0.0-dev.3.10
+shrub_04,Poly Haven,gltf,"Blender, glTF in and out",0,1,,2.0.0-dev.3.10
+shrub_04,Poly Haven,usd,"Adobe plugins, USD to glTF",0,0,,2.0.0-dev.3.10
+steel_frame_shelves_02,Poly Haven,blend,"Blender export, defaults",0,1,,2.0.0-dev.3.10
+steel_frame_shelves_02,Poly Haven,blend,"Blender export, options on",0,1,,2.0.0-dev.3.10
+steel_frame_shelves_02,Poly Haven,gltf,"Adobe plugins, glTF to USD to glTF",0,1,,2.0.0-dev.3.10
+steel_frame_shelves_02,Poly Haven,gltf,"Blender, glTF in and out",0,1,,2.0.0-dev.3.10
+steel_frame_shelves_02,Poly Haven,usd,"Adobe plugins, USD to glTF",0,0,,2.0.0-dev.3.10
+stick_grenade,Poly Haven,blend,"Blender export, defaults",0,2,,2.0.0-dev.3.10
+stick_grenade,Poly Haven,blend,"Blender export, options on",0,2,,2.0.0-dev.3.10
+stick_grenade,Poly Haven,gltf,"Adobe plugins, glTF to USD to glTF",0,1,,2.0.0-dev.3.10
+stick_grenade,Poly Haven,gltf,"Blender, glTF in and out",0,1,,2.0.0-dev.3.10
+stick_grenade,Poly Haven,usd,"Adobe plugins, USD to glTF",0,0,,2.0.0-dev.3.10
+television_02,Poly Haven,blend,"Blender export, defaults",0,1,,2.0.0-dev.3.10
+television_02,Poly Haven,blend,"Blender export, options on",0,1,,2.0.0-dev.3.10
+television_02,Poly Haven,gltf,"Adobe plugins, glTF to USD to glTF",0,1,,2.0.0-dev.3.10
+television_02,Poly Haven,gltf,"Blender, glTF in and out",0,1,,2.0.0-dev.3.10
+television_02,Poly Haven,usd,"Adobe plugins, USD to glTF",0,0,,2.0.0-dev.3.10
+vintage_electric_kettle,Poly Haven,blend,"Blender export, defaults",0,2,,2.0.0-dev.3.10
+vintage_electric_kettle,Poly Haven,blend,"Blender export, options on",0,2,,2.0.0-dev.3.10
+vintage_electric_kettle,Poly Haven,gltf,"Adobe plugins, glTF to USD to glTF",0,2,,2.0.0-dev.3.10
+vintage_electric_kettle,Poly Haven,gltf,"Blender, glTF in and out",0,2,,2.0.0-dev.3.10
+vintage_electric_kettle,Poly Haven,usd,"Adobe plugins, USD to glTF",0,0,,2.0.0-dev.3.10
+vintage_stapler,Poly Haven,blend,"Blender export, defaults",0,4,,2.0.0-dev.3.10
+vintage_stapler,Poly Haven,blend,"Blender export, options on",0,4,,2.0.0-dev.3.10
+vintage_stapler,Poly Haven,gltf,"Adobe plugins, glTF to USD to glTF",0,4,,2.0.0-dev.3.10
+vintage_stapler,Poly Haven,gltf,"Blender, glTF in and out",0,4,,2.0.0-dev.3.10
+vintage_stapler,Poly Haven,usd,"Adobe plugins, USD to glTF",0,0,,2.0.0-dev.3.10
+vintage_video_camera,Poly Haven,blend,"Blender export, defaults",0,2,,2.0.0-dev.3.10
+vintage_video_camera,Poly Haven,blend,"Blender export, options on",0,2,,2.0.0-dev.3.10
+vintage_video_camera,Poly Haven,gltf,"Adobe plugins, glTF to USD to glTF",0,2,,2.0.0-dev.3.10
+vintage_video_camera,Poly Haven,gltf,"Blender, glTF in and out",0,2,,2.0.0-dev.3.10
+vintage_video_camera,Poly Haven,usd,"Adobe plugins, USD to glTF",0,0,,2.0.0-dev.3.10
+wooden_military_crate,Poly Haven,blend,"Blender export, defaults",0,3,,2.0.0-dev.3.10
+wooden_military_crate,Poly Haven,blend,"Blender export, options on",0,3,,2.0.0-dev.3.10
+wooden_military_crate,Poly Haven,gltf,"Adobe plugins, glTF to USD to glTF",0,3,,2.0.0-dev.3.10
+wooden_military_crate,Poly Haven,gltf,"Blender, glTF in and out",0,3,,2.0.0-dev.3.10
+wooden_military_crate,Poly Haven,usd,"Adobe plugins, USD to glTF",0,0,,2.0.0-dev.3.10
+AlphaBlendModeTest,Khronos feature tests,gltf,"Adobe plugins, glTF to USD to glTF",0,0,,2.0.0-dev.3.10
+AlphaBlendModeTest,Khronos feature tests,gltf,"Blender, glTF in and out",0,1,,2.0.0-dev.3.10
+AnimatedColorsCube,Khronos feature tests,gltf,"Adobe plugins, glTF to USD to glTF",0,0,,2.0.0-dev.3.10
+AnimatedColorsCube,Khronos feature tests,gltf,"Blender, glTF in and out",0,0,,2.0.0-dev.3.10
+AnimatedCube,Khronos feature tests,gltf,"Adobe plugins, glTF to USD to glTF",0,0,,2.0.0-dev.3.10
+AnimatedCube,Khronos feature tests,gltf,"Blender, glTF in and out",0,0,,2.0.0-dev.3.10
+AnimatedMorphCube,Khronos feature tests,gltf,"Adobe plugins, glTF to USD to glTF",0,0,,2.0.0-dev.3.10
+AnimatedMorphCube,Khronos feature tests,gltf,"Blender, glTF in and out",0,0,,2.0.0-dev.3.10
+AnimatedTriangle,Khronos feature tests,gltf,"Adobe plugins, glTF to USD to glTF",0,0,,2.0.0-dev.3.10
+AnimatedTriangle,Khronos feature tests,gltf,"Blender, glTF in and out",0,0,,2.0.0-dev.3.10
+AnisotropyBarnLamp,Khronos objects,gltf,"Adobe plugins, glTF to USD to glTF",0,0,,2.0.0-dev.3.10
+AnisotropyBarnLamp,Khronos objects,gltf,"Blender, glTF in and out",0,1,,2.0.0-dev.3.10
+AnisotropyDiscTest,Khronos feature tests,gltf,"Adobe plugins, glTF to USD to glTF",0,0,,2.0.0-dev.3.10
+AnisotropyDiscTest,Khronos feature tests,gltf,"Blender, glTF in and out",11,0,MESH_PRIMITIVE_NO_TANGENT_SPACE,2.0.0-dev.3.10
+AnisotropyRotationTest,Khronos feature tests,gltf,"Adobe plugins, glTF to USD to glTF",0,0,,2.0.0-dev.3.10
+AnisotropyRotationTest,Khronos feature tests,gltf,"Blender, glTF in and out",2,1,MESH_PRIMITIVE_NO_TANGENT_SPACE,2.0.0-dev.3.10
+AnisotropyStrengthTest,Khronos feature tests,gltf,"Adobe plugins, glTF to USD to glTF",0,0,,2.0.0-dev.3.10
+AnisotropyStrengthTest,Khronos feature tests,gltf,"Blender, glTF in and out",0,0,,2.0.0-dev.3.10
+AntiqueCamera,Khronos objects,gltf,"Adobe plugins, glTF to USD to glTF",0,2,,2.0.0-dev.3.10
+AntiqueCamera,Khronos objects,gltf,"Blender, glTF in and out",0,2,,2.0.0-dev.3.10
+AttenuationTest,Khronos feature tests,gltf,"Adobe plugins, glTF to USD to glTF",0,0,,2.0.0-dev.3.10
+AttenuationTest,Khronos feature tests,gltf,"Blender, glTF in and out",0,0,,2.0.0-dev.3.10
+Avocado,Khronos objects,gltf,"Adobe plugins, glTF to USD to glTF",0,0,,2.0.0-dev.3.10
+Avocado,Khronos objects,gltf,"Blender, glTF in and out",0,1,,2.0.0-dev.3.10
+BarramundiFish,Khronos objects,gltf,"Adobe plugins, glTF to USD to glTF",0,0,,2.0.0-dev.3.10
+BarramundiFish,Khronos objects,gltf,"Blender, glTF in and out",0,1,,2.0.0-dev.3.10
+BoomBox,Khronos objects,gltf,"Adobe plugins, glTF to USD to glTF",0,0,,2.0.0-dev.3.10
+BoomBox,Khronos objects,gltf,"Blender, glTF in and out",0,1,,2.0.0-dev.3.10
+BoomBoxWithAxes,Khronos feature tests,gltf,"Adobe plugins, glTF to USD to glTF",0,0,,2.0.0-dev.3.10
+BoomBoxWithAxes,Khronos feature tests,gltf,"Blender, glTF in and out",0,1,,2.0.0-dev.3.10
+Box_With_Spaces,Khronos feature tests,gltf,"Adobe plugins, glTF to USD to glTF",0,1,,2.0.0-dev.3.10
+Box_With_Spaces,Khronos feature tests,gltf,"Blender, glTF in and out",0,1,,2.0.0-dev.3.10
+Box,Khronos feature tests,gltf,"Adobe plugins, glTF to USD to glTF",0,0,,2.0.0-dev.3.10
+Box,Khronos feature tests,gltf,"Blender, glTF in and out",0,0,,2.0.0-dev.3.10
+BoxAnimated,Khronos feature tests,gltf,"Adobe plugins, glTF to USD to glTF",0,0,,2.0.0-dev.3.10
+BoxAnimated,Khronos feature tests,gltf,"Blender, glTF in and out",0,0,,2.0.0-dev.3.10
+BoxInterleaved,Khronos feature tests,gltf,"Adobe plugins, glTF to USD to glTF",0,0,,2.0.0-dev.3.10
+BoxInterleaved,Khronos feature tests,gltf,"Blender, glTF in and out",0,0,,2.0.0-dev.3.10
+BoxTextured,Khronos feature tests,gltf,"Adobe plugins, glTF to USD to glTF",0,0,,2.0.0-dev.3.10
+BoxTextured,Khronos feature tests,gltf,"Blender, glTF in and out",0,0,,2.0.0-dev.3.10
+BoxTexturedNonPowerOfTwo,Khronos feature tests,gltf,"Adobe plugins, glTF to USD to glTF",0,0,,2.0.0-dev.3.10
+BoxTexturedNonPowerOfTwo,Khronos feature tests,gltf,"Blender, glTF in and out",0,0,,2.0.0-dev.3.10
+BoxVertexColors,Khronos feature tests,gltf,"Adobe plugins, glTF to USD to glTF",0,0,,2.0.0-dev.3.10
+BoxVertexColors,Khronos feature tests,gltf,"Blender, glTF in and out",0,0,,2.0.0-dev.3.10
+Cameras,Khronos feature tests,gltf,"Adobe plugins, glTF to USD to glTF",0,0,,2.0.0-dev.3.10
+Cameras,Khronos feature tests,gltf,"Blender, glTF in and out",0,0,,2.0.0-dev.3.10
+CarbonFibre,Khronos feature tests,gltf,"Adobe plugins, glTF to USD to glTF",0,1,,2.0.0-dev.3.10
+CarbonFibre,Khronos feature tests,gltf,"Blender, glTF in and out",0,1,,2.0.0-dev.3.10
+CesiumMan,Khronos objects,gltf,"Adobe plugins, glTF to USD to glTF",0,1,,2.0.0-dev.3.10
+CesiumMan,Khronos objects,gltf,"Blender, glTF in and out",0,1,,2.0.0-dev.3.10
+CesiumMilkTruck,Khronos objects,gltf,"Adobe plugins, glTF to USD to glTF",0,0,,2.0.0-dev.3.10
+CesiumMilkTruck,Khronos objects,gltf,"Blender, glTF in and out",0,0,,2.0.0-dev.3.10
+ChairDamaskPurplegold,Khronos objects,gltf,"Adobe plugins, glTF to USD to glTF",0,9,,2.0.0-dev.3.10
+ChairDamaskPurplegold,Khronos objects,gltf,"Blender, glTF in and out",0,9,,2.0.0-dev.3.10
+ChronographWatch,Khronos objects,gltf,"Adobe plugins, glTF to USD to glTF",0,0,,2.0.0-dev.3.10
+ChronographWatch,Khronos objects,gltf,"Blender, glTF in and out",0,1,,2.0.0-dev.3.10
+ClearCoatCarPaint,Khronos feature tests,gltf,"Adobe plugins, glTF to USD to glTF",0,1,,2.0.0-dev.3.10
+ClearCoatCarPaint,Khronos feature tests,gltf,"Blender, glTF in and out",0,1,,2.0.0-dev.3.10
+ClearCoatTest,Khronos feature tests,gltf,"Adobe plugins, glTF to USD to glTF",0,0,,2.0.0-dev.3.10
+ClearCoatTest,Khronos feature tests,gltf,"Blender, glTF in and out",1,6,MESH_PRIMITIVE_NO_TANGENT_SPACE,2.0.0-dev.3.10
+ClearcoatWicker,Khronos feature tests,gltf,"Adobe plugins, glTF to USD to glTF",0,1,,2.0.0-dev.3.10
+ClearcoatWicker,Khronos feature tests,gltf,"Blender, glTF in and out",0,1,,2.0.0-dev.3.10
+CompareAlphaCoverage,Khronos feature tests,gltf,"Adobe plugins, glTF to USD to glTF",0,6,,2.0.0-dev.3.10
+CompareAlphaCoverage,Khronos feature tests,gltf,"Blender, glTF in and out",0,6,,2.0.0-dev.3.10
+CompareAmbientOcclusion,Khronos feature tests,gltf,"Adobe plugins, glTF to USD to glTF",0,0,,2.0.0-dev.3.10
+CompareAmbientOcclusion,Khronos feature tests,gltf,"Blender, glTF in and out",0,0,,2.0.0-dev.3.10
+CompareAnisotropy,Khronos feature tests,gltf,"Adobe plugins, glTF to USD to glTF",0,4,,2.0.0-dev.3.10
+CompareAnisotropy,Khronos feature tests,gltf,"Blender, glTF in and out",0,4,,2.0.0-dev.3.10
+CompareBaseColor,Khronos feature tests,gltf,"Adobe plugins, glTF to USD to glTF",0,0,,2.0.0-dev.3.10
+CompareBaseColor,Khronos feature tests,gltf,"Blender, glTF in and out",0,0,,2.0.0-dev.3.10
+CompareClearcoat,Khronos feature tests,gltf,"Adobe plugins, glTF to USD to glTF",0,0,,2.0.0-dev.3.10
+CompareClearcoat,Khronos feature tests,gltf,"Blender, glTF in and out",0,0,,2.0.0-dev.3.10
+CompareDispersion,Khronos feature tests,gltf,"Adobe plugins, glTF to USD to glTF",0,0,,2.0.0-dev.3.10
+CompareDispersion,Khronos feature tests,gltf,"Blender, glTF in and out",0,0,,2.0.0-dev.3.10
+CompareEmissiveStrength,Khronos feature tests,gltf,"Adobe plugins, glTF to USD to glTF",0,0,,2.0.0-dev.3.10
+CompareEmissiveStrength,Khronos feature tests,gltf,"Blender, glTF in and out",0,0,,2.0.0-dev.3.10
+CompareIor,Khronos feature tests,gltf,"Adobe plugins, glTF to USD to glTF",0,0,,2.0.0-dev.3.10
+CompareIor,Khronos feature tests,gltf,"Blender, glTF in and out",0,0,,2.0.0-dev.3.10
+CompareIridescence,Khronos feature tests,gltf,"Adobe plugins, glTF to USD to glTF",0,0,,2.0.0-dev.3.10
+CompareIridescence,Khronos feature tests,gltf,"Blender, glTF in and out",0,0,,2.0.0-dev.3.10
+CompareMetallic,Khronos feature tests,gltf,"Adobe plugins, glTF to USD to glTF",0,0,,2.0.0-dev.3.10
+CompareMetallic,Khronos feature tests,gltf,"Blender, glTF in and out",0,0,,2.0.0-dev.3.10
+CompareNormal,Khronos feature tests,gltf,"Adobe plugins, glTF to USD to glTF",0,1,,2.0.0-dev.3.10
+CompareNormal,Khronos feature tests,gltf,"Blender, glTF in and out",0,1,,2.0.0-dev.3.10
+CompareRoughness,Khronos feature tests,gltf,"Adobe plugins, glTF to USD to glTF",0,0,,2.0.0-dev.3.10
+CompareRoughness,Khronos feature tests,gltf,"Blender, glTF in and out",0,0,,2.0.0-dev.3.10
+CompareSheen,Khronos feature tests,gltf,"Adobe plugins, glTF to USD to glTF",0,2,,2.0.0-dev.3.10
+CompareSheen,Khronos feature tests,gltf,"Blender, glTF in and out",0,2,,2.0.0-dev.3.10
+CompareSpecular,Khronos feature tests,gltf,"Adobe plugins, glTF to USD to glTF",0,0,,2.0.0-dev.3.10
+CompareSpecular,Khronos feature tests,gltf,"Blender, glTF in and out",0,0,,2.0.0-dev.3.10
+CompareTransmission,Khronos feature tests,gltf,"Adobe plugins, glTF to USD to glTF",0,0,,2.0.0-dev.3.10
+CompareTransmission,Khronos feature tests,gltf,"Blender, glTF in and out",0,0,,2.0.0-dev.3.10
+CompareVolume,Khronos feature tests,gltf,"Adobe plugins, glTF to USD to glTF",0,0,,2.0.0-dev.3.10
+CompareVolume,Khronos feature tests,gltf,"Blender, glTF in and out",0,0,,2.0.0-dev.3.10
+Corset,Khronos objects,gltf,"Adobe plugins, glTF to USD to glTF",0,0,,2.0.0-dev.3.10
+Corset,Khronos objects,gltf,"Blender, glTF in and out",0,1,,2.0.0-dev.3.10
+Cube,Khronos feature tests,gltf,"Adobe plugins, glTF to USD to glTF",0,0,,2.0.0-dev.3.10
+Cube,Khronos feature tests,gltf,"Blender, glTF in and out",0,0,,2.0.0-dev.3.10
+CubeVisibility,Khronos feature tests,gltf,"Adobe plugins, glTF to USD to glTF",0,0,,2.0.0-dev.3.10
+CubeVisibility,Khronos feature tests,gltf,"Blender, glTF in and out",0,0,,2.0.0-dev.3.10
+DiffuseTransmissionPlant,Khronos objects,gltf,"Adobe plugins, glTF to USD to glTF",0,9,,2.0.0-dev.3.10
+DiffuseTransmissionPlant,Khronos objects,gltf,"Blender, glTF in and out",0,9,,2.0.0-dev.3.10
+DiffuseTransmissionTeacup,Khronos objects,gltf,"Adobe plugins, glTF to USD to glTF",0,2,,2.0.0-dev.3.10
+DiffuseTransmissionTeacup,Khronos objects,gltf,"Blender, glTF in and out",0,2,,2.0.0-dev.3.10
+DiffuseTransmissionTest,Khronos objects,gltf,"Adobe plugins, glTF to USD to glTF",0,0,,2.0.0-dev.3.10
+DiffuseTransmissionTest,Khronos objects,gltf,"Blender, glTF in and out",0,0,,2.0.0-dev.3.10
+DirectionalLight,Khronos feature tests,gltf,"Adobe plugins, glTF to USD to glTF",0,0,,2.0.0-dev.3.10
+DirectionalLight,Khronos feature tests,gltf,"Blender, glTF in and out",0,0,,2.0.0-dev.3.10
+DispersionTest,Khronos feature tests,gltf,"Adobe plugins, glTF to USD to glTF",0,0,,2.0.0-dev.3.10
+DispersionTest,Khronos feature tests,gltf,"Blender, glTF in and out",0,0,,2.0.0-dev.3.10
+EmissiveStrengthTest,Khronos feature tests,gltf,"Adobe plugins, glTF to USD to glTF",0,0,,2.0.0-dev.3.10
+EmissiveStrengthTest,Khronos feature tests,gltf,"Blender, glTF in and out",0,0,,2.0.0-dev.3.10
+FlightHelmet,Khronos objects,gltf,"Adobe plugins, glTF to USD to glTF",0,0,,2.0.0-dev.3.10
+FlightHelmet,Khronos objects,gltf,"Blender, glTF in and out",0,6,,2.0.0-dev.3.10
+Fox,Khronos objects,gltf,"Adobe plugins, glTF to USD to glTF",0,1,,2.0.0-dev.3.10
+Fox,Khronos objects,gltf,"Blender, glTF in and out",0,1,,2.0.0-dev.3.10
+GlamVelvetSofa,Khronos objects,gltf,"Adobe plugins, glTF to USD to glTF",0,1,,2.0.0-dev.3.10
+GlamVelvetSofa,Khronos objects,gltf,"Blender, glTF in and out",0,1,,2.0.0-dev.3.10
+GlassBrokenWindow,Khronos objects,gltf,"Adobe plugins, glTF to USD to glTF",0,1,,2.0.0-dev.3.10
+GlassBrokenWindow,Khronos objects,gltf,"Blender, glTF in and out",0,1,,2.0.0-dev.3.10
+GlassHurricaneCandleHolder,Khronos objects,gltf,"Adobe plugins, glTF to USD to glTF",0,0,,2.0.0-dev.3.10
+GlassHurricaneCandleHolder,Khronos objects,gltf,"Blender, glTF in and out",0,0,,2.0.0-dev.3.10
+GlassVaseFlowers,Khronos objects,gltf,"Adobe plugins, glTF to USD to glTF",0,1,,2.0.0-dev.3.10
+GlassVaseFlowers,Khronos objects,gltf,"Blender, glTF in and out",0,1,,2.0.0-dev.3.10
+IORTestGrid,Khronos feature tests,gltf,"Adobe plugins, glTF to USD to glTF",0,10,,2.0.0-dev.3.10
+IORTestGrid,Khronos feature tests,gltf,"Blender, glTF in and out",0,0,,2.0.0-dev.3.10
+InterpolationTest,Khronos feature tests,gltf,"Adobe plugins, glTF to USD to glTF",0,0,,2.0.0-dev.3.10
+InterpolationTest,Khronos feature tests,gltf,"Blender, glTF in and out",0,0,,2.0.0-dev.3.10
+IridescenceAbalone,Khronos feature tests,gltf,"Adobe plugins, glTF to USD to glTF",0,1,,2.0.0-dev.3.10
+IridescenceAbalone,Khronos feature tests,gltf,"Blender, glTF in and out",0,1,,2.0.0-dev.3.10
+IridescenceLamp,Khronos objects,gltf,"Adobe plugins, glTF to USD to glTF",0,0,,2.0.0-dev.3.10
+IridescenceLamp,Khronos objects,gltf,"Blender, glTF in and out",0,0,,2.0.0-dev.3.10
+IridescenceSuzanne,Khronos feature tests,gltf,"Adobe plugins, glTF to USD to glTF",0,2,,2.0.0-dev.3.10
+IridescenceSuzanne,Khronos feature tests,gltf,"Blender, glTF in and out",0,0,,2.0.0-dev.3.10
+IridescentDishWithOlives,Khronos objects,gltf,"Adobe plugins, glTF to USD to glTF",0,3,,2.0.0-dev.3.10
+IridescentDishWithOlives,Khronos objects,gltf,"Blender, glTF in and out",0,3,,2.0.0-dev.3.10
+Lantern,Khronos objects,gltf,"Adobe plugins, glTF to USD to glTF",0,0,,2.0.0-dev.3.10
+Lantern,Khronos objects,gltf,"Blender, glTF in and out",0,3,,2.0.0-dev.3.10
+LightVisibility,Khronos feature tests,gltf,"Adobe plugins, glTF to USD to glTF",0,0,,2.0.0-dev.3.10
+LightVisibility,Khronos feature tests,gltf,"Blender, glTF in and out",0,0,,2.0.0-dev.3.10
+LightsPunctualLamp,Khronos objects,gltf,"Adobe plugins, glTF to USD to glTF",0,0,,2.0.0-dev.3.10
+LightsPunctualLamp,Khronos objects,gltf,"Blender, glTF in and out",0,3,,2.0.0-dev.3.10
+MandarinOrange,Khronos objects,gltf,"Adobe plugins, glTF to USD to glTF",0,1,,2.0.0-dev.3.10
+MandarinOrange,Khronos objects,gltf,"Blender, glTF in and out",0,1,,2.0.0-dev.3.10
+MaterialsVariantsShoe,Khronos objects,gltf,"Adobe plugins, glTF to USD to glTF",0,1,,2.0.0-dev.3.10
+MaterialsVariantsShoe,Khronos objects,gltf,"Blender, glTF in and out",0,1,,2.0.0-dev.3.10
+MeshPrimitiveModes,Khronos feature tests,gltf,"Adobe plugins, glTF to USD to glTF",6,0,TYPE_MISMATCH UNDEFINED_PROPERTY,2.0.0-dev.3.10
+MeshPrimitiveModes,Khronos feature tests,gltf,"Blender, glTF in and out",0,0,,2.0.0-dev.3.10
+MeshoptCubeTest,Khronos feature tests,gltf,"Adobe plugins, glTF to USD to glTF",180,0,ACCESSOR_VECTOR3_NON_UNIT,2.0.0-dev.3.10
+MeshoptCubeTest,Khronos feature tests,gltf,"Blender, glTF in and out",0,0,,2.0.0-dev.3.10
+MorphPrimitivesTest,Khronos feature tests,gltf,"Adobe plugins, glTF to USD to glTF",0,0,,2.0.0-dev.3.10
+MorphPrimitivesTest,Khronos feature tests,gltf,"Blender, glTF in and out",0,0,,2.0.0-dev.3.10
+MorphStressTest,Khronos feature tests,gltf,"Adobe plugins, glTF to USD to glTF",0,0,,2.0.0-dev.3.10
+MorphStressTest,Khronos feature tests,gltf,"Blender, glTF in and out",0,0,,2.0.0-dev.3.10
+MosquitoInAmber,Khronos objects,gltf,"Adobe plugins, glTF to USD to glTF",0,0,,2.0.0-dev.3.10
+MosquitoInAmber,Khronos objects,gltf,"Blender, glTF in and out",0,2,,2.0.0-dev.3.10
+MultiUVTest,Khronos feature tests,gltf,"Adobe plugins, glTF to USD to glTF",0,0,,2.0.0-dev.3.10
+MultiUVTest,Khronos feature tests,gltf,"Blender, glTF in and out",0,0,,2.0.0-dev.3.10
+MultipleScenes,Khronos feature tests,gltf,"Adobe plugins, glTF to USD to glTF",0,0,,2.0.0-dev.3.10
+MultipleScenes,Khronos feature tests,gltf,"Blender, glTF in and out",0,0,,2.0.0-dev.3.10
+NegativeScaleTest,Khronos feature tests,gltf,"Adobe plugins, glTF to USD to glTF",0,0,,2.0.0-dev.3.10
+NegativeScaleTest,Khronos feature tests,gltf,"Blender, glTF in and out",0,0,,2.0.0-dev.3.10
+NodeVisibilityTest,Khronos feature tests,gltf,"Adobe plugins, glTF to USD to glTF",0,0,,2.0.0-dev.3.10
+NodeVisibilityTest,Khronos feature tests,gltf,"Blender, glTF in and out",0,0,,2.0.0-dev.3.10
+NormalTangentMirrorTest,Khronos feature tests,gltf,"Adobe plugins, glTF to USD to glTF",0,0,,2.0.0-dev.3.10
+NormalTangentMirrorTest,Khronos feature tests,gltf,"Blender, glTF in and out",0,1,,2.0.0-dev.3.10
+NormalTangentTest,Khronos feature tests,gltf,"Adobe plugins, glTF to USD to glTF",0,1,,2.0.0-dev.3.10
+NormalTangentTest,Khronos feature tests,gltf,"Blender, glTF in and out",0,1,,2.0.0-dev.3.10
+OrientationTest,Khronos feature tests,gltf,"Adobe plugins, glTF to USD to glTF",0,0,,2.0.0-dev.3.10
+OrientationTest,Khronos feature tests,gltf,"Blender, glTF in and out",0,0,,2.0.0-dev.3.10
+PointLightIntensityTest,Khronos feature tests,gltf,"Adobe plugins, glTF to USD to glTF",0,0,,2.0.0-dev.3.10
+PointLightIntensityTest,Khronos feature tests,gltf,"Blender, glTF in and out",0,0,,2.0.0-dev.3.10
+PotOfCoals,Khronos objects,gltf,"Adobe plugins, glTF to USD to glTF",0,2,,2.0.0-dev.3.10
+PotOfCoals,Khronos objects,gltf,"Blender, glTF in and out",0,2,,2.0.0-dev.3.10
+PotOfCoalsAnimationPointer,Khronos objects,gltf,"Adobe plugins, glTF to USD to glTF",0,3,,2.0.0-dev.3.10
+PotOfCoalsAnimationPointer,Khronos objects,gltf,"Blender, glTF in and out",0,3,,2.0.0-dev.3.10
+PrimitiveModeNormalsTest,Khronos feature tests,gltf,"Adobe plugins, glTF to USD to glTF",32,0,TYPE_MISMATCH UNDEFINED_PROPERTY,2.0.0-dev.3.10
+PrimitiveModeNormalsTest,Khronos feature tests,gltf,"Blender, glTF in and out",0,0,,2.0.0-dev.3.10
+RecursiveSkeletons,Khronos feature tests,gltf,"Adobe plugins, glTF to USD to glTF",0,84,,2.0.0-dev.3.10
+RecursiveSkeletons,Khronos feature tests,gltf,"Blender, glTF in and out",0,84,,2.0.0-dev.3.10
+RiggedFigure,Khronos objects,gltf,"Adobe plugins, glTF to USD to glTF",0,1,,2.0.0-dev.3.10
+RiggedFigure,Khronos objects,gltf,"Blender, glTF in and out",0,1,,2.0.0-dev.3.10
+RiggedSimple,Khronos feature tests,gltf,"Adobe plugins, glTF to USD to glTF",0,1,,2.0.0-dev.3.10
+RiggedSimple,Khronos feature tests,gltf,"Blender, glTF in and out",0,1,,2.0.0-dev.3.10
+ScatterAnemone,Khronos objects,gltf,"Adobe plugins, glTF to USD to glTF",0,2,,2.0.0-dev.3.10
+ScatterAnemone,Khronos objects,gltf,"Blender, glTF in and out",0,5,,2.0.0-dev.3.10
+ScatterPlant,Khronos objects,gltf,"Adobe plugins, glTF to USD to glTF",0,2,,2.0.0-dev.3.10
+ScatterPlant,Khronos objects,gltf,"Blender, glTF in and out",0,2,,2.0.0-dev.3.10
+ScatterTest,Khronos feature tests,gltf,"Adobe plugins, glTF to USD to glTF",0,0,,2.0.0-dev.3.10
+ScatterTest,Khronos feature tests,gltf,"Blender, glTF in and out",0,0,,2.0.0-dev.3.10
+SciFiHelmet,Khronos objects,gltf,"Adobe plugins, glTF to USD to glTF",0,0,,2.0.0-dev.3.10
+SciFiHelmet,Khronos objects,gltf,"Blender, glTF in and out",0,1,,2.0.0-dev.3.10
+SheenChair,Khronos objects,gltf,"Adobe plugins, glTF to USD to glTF",0,1,,2.0.0-dev.3.10
+SheenChair,Khronos objects,gltf,"Blender, glTF in and out",0,1,,2.0.0-dev.3.10
+SheenCloth,Khronos objects,gltf,"Adobe plugins, glTF to USD to glTF",0,0,,2.0.0-dev.3.10
+SheenCloth,Khronos objects,gltf,"Blender, glTF in and out",0,1,,2.0.0-dev.3.10
+SheenTestGrid,Khronos feature tests,gltf,"Adobe plugins, glTF to USD to glTF",0,0,,2.0.0-dev.3.10
+SheenTestGrid,Khronos feature tests,gltf,"Blender, glTF in and out",0,0,,2.0.0-dev.3.10
+SheenWoodLeatherSofa,Khronos objects,gltf,"Adobe plugins, glTF to USD to glTF",23,6,TEXTURE_INVALID_IMAGE_MIME_TYPE,2.0.0-dev.3.10
+SheenWoodLeatherSofa,Khronos objects,gltf,"Blender, glTF in and out",0,6,,2.0.0-dev.3.10
+SimpleInstancing,Khronos feature tests,gltf,"Adobe plugins, glTF to USD to glTF",0,0,,2.0.0-dev.3.10
+SimpleInstancing,Khronos feature tests,gltf,"Blender, glTF in and out",0,0,,2.0.0-dev.3.10
+SimpleMaterial,Khronos feature tests,gltf,"Adobe plugins, glTF to USD to glTF",0,0,,2.0.0-dev.3.10
+SimpleMaterial,Khronos feature tests,gltf,"Blender, glTF in and out",0,0,,2.0.0-dev.3.10
+SimpleMeshes,Khronos feature tests,gltf,"Adobe plugins, glTF to USD to glTF",0,0,,2.0.0-dev.3.10
+SimpleMeshes,Khronos feature tests,gltf,"Blender, glTF in and out",0,0,,2.0.0-dev.3.10
+SimpleMorph,Khronos feature tests,gltf,"Adobe plugins, glTF to USD to glTF",0,0,,2.0.0-dev.3.10
+SimpleMorph,Khronos feature tests,gltf,"Blender, glTF in and out",0,0,,2.0.0-dev.3.10
+SimpleSkin,Khronos feature tests,gltf,"Adobe plugins, glTF to USD to glTF",0,1,,2.0.0-dev.3.10
+SimpleSkin,Khronos feature tests,gltf,"Blender, glTF in and out",0,1,,2.0.0-dev.3.10
+SimpleSparseAccessor,Khronos feature tests,gltf,"Adobe plugins, glTF to USD to glTF",0,0,,2.0.0-dev.3.10
+SimpleSparseAccessor,Khronos feature tests,gltf,"Blender, glTF in and out",0,0,,2.0.0-dev.3.10
+SimpleTexture,Khronos feature tests,gltf,"Adobe plugins, glTF to USD to glTF",0,0,,2.0.0-dev.3.10
+SimpleTexture,Khronos feature tests,gltf,"Blender, glTF in and out",0,0,,2.0.0-dev.3.10
+SpecGlossVsMetalRough,Khronos feature tests,gltf,"Adobe plugins, glTF to USD to glTF",0,0,,2.0.0-dev.3.10
+SpecGlossVsMetalRough,Khronos feature tests,gltf,"Blender, glTF in and out",0,2,,2.0.0-dev.3.10
+SpecularSilkPouf,Khronos objects,gltf,"Adobe plugins, glTF to USD to glTF",0,1,,2.0.0-dev.3.10
+SpecularSilkPouf,Khronos objects,gltf,"Blender, glTF in and out",0,1,,2.0.0-dev.3.10
+SpecularTest,Khronos feature tests,gltf,"Adobe plugins, glTF to USD to glTF",0,0,,2.0.0-dev.3.10
+SpecularTest,Khronos feature tests,gltf,"Blender, glTF in and out",0,0,,2.0.0-dev.3.10
+StainedGlassLamp,Khronos objects,gltf,"Adobe plugins, glTF to USD to glTF",0,4,,2.0.0-dev.3.10
+StainedGlassLamp,Khronos objects,gltf,"Blender, glTF in and out",0,4,,2.0.0-dev.3.10
+SunglassesKhronos,Khronos objects,gltf,"Adobe plugins, glTF to USD to glTF",0,0,,2.0.0-dev.3.10
+SunglassesKhronos,Khronos objects,gltf,"Blender, glTF in and out",0,0,,2.0.0-dev.3.10
+Suzanne,Khronos objects,gltf,"Adobe plugins, glTF to USD to glTF",0,0,,2.0.0-dev.3.10
+Suzanne,Khronos objects,gltf,"Blender, glTF in and out",0,0,,2.0.0-dev.3.10
+TextureCoordinateTest,Khronos feature tests,gltf,"Adobe plugins, glTF to USD to glTF",0,0,,2.0.0-dev.3.10
+TextureCoordinateTest,Khronos feature tests,gltf,"Blender, glTF in and out",0,0,,2.0.0-dev.3.10
+TextureEncodingTest,Khronos feature tests,gltf,"Adobe plugins, glTF to USD to glTF",0,4,,2.0.0-dev.3.10
+TextureEncodingTest,Khronos feature tests,gltf,"Blender, glTF in and out",0,4,,2.0.0-dev.3.10
+TextureLinearInterpolationTest,Khronos feature tests,gltf,"Adobe plugins, glTF to USD to glTF",0,0,,2.0.0-dev.3.10
+TextureLinearInterpolationTest,Khronos feature tests,gltf,"Blender, glTF in and out",0,0,,2.0.0-dev.3.10
+TextureSettingsTest,Khronos feature tests,gltf,"Adobe plugins, glTF to USD to glTF",0,0,,2.0.0-dev.3.10
+TextureSettingsTest,Khronos feature tests,gltf,"Blender, glTF in and out",0,0,,2.0.0-dev.3.10
+TextureTransformMultiTest,Khronos feature tests,gltf,"Adobe plugins, glTF to USD to glTF",0,0,,2.0.0-dev.3.10
+TextureTransformMultiTest,Khronos feature tests,gltf,"Blender, glTF in and out",3,3,MESH_PRIMITIVE_NO_TANGENT_SPACE,2.0.0-dev.3.10
+TextureTransformTest,Khronos feature tests,gltf,"Adobe plugins, glTF to USD to glTF",0,0,,2.0.0-dev.3.10
+TextureTransformTest,Khronos feature tests,gltf,"Blender, glTF in and out",0,0,,2.0.0-dev.3.10
+ToyCar,Khronos objects,gltf,"Adobe plugins, glTF to USD to glTF",0,2,,2.0.0-dev.3.10
+ToyCar,Khronos objects,gltf,"Blender, glTF in and out",0,2,,2.0.0-dev.3.10
+TrafficCone,Khronos objects,gltf,"Adobe plugins, glTF to USD to glTF",0,0,,2.0.0-dev.3.10
+TrafficCone,Khronos objects,gltf,"Blender, glTF in and out",0,0,,2.0.0-dev.3.10
+TransmissionOrderTest,Khronos feature tests,gltf,"Adobe plugins, glTF to USD to glTF",0,0,,2.0.0-dev.3.10
+TransmissionOrderTest,Khronos feature tests,gltf,"Blender, glTF in and out",0,0,,2.0.0-dev.3.10
+TransmissionRoughnessTest,Khronos feature tests,gltf,"Adobe plugins, glTF to USD to glTF",0,0,,2.0.0-dev.3.10
+TransmissionRoughnessTest,Khronos feature tests,gltf,"Blender, glTF in and out",0,0,,2.0.0-dev.3.10
+TransmissionTest,Khronos feature tests,gltf,"Adobe plugins, glTF to USD to glTF",0,0,,2.0.0-dev.3.10
+TransmissionTest,Khronos feature tests,gltf,"Blender, glTF in and out",0,0,,2.0.0-dev.3.10
+TransmissionThinwallTestGrid,Khronos feature tests,gltf,"Adobe plugins, glTF to USD to glTF",0,0,,2.0.0-dev.3.10
+TransmissionThinwallTestGrid,Khronos feature tests,gltf,"Blender, glTF in and out",0,0,,2.0.0-dev.3.10
+Triangle,Khronos feature tests,gltf,"Adobe plugins, glTF to USD to glTF",0,0,,2.0.0-dev.3.10
+Triangle,Khronos feature tests,gltf,"Blender, glTF in and out",0,0,,2.0.0-dev.3.10
+TriangleWithoutIndices,Khronos feature tests,gltf,"Adobe plugins, glTF to USD to glTF",0,0,,2.0.0-dev.3.10
+TriangleWithoutIndices,Khronos feature tests,gltf,"Blender, glTF in and out",0,0,,2.0.0-dev.3.10
+TwoSidedPlane,Khronos feature tests,gltf,"Adobe plugins, glTF to USD to glTF",0,0,,2.0.0-dev.3.10
+TwoSidedPlane,Khronos feature tests,gltf,"Blender, glTF in and out",0,1,,2.0.0-dev.3.10
+USDShaderBallForGltf,Khronos objects,gltf,"Adobe plugins, glTF to USD to glTF",0,0,,2.0.0-dev.3.10
+USDShaderBallForGltf,Khronos objects,gltf,"Blender, glTF in and out",0,0,,2.0.0-dev.3.10
+UnlitTest,Khronos feature tests,gltf,"Adobe plugins, glTF to USD to glTF",0,0,,2.0.0-dev.3.10
+UnlitTest,Khronos feature tests,gltf,"Blender, glTF in and out",0,0,,2.0.0-dev.3.10
+VertexColorTest,Khronos feature tests,gltf,"Adobe plugins, glTF to USD to glTF",0,0,,2.0.0-dev.3.10
+VertexColorTest,Khronos feature tests,gltf,"Blender, glTF in and out",0,0,,2.0.0-dev.3.10
+WaterBottle,Khronos objects,gltf,"Adobe plugins, glTF to USD to glTF",0,0,,2.0.0-dev.3.10
+WaterBottle,Khronos objects,gltf,"Blender, glTF in and out",0,1,,2.0.0-dev.3.10
+XmpMetadataRoundedCube,Khronos feature tests,gltf,"Adobe plugins, glTF to USD to glTF",0,0,,2.0.0-dev.3.10
+XmpMetadataRoundedCube,Khronos feature tests,gltf,"Blender, glTF in and out",0,0,,2.0.0-dev.3.10
+CarbonFrameBike,USD Working Group,usd,"Adobe plugins, USD to glTF",0,70,,2.0.0-dev.3.10
+ElephantWithMonochord,USD Working Group,usd,"Adobe plugins, USD to glTF",0,2,,2.0.0-dev.3.10
+StandardShaderBall,USD Working Group,usd,"Adobe plugins, USD to glTF",0,0,,2.0.0-dev.3.10
+SpinningPyramids,USD Working Group,usd,"Adobe plugins, USD to glTF",0,0,,2.0.0-dev.3.10
+Teapot,USD Working Group,usd,"Adobe plugins, USD to glTF",0,0,,2.0.0-dev.3.10
+MiniCar_4wd,USD Working Group,usd,"Adobe plugins, USD to glTF",0,0,,2.0.0-dev.3.10
+MiniCar_ambulance,USD Working Group,usd,"Adobe plugins, USD to glTF",0,0,,2.0.0-dev.3.10
+MiniCar_formula,USD Working Group,usd,"Adobe plugins, USD to glTF",0,0,,2.0.0-dev.3.10
+MiniCar_sedan,USD Working Group,usd,"Adobe plugins, USD to glTF",0,0,,2.0.0-dev.3.10
+MiniCar_tractor,USD Working Group,usd,"Adobe plugins, USD to glTF",0,0,,2.0.0-dev.3.10
+MiniCar_truckFlat,USD Working Group,usd,"Adobe plugins, USD to glTF",0,0,,2.0.0-dev.3.10
+MiniCar_van,USD Working Group,usd,"Adobe plugins, USD to glTF",0,0,,2.0.0-dev.3.10

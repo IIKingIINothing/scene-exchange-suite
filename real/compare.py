@@ -5,6 +5,9 @@ import numpy as np
 from scipy.optimize import linear_sum_assignment
 from scipy.spatial import cKDTree
 KEYS = ("base", "alpha", "metallic", "roughness", "emission")
+PIC = dict(roughness="rough_tex", metallic="metal_tex", emission="emit_tex", alpha="alpha_tex"); PICS = ("base_tex", "normal_tex", *PIC.values())
+NAMES = dict(base_tex="picture", rough_tex="roughness picture", metal_tex="metallic picture", emit_tex="emission picture", alpha_tex="alpha picture", normal_tex="normal picture")
+PREVIEW = "preview surface alone: see through"      # told apart from a loss: the file holds the glass in its richer material, and a program that reads the preview surface alone shows none
 
 
 def areas(q):
@@ -62,10 +65,15 @@ def look(m, k, mixed):
     return m.get("see") if k == "alpha" and mixed else m.get(k)
 
 
-def materials(a, ix, hit, keys=KEYS + ("base_tex",), only=None):
+def has_pic(m, k, mixed):
+    """Does a picture drive this value? Opacity written as one minus transmission is the same picture under another name."""
+    return bool(m.get(k) or k == "alpha_tex" and mixed and m.get("trans_tex")) if m.get(k) is not None else None
+
+
+def materials(a, ix, hit, keys=KEYS + PICS, only=None):
     """only: a function that says whether a source corner's value is to be judged, for values that change over time."""
     out = {}
-    def held(m, k): return m and not m.get("implicit") and m.get(k) is not None and num(m[k]) and not (m.get("unlit") and k in ("metallic", "roughness", "emission")) and not (k == "base_tex" and not m[k])      # an unlit material shows its base colour alone; only a corner that has a picture can lose it
+    def held(m, k): return m and not m.get("implicit") and m.get(k) is not None and num(m[k]) and not (m.get("unlit") and k in ("metallic", "roughness", "emission", "rough_tex", "metal_tex", "emit_tex", "normal_tex")) and not (k in PICS and not m[k])      # an unlit material shows its base colour alone; only a corner that has a picture can lose it
     for k in keys:
         v = []; ex = ""; total = sum(bool(held(a["F"][i][0].get("mat"), k)) and (only is None or only(i, k)) for i in ix)
         for f, i, C, n in hit:
@@ -73,9 +81,13 @@ def materials(a, ix, hit, keys=KEYS + ("base_tex",), only=None):
             if not held(m, k) or only is not None and not only(n, k): continue
             g = []; t = False
             for c, _ in C:
-                q = c.get("mat"); mixed = bool(m.get("mixed") or q and q.get("mixed")); x, y = look(m, k, mixed), look(q, k, mixed)
-                if not num(x): g.append(None); continue
-                g.append(y); t |= num(y) and bool(np.abs(np.asarray(y, float) - np.asarray(x, float)).max() <= .01 * max(1, np.abs(np.asarray(x, float)).max()))
+                q = c.get("mat"); mixed = bool(m.get("mixed") or q and q.get("mixed")); x, y = look(m, k, mixed), has_pic(q, k, mixed) if q and k == "alpha_tex" else look(q, k, mixed)
+                if not num(x) or q and k in PIC and m.get(PIC[k]) and not has_pic(q, PIC[k], mixed): g.append(None); continue      # where a picture drove the value and is gone, that loss is counted once, as the picture
+                p = PIC.get(k, "base_tex" if k == "base" else None)
+                if q and p and m.get(p) is False and has_pic(q, p, mixed) and num(y) and np.any(np.asarray(y, float)): g.append(None); continue      # the number moved into a picture, whose pixels are not read; a picture times zero is still zero
+                g.append(y)
+                for z in [x] + ([m["see_preview"]] if k == "alpha" and num(m.get("see_preview")) else []):         # a USD source can say it twice, and either is a faithful reading
+                    t |= num(y) and bool(np.abs(np.asarray(y, float) - np.asarray(z, float)).max() <= .01 * max(1, np.abs(np.asarray(z, float)).max()))
             if not t and any(not num(q) and q != "absent" for q in g): v.append(None); continue      # parts touch here and one of them holds a value the reader cannot work out
             v.append(t); h = [q for q in g if num(q)]
             if not t and not ex: ex = f", e.g. {'share of light let through ' if k == 'alpha' and mixed else ''}{np.round(np.asarray(look(m, k, mixed), float), 3).tolist()} became {np.round(np.asarray(h[0], float), 3).tolist() if h else 'no material'}"
@@ -140,7 +152,10 @@ def compare(S, R, times, subdiv=False, skip=()):
         if has("uv0"): out["texture coordinates"] = attr("uv0", 2e-3)
         if has("tuv"): out["texture placement"] = attr("tuv", 2e-3)
         if has("col"): out["vertex colours"] = attr("col", .01)
-        out.update({"material " + {"base_tex": "picture"}.get(k, k): w for k, w in materials(a, ix, hit).items()})
+        out.update({"material " + NAMES.get(k, k): w for k, w in materials(a, ix, hit).items()})
+        if "material alpha" in out and any((f.get("mat") or {}).get("see_preview") is not None for f, _ in b["F"][:: max(1, len(b["F"]) // 5000)]):
+            v = [abs(f["mat"]["see"] - min((c["mat"]["see_preview"] for c, _ in C if c.get("mat") and num(c["mat"].get("see_preview"))), key=lambda y: abs(y - f["mat"]["see"]), default=9)) <= .01 for f, i, C, _ in hit if f.get("mat") and num(f["mat"].get("see")) and f["mat"]["see"] > .01]
+            if v: out[PREVIEW] = judge(v, "", len(v))
         if len(times) > 1:
             A = [arrays(S["frames"][t]) for t in times]; same = all(len(x["P"]) == len(a["P"]) and np.abs(x["P"] - a["P"]).max(initial=0) <= 1e-4 * D for x in A)
             if not same:
@@ -163,7 +178,11 @@ def compare(S, R, times, subdiv=False, skip=()):
         if not res: continue
         w = next((r for r in res if r[0] != "preserved"), res[0]); out[kind] = (w[0], w[1] + (f" at {w[2]} s" if w[2] != times[0] else ""))
     if S["props"]:
-        n = sum(k in R["props"] and equal(v, R["props"][k]) for k, v in S["props"].items()); out["custom properties"] = ("preserved" if n == len(S["props"]) else "changed" if n else "lost", f"{n} of {len(S['props'])}")
+        P, left = S["prop_list"] if "prop_list" in S else list(S["props"].items()), list(R["prop_list"] if "prop_list" in R else R["props"].items()); n = 0
+        for k, v in P:                                      # one to one, so two parts with the same property need it twice
+            j = next((j for j, (q, w) in enumerate(left) if q == k and equal(v, w)), None)
+            if j is not None: left.pop(j); n += 1
+        out["custom properties"] = ("preserved" if n == len(P) else "changed" if n else "lost", f"{n} of {len(P)}")
     for k, why in dict(skip).items():
         for q in [q for q in out if q.startswith(k)]: out[q] = ("unresolved", why)
     return out

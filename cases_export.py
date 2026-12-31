@@ -91,7 +91,7 @@ def _chain(inv):
 
 
 @case("xf_mirror", "transforms", [F("points", pts(T(1, 2, 3) @ S(-1, 1, 1)), "Part"),
-      F("corner", [[[1, 2, 6], [0, 0, 0]]], "Part", key="skip")][:1])
+      F("outward", True, "Part", key="nrm")])
 def _():
     o = tet(); o.location = (1, 2, 3); o.scale = (-1, 1, 1)
 

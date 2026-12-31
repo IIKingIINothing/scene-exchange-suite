@@ -71,7 +71,7 @@ def each_face(d, fn):
     damage("motion", "u_sixty_fps", lambda d: d["frames"].update({k: d["frames"]["0"] for k in d["frames"]})),
     damage("cameras", "g_camera_ortho", lambda d: d["frames"]["0"]["cameras"][0].update(width=60)),
     damage("lights", "g_spot", lambda d: d["frames"]["0"]["lights"].clear()),
-    damage("custom properties", "g_extras", lambda d: d["props"].clear())])
+    damage("custom properties", "g_extras", lambda d: (d["props"].clear(), d["prop_list"].clear()))])
 def test_planted_damage_is_found(aspect, name, fn, tmp_path):
     a, b, t = pair(tmp_path, name); fn(b); assert {k for k, v in compare.compare(a, b, t).items() if v[0] in ("changed", "lost")} == {aspect}
 
@@ -194,3 +194,141 @@ def test_colour_that_stops_changing_is_caught():
 
 
 def test_part_without_material_has_the_gltf_defaults(): assert read_gltf.material(None, None, {})["metallic"] == 1.0
+
+
+# Added after the second outside review: each of these was wrong before.
+def gltf_file(d, j, files=()):
+    import json, struct, base64
+    b = struct.pack("<9f", 0, 0, 0, 1, 0, 0, 0, 1, 0) + struct.pack("<6f", 0, 0, 1, 0, 0, 1)
+    j = dict(dict(asset=dict(version="2.0"), scene=0, scenes=[dict(nodes=[0])], nodes=[dict(mesh=0)], meshes=[dict(primitives=[dict(attributes=dict(POSITION=0, TEXCOORD_0=1), material=0)])],
+             accessors=[dict(bufferView=0, componentType=5126, count=3, type="VEC3"), dict(bufferView=1, componentType=5126, count=3, type="VEC2")], bufferViews=[dict(buffer=0, byteLength=36), dict(buffer=0, byteOffset=36, byteLength=24)],
+             buffers=[dict(byteLength=60, uri="data:application/octet-stream;base64," + base64.b64encode(b).decode())]), **j)
+    for f in files: (d / f).write_bytes(b"x")
+    p = d / "a.gltf"; p.write_text(json.dumps(j)); return str(p)
+
+
+def first(p, t="0"): return (read_gltf if p.endswith(("f", "b")) else read_usd).read(p, [t])["frames"][t]["objects"][0]["faces"][0]
+
+
+def test_gltf_pictures_of_every_channel_are_seen(tmp_path):
+    mat = dict(pbrMetallicRoughness=dict(metallicRoughnessTexture=dict(index=0), metallicFactor=0), emissiveTexture=dict(index=0), normalTexture=dict(index=1), alphaMode="MASK")
+    j = dict(materials=[mat], textures=[dict(source=0), dict(source=1)], images=[dict(uri="my%20map.png"), dict(uri="gone.png")])
+    q = first(gltf_file(tmp_path, j, ["my map.png"]))["mat"]
+    assert q["rough_tex"] and not q["metal_tex"] and not q["emit_tex"] and not q["normal_tex"]        # a factor of 0 switches a picture off, and a name with no file is no picture
+
+
+def test_cut_out_without_a_picture_is_there_or_not(tmp_path):
+    for a, want in ((.4, 0.0), (.6, 1.0)):
+        assert first(gltf_file(tmp_path, dict(materials=[dict(pbrMetallicRoughness=dict(baseColorFactor=[1, 1, 1, a]), alphaMode="MASK")])))["mat"]["alpha"] == want
+
+
+def test_properties_are_matched_one_to_one(tmp_path):
+    p = gltf_file(tmp_path, dict(nodes=[dict(mesh=0, extras=dict(size=1))], materials=[dict(extras=dict(size=2))])); S = read_gltf.read(p, ["0"]); assert sorted(S["prop_list"]) == [("size", 1), ("size", 2)]
+    R = copy.deepcopy(S); R["prop_list"].pop(); assert compare.compare(S, R, ["0"])["custom properties"] == ("changed", "1 of 2")
+
+
+def usd_file(d, shaders, st="texCoord2f[] primvars:st", extra=""):
+    (d / "p.png").write_bytes(b"x"); p = d / "a.usda"
+    p.write_text(f'''#usda 1.0
+(
+ upAxis = "Z"
+ metersPerUnit = 1
+)
+def Mesh "m" (prepend apiSchemas = ["MaterialBindingAPI"]) {{
+ int[] faceVertexCounts = [4]
+ int[] faceVertexIndices = [0, 1, 2, 3]
+ point3f[] points = [(0,0,0), (1,0,0), (2,0,0), (0,2,0)]
+ {st} = [(0,0), (1,0), (1,1), (0,1)] (interpolation = "faceVarying")
+ {extra}
+ rel material:binding = </M>
+}}
+def Material "M" {{
+ token outputs:surface.connect = </M/S.outputs:surface>
+ {shaders}
+}}
+'''); return str(p)
+
+
+S_ = '''def Shader "S" {{ uniform token info:id = "UsdPreviewSurface"
+ {}
+ token outputs:surface
+}}
+'''
+TEX = '''def Shader "T" { uniform token info:id = "UsdUVTexture"
+ asset inputs:file = @./p.png@
+ float4 inputs:scale = (1, 0.5, 1, 1)
+ float2 inputs:st.connect = </M/A.outputs:result>
+ float outputs:g
+ float3 outputs:rgb
+}
+def Shader "A" { uniform token info:id = "UsdTransform2d"
+ float2 inputs:scale = (2, 2)
+ float2 inputs:in.connect = </M/B.outputs:result>
+ float2 outputs:result
+}
+def Shader "B" { uniform token info:id = "UsdTransform2d"
+ float2 inputs:translation = (1, 0)
+ float2 inputs:in.connect = </M/P.outputs:result>
+ float2 outputs:result
+}
+def Shader "P" { uniform token info:id = "UsdPrimvarReader_float2"
+ string inputs:varname = "st"
+ float2 outputs:result
+}'''
+
+
+def test_usd_pictures_factors_and_chained_transforms(tmp_path):
+    for ty in ("texCoord2f[] primvars:st", "double2[] primvars:st"):
+        f = first(usd_file(tmp_path, S_.format("color3f inputs:diffuseColor.connect = </M/T.outputs:rgb>\n float inputs:roughness.connect = </M/T.outputs:g>") + TEX, ty))
+        assert f["mat"]["base_tex"] and f["mat"]["rough_tex"] and f["mat"]["roughness"] == .5 and f["mat"]["metal_tex"] is False
+        assert f["tuv"][0] == [2, 0]                                                # moved by the inner transform, then doubled by the outer one
+    assert abs(f["nrm"][0][2]) == 1                                                  # its first three corners lie on one line
+
+
+def test_one_constant_normal_serves_the_whole_mesh(tmp_path):
+    assert first(usd_file(tmp_path, S_.format(""), extra='normal3f[] normals = [(0,1,0)] (interpolation = "constant")'))["nrm"] == [[0, 1, 0]] * 4
+
+
+def test_lamp_size_counts_unless_normalized(tmp_path):
+    p = tmp_path / "l.usda"; p.write_text('''#usda 1.0
+(
+ metersPerUnit = 1
+)
+def RectLight "a" { float inputs:width = 2
+ float inputs:height = 3
+}
+def RectLight "b" { float inputs:width = 2
+ float inputs:height = 3
+ bool inputs:normalize = true
+}''')
+    a, b = read_usd.read(str(p), ["0"])["frames"]["0"]["lights"]; assert abs(a["strength"] - 6 * b["strength"]) < 1e-5
+
+
+def test_lost_roughness_picture_is_a_loss_and_counted_once():
+    a, b = scene([tri(mat=m(rough_tex=True, roughness=1.0))]), scene([tri(mat=m(rough_tex=False, roughness=.3))]); r = compare.compare(a, b, ["0"])
+    assert r["material roughness picture"][0] == "lost" and r["material roughness"][0] == "unresolved"
+    c = scene([tri(mat=m(rough_tex=None, roughness="unresolved: x"))]); assert compare.compare(a, c, ["0"])["material roughness picture"][0] == "unresolved"
+
+
+def test_glass_kept_in_the_richer_material_is_kept_and_reported_apart():
+    a, b = scene([tri(mat=m(see=.9))]), scene([tri(mat=m(see=.9, see_preview=0.0, mixed=True))]); r = compare.compare(a, b, ["0"])
+    assert r["material alpha"][0] == "preserved" and r[compare.PREVIEW][0] == "lost"
+    assert compare.compare(a, scene([tri(mat=m(see=0.0, see_preview=0.0, mixed=True))]), ["0"])["material alpha"][0] == "lost"
+
+
+def test_one_placement_shares_nothing():
+    import common
+    d = dict(clips={}, frames={"0": dict(objects=[dict(name="P", data="x", visible=True)])}); f = dict(kind="sharing", expected=1)
+    assert common.check(d, f)[0] == "lost"; d["frames"]["0"]["objects"] *= 2; assert common.check(d, f)[0] == "preserved"
+
+
+def test_a_number_moved_into_a_picture_is_not_judged():
+    a, b = scene([tri(mat=m(rough_tex=False, roughness=.4))]), scene([tri(mat=m(rough_tex=True, roughness=1.0))])
+    assert compare.compare(a, b, ["0"])["material roughness"][0] == "unresolved"
+    assert compare.compare(a, scene([tri(mat=m(rough_tex=False, roughness=1.0))]), ["0"])["material roughness"][0] == "lost"
+    a, b = scene([tri(mat=m(metal_tex=False, metallic=0.0))]), scene([tri(mat=m(metal_tex=True, metallic=0.0))]); assert compare.compare(a, b, ["0"])["material metallic"][0] == "preserved"
+
+
+def test_opacity_kept_as_transmission_keeps_its_picture():
+    a = scene([tri(mat=m(alpha_tex=True, see=0.0, mixed=True))]); w = lambda t: compare.compare(a, scene([tri(mat=m(alpha_tex=False, trans_tex=t, see=0.0))]), ["0"])["material alpha picture"][0]
+    assert w(True) == "preserved" and w(False) == "lost"
