@@ -1,0 +1,6 @@
+AnimatedCube, along the arc, as glTF asks: largest distance 4.5e-02 of the size
+AnimatedCube, each number on its own: largest distance 1.7e-07 of the size
+AnimatedTriangle, along the arc, as glTF asks: largest distance 1.0e-02 of the size
+AnimatedTriangle, each number on its own: largest distance 2.1e-07 of the size
+BoxAnimated, along the arc, as glTF asks: largest distance 1.6e-02 of the size
+BoxAnimated, each number on its own: largest distance 4.4e-08 of the size

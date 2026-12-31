@@ -1,0 +1,52 @@
+id,material,openpbr,source_colour,source_strength,gltf_emission,gltf_picture,gains_glow
+ClassicNightstand_01,ClassicNightstand_01,False,,,"[0, 0, 0]",False,False
+Television_01,Television_01,False,,,"[0, 0, 0]",False,False
+anthurium_botany_01,anthurium_botany_01,False,,,"[0, 0, 0]",False,False
+bench_vice_01,bench_vice_01,False,,,"[0, 0, 0]",False,False
+bronze_ray_statue,bronze_ray_statue,True,"[0.0, 0.0, 0.0]",1.0,"[0, 0, 0]",False,False
+cassette_player,cassette_player_tape,False,,,"[0, 0, 0]",False,False
+cassette_player,cassette_player_body,False,,,"[0, 0, 0]",False,False
+cassette_player,cassette_player_flap,False,,,"[0, 0, 0]",False,False
+cigarette_pack,cigarette_pack,True,"[1.0, 1.0, 1.0]",0.0,"[1.0, 1.0, 1.0]",False,True
+classic_laptop,classic_laptop,True,"[0.0, 0.0, 0.0]",1.0,"[0, 0, 0]",False,False
+classic_laptop,classic_laptop_screen,True,"[1.0, 1.0, 1.0]",0.0,"[1.0, 1.0, 1.0]",False,True
+cleaner_tin_01,cleaner_tin_01,False,,,"[0, 0, 0]",False,False
+dead_quiver_branch_02,dead_quiver_branch_02,False,,,"[0, 0, 0]",False,False
+fish_knife,fish_knife,True,"[1.0, 1.0, 1.0]",0.0,"[1.0, 1.0, 1.0]",False,True
+gothic_coffee_table,gothic_coffee_table,True,"[1.0, 1.0, 1.0]",0.0,"[1.0, 1.0, 1.0]",False,True
+grass_bermuda_01,grass_bermuda_01,False,,,"[0, 0, 0]",False,False
+horse_statue_01,horse_statue_01,False,,,"[0, 0, 0]",False,False
+horse_statue_01,horse_statue_01_base,False,,,"[0, 0, 0]",False,False
+industrial_wall_sconce,industrial_wall_sconce,False,,,"[0, 0, 0]",False,False
+industrial_wall_sconce,industrial_wall_sconce_bulb,False,,,"[0, 0, 0]",False,False
+lantern_chandelier_01,lantern_chandelier_01,False,,,"[0, 0, 0]",False,False
+lantern_chandelier_01,lantern_chandelier_01_glass,False,,,"[0, 0, 0]",False,False
+lantern_chandelier_01,lantern_chandelier_01_lamp,False,,,"[0, 0, 0]",False,False
+lemon,lemon,False,,,"[0, 0, 0]",False,False
+metal_jerrycan,metal_jerrycan,True,"[1.0, 1.0, 1.0]",0.0,"[1.0, 1.0, 1.0]",False,True
+metal_jug,metal_jug,False,,,"[0, 0, 0]",False,False
+metal_stool_03,metal_stool_03,True,"[1.0, 1.0, 1.0]",0.0,"[1.0, 1.0, 1.0]",False,True
+modified_thermos,modified_thermos,True,"[1.0, 1.0, 1.0]",0.0,"[1.0, 1.0, 1.0]",False,True
+moon_rock_05,moon_rock_05,False,,,"[0, 0, 0]",False,False
+namaqualand_rocks_01,namaqualand_rocks_01,False,,,"[0, 0, 0]",False,False
+pastic_torch_6v,pastic_torch_6v,True,"[1.0, 1.0, 1.0]",0.0,"[1.0, 1.0, 1.0]",False,True
+pastic_torch_6v,pastic_torch_6v_glass,True,"[1.0, 1.0, 1.0]",0.0,"[1.0, 1.0, 1.0]",False,True
+plastic_jerrycan,plastic_jerrycan,True,"[1.0, 1.0, 1.0]",0.0,"[1.0, 1.0, 1.0]",False,True
+portable_cassette_player,portable_cassette_player,True,"[1.0, 1.0, 1.0]",0.0,"[1.0, 1.0, 1.0]",False,True
+portable_cassette_player,portable_cassette_player_glass,True,"[1.0, 1.0, 1.0]",0.0,"[1.0, 1.0, 1.0]",False,True
+potted_plant_01,potted_plant_01_pot,False,,,"[0, 0, 0]",False,False
+potted_plant_01,potted_plant_01_leaves,False,,,"[0, 0, 0]",False,False
+potted_plant_02,potted_plant_02_leaves,False,,,"[0, 0, 0]",False,False
+potted_plant_02,potted_plant_02_pot,False,,,"[0, 0, 0]",False,False
+rubber_boots,rubber_boots_dirty,True,"[1.0, 1.0, 1.0]",0.0,"[1.0, 1.0, 1.0]",False,True
+rubber_boots,rubber_boots,True,"[1.0, 1.0, 1.0]",0.0,"[1.0, 1.0, 1.0]",False,True
+shrub_04,shrub_04,False,,,"[0, 0, 0]",False,False
+steel_frame_shelves_02,steel_frame_shelves_02,False,,,"[0, 0, 0]",False,False
+stick_grenade,stick_grenade,True,"[1.0, 1.0, 1.0]",0.0,"[1.0, 1.0, 1.0]",False,True
+television_02,television_02,True,"[1.0, 1.0, 1.0]",0.0,"[1.0, 1.0, 1.0]",False,True
+vintage_electric_kettle,vintage_electric_kettle,True,"[1.0, 1.0, 1.0]",0.0,"[1.0, 1.0, 1.0]",False,True
+vintage_electric_kettle,vintage_electric_kettle_glass,True,"[1.0, 1.0, 1.0]",0.0,"[1.0, 1.0, 1.0]",False,True
+vintage_stapler,vintage_stapler,True,"[1.0, 1.0, 1.0]",0.0,"[1.0, 1.0, 1.0]",False,True
+vintage_video_camera,vintage_video_camera,False,,,"[0, 0, 0]",False,False
+vintage_video_camera,vintage_video_camera_glass,False,,,"[0, 0, 0]",False,False
+wooden_military_crate,wooden_military_crate,True,"[1.0, 1.0, 1.0]",0.0,"[1.0, 1.0, 1.0]",False,True

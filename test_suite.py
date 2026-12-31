@@ -332,3 +332,32 @@ def test_a_number_moved_into_a_picture_is_not_judged():
 def test_opacity_kept_as_transmission_keeps_its_picture():
     a = scene([tri(mat=m(alpha_tex=True, see=0.0, mixed=True))]); w = lambda t: compare.compare(a, scene([tri(mat=m(alpha_tex=False, trans_tex=t, see=0.0))]), ["0"])["material alpha picture"][0]
     assert w(True) == "preserved" and w(False) == "lost"
+
+
+# ---- another converter, and the check that findings.csv is complete and current
+def test_any_command_line_converter_can_be_run(tmp_path):
+    import csv, sys, run
+    copy = tmp_path / "copy.py"; copy.write_text("import shutil, sys; print('warning: only a copy'); shutil.copytree(sys.argv[1].rsplit('/', 1)[0], sys.argv[2].rsplit('/', 1)[0], dirs_exist_ok=True); shutil.copy(sys.argv[1], sys.argv[2])")
+    ext = os.path.splitext(run.ref_cases()["g_camera_ortho"]["write"](str(tmp_path)))[1][1:]
+    run.main([str(tmp_path / "out"), "--only", "camera_ortho", "--converter", f"copy:gltf:{ext}={sys.executable} {copy} {{in}} {{out}}"])
+    rows = list(csv.DictReader(open(tmp_path / "out/facts.csv"))); assert len(rows) == 3 and {r["back"] for r in rows} == {"preserved"} and {r["signals"] for r in rows} == {"warning: only a copy"}
+
+
+@pytest.mark.parametrize("spec", ["tool=cp {in} {out}", "tool:obj:glb=cp {in} {out}", "tool:usd:glb=cp {in}", "Adobe:usd:glb=cp {in} {out}"])
+def test_a_wrong_converter_line_is_refused(spec):
+    import run
+    with pytest.raises(SystemExit): run.command(spec)
+
+
+@pytest.mark.parametrize("change, code", [("none", 0), ("repaired", 1), ("new fault", 1), ("new converter", 1)])
+def test_findings_must_be_complete_and_current(tmp_path, change, code):
+    import csv, shutil, subprocess, sys
+    here = os.path.dirname(os.path.abspath(__file__)); rows = list(csv.DictReader(open(os.path.join(here, "results/facts.csv")))); shutil.copy(os.path.join(here, "results/validators.csv"), tmp_path)
+    ad = [r for r in rows if r["route"] == "reference to Adobe"]
+    if change == "repaired":
+        for r in ad: r["back"] = "preserved" if r["case"] == "u_cube" else r["back"]
+    if change == "new fault": next(r for r in ad if r["back"] == "preserved" and not any(q["case"] == r["case"] and q["back"] != "preserved" for q in ad))["back"] = "changed"
+    if change == "new converter": rows += [dict(r, version="other 1.0", route="reference to other") for r in ad if r["case"] == "u_cube"]
+    with open(tmp_path / "facts.csv", "w", newline="") as fh: w = csv.DictWriter(fh, rows[0].keys()); w.writeheader(); w.writerows(rows)
+    p = subprocess.run([sys.executable, os.path.join(here, "summarize.py"), str(tmp_path)], capture_output=True, text=True); assert p.returncode == code, p.stdout[-800:] + p.stderr
+    assert change != "repaired" or "u_cube" in p.stdout.split("NO LONGER SEEN")[1]

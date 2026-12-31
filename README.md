@@ -1,4 +1,4 @@
-# Scene Exchange Suite (release candidate 0.5)
+# Scene Exchange Suite (release candidate 0.6)
 
 Small 3D scenes with answers known in advance, used to find out what a glTF or OpenUSD conversion loses, changes or keeps.
 
@@ -18,9 +18,19 @@ Most existing tests compare a new export with an older export. This suite compar
     npm install --prefix validator gltf-validator
     pytest test_suite.py                                   # no Blender needed, about a second
     GLTF_VALIDATOR_DIR=validator python run.py out --blender /path/to/blender
-    python summarize.py out                                # fails if a loss has no entry in findings.csv
+    python summarize.py out                                # fails if a loss has no entry in findings.csv, or an entry no longer fails
+    python check_numbers.py results                        # recomputes the paper's counts from the stored results
 
-Two Blender versions take about 50 seconds on four cores. `--only name` runs part of it. `repro/` holds four short scripts for single faults.
+Two Blender versions take about 50 seconds on four cores. `--only name` runs part of it. `--every-line` stores all that the console says, where the normal run keeps lines with a word such as warning or error. `repro/` holds short scripts for single faults and for the remedies.
+
+### Your own converter
+
+Any converter that runs from a command line can be tested without new code. Give a name, the format it reads, the ending of the file it writes, and the command:
+
+    python run.py out --converter "mytool:usd:glb=mytool {in} -o {out}"
+    python summarize.py out
+
+The 47 hand written files go through it and the same readers judge the result. Repeat the option for a second direction. `summarize.py` lists every loss that `findings.csv` does not explain yet. To record one, add a line whose `side` is the converter's name in small letters.
 
 ### Second application
 
@@ -39,13 +49,14 @@ The plugins are free under the Apache 2.0 licence and are not part of this packa
     python real/causes_public.py list.csv out_mtlx --adobe adobe        # the Poly Haven USD files again, with MaterialX taken out
     python real/validate_public.py list.csv out_val [--converted out_real]   # the Khronos validator on every glTF file
     python real/causes_rotation.py list.csv --blender /path/to/blender   # why three rotations differ between keys
+    python real/glow.py list.csv out_real out_glow          # which files gain a glow, material by material
     python real/options.py list.csv out_options --blender /path/to/blender   # each export option alone and combined
 
-Clone [glTF-Sample-Assets](https://github.com/KhronosGroup/glTF-Sample-Assets) at `6927e3f7` and the [USD Working Group assets](https://github.com/usd-wg/assets) at `091bb5c6` for the same files. The main run takes about 19 minutes on four cores. The files themselves are not in this package. Each keeps its own licence, listed with its credit in `results/real_files.csv`.
+Clone [glTF-Sample-Assets](https://github.com/KhronosGroup/glTF-Sample-Assets) at `6927e3f7` and the [USD Working Group assets](https://github.com/usd-wg/assets) at `091bb5c6` for the same files. The main run takes 19 to 24 minutes on four cores. `make_list.py` now lists one file more than the 287 in the results, Khronos' test of non-English file names, which was left out of the counted run and passes in both applications. The files themselves are not in this package. Each keeps its own licence, listed with its credit in `results/real_files.csv`.
 
 ## Files
 
-`cases_export.py` Blender scenes and expected values. `refs.py` hand written glTF and USD files. `read_gltf.py`, `read_usd.py`, `dump_blender.py` the three readers. `common.py` the comparison. `convert_adobe.py`, `build_adobe.sh` the second application. `findings.csv` every known loss, with its cause, public report and tested workaround. `return_trips.py` faults that a return trip hides. `real/` the public files. `results/` the runs behind REPORT.md.
+`cases_export.py` Blender scenes and expected values. `refs.py` hand written glTF and USD files. `read_gltf.py`, `read_usd.py`, `dump_blender.py` the three readers. `common.py` the comparison. `convert_adobe.py`, `build_adobe.sh` the second application. `findings.csv` every known loss, with its cause, public report and tested workaround. `return_trips.py` faults that a return trip hides. `check_numbers.py` the paper's counts. `real/` the public files. `results/` the runs behind REPORT.md.
 
 ## Limits
 
