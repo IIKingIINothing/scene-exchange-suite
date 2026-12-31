@@ -71,7 +71,7 @@ Adobe plugins,usd,u_material_stronger,material:base,preserved,preserved
 Adobe plugins,usd,u_face_subsets,material:base,preserved,preserved
 Adobe plugins,usd,u_face_subsets,material:base,preserved,preserved
 Adobe plugins,usd,u_preview_factors,material:base,preserved,preserved
-Adobe plugins,usd,u_preview_factors,material:alpha,preserved,preserved
+Adobe plugins,usd,u_preview_factors,material:see,preserved,preserved
 Adobe plugins,usd,u_preview_factors,material:metallic,preserved,preserved
 Adobe plugins,usd,u_preview_factors,material:roughness,preserved,preserved
 Adobe plugins,usd,u_preview_factors,material:ior,preserved,preserved
@@ -82,7 +82,7 @@ Adobe plugins,usd,u_preview_factors,material:double_sided,preserved,preserved
 Adobe plugins,usd,u_texture_transform,material:base_tex,preserved,preserved
 Adobe plugins,usd,u_texture_transform,material:base,preserved,preserved
 Adobe plugins,usd,u_texture_transform,corner:tuv,preserved,preserved
-Adobe plugins,usd,u_left_handed,corner:nrm,preserved,preserved
+Adobe plugins,usd,u_left_handed,outward:nrm,changed,changed
 Adobe plugins,usd,u_faceted,corner:nrm,preserved,preserved
 Adobe plugins,usd,u_display_color,corner:col,preserved,preserved
 Adobe plugins,usd,u_cube,points:Box,lost,lost
@@ -150,7 +150,7 @@ Blender 5.2.6,blend to gltf,mat_factors,material:base,preserved,preserved
 Blender 5.2.6,blend to gltf,mat_factors,material:metallic,preserved,preserved
 Blender 5.2.6,blend to gltf,mat_factors,material:roughness,preserved,preserved
 Blender 5.2.6,blend to gltf,mat_factors,material:ior,preserved,preserved
-Blender 5.2.6,blend to gltf,mat_factors,material:transmission,preserved,preserved
+Blender 5.2.6,blend to gltf,mat_factors,material:see,preserved,preserved
 Blender 5.2.6,blend to gltf,mat_factors,material:coat,preserved,preserved
 Blender 5.2.6,blend to gltf,mat_factors,material:coat_rough,preserved,preserved
 Blender 5.2.6,blend to gltf,mat_factors,material:emission,preserved,preserved
@@ -158,7 +158,7 @@ Blender 5.2.6,blend to usd,mat_factors,material:base,preserved,preserved
 Blender 5.2.6,blend to usd,mat_factors,material:metallic,preserved,preserved
 Blender 5.2.6,blend to usd,mat_factors,material:roughness,preserved,preserved
 Blender 5.2.6,blend to usd,mat_factors,material:ior,preserved,preserved
-Blender 5.2.6,blend to usd,mat_factors,material:transmission,lost,preserved
+Blender 5.2.6,blend to usd,mat_factors,material:see,preserved,preserved
 Blender 5.2.6,blend to usd,mat_factors,material:coat,preserved,preserved
 Blender 5.2.6,blend to usd,mat_factors,material:coat_rough,preserved,preserved
 Blender 5.2.6,blend to usd,mat_factors,material:emission,preserved,preserved

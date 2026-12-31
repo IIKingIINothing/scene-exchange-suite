@@ -49,7 +49,8 @@ def material(prim, tc, double):
     for k, d in DEF.items():
         c, t = shader_in(s, k, tc)
         if t:
-            if k == "diffuseColor": tex = tex_info(t[0], tc); c = tex[2]
+            if k == "diffuseColor" and "Texture" in (t[0].GetIdAttr().Get() or ""): tex = tex_info(t[0], tc); c = tex[2]
+            elif k == "diffuseColor": c = "unresolved: colour taken from the geometry or another node"      # a primvar reader, for one, brings no picture
             else: c = f"unresolved: textured {k}"
         elif c is None: c = d
         v[k] = c if isinstance(c, str) else ([float(x) for x in c] if hasattr(c, "__len__") else float(c))
@@ -58,7 +59,8 @@ def material(prim, tc, double):
         c, t = shader_in(o, "transmission_weight", tc); tw = "unresolved: textured transmission" if t else 0.0 if c is None else float(c)
     return dict(name=m.GetPrim().GetName(), base=v["diffuseColor"], alpha=v["opacity"], metallic=v["metallic"], roughness=v["roughness"],
                 emission=v["emissiveColor"], ior=v["ior"], transmission=tw, coat=v["clearcoat"], coat_rough=v["clearcoatRoughness"],
-                double_sided=double, base_tex=tex is not None, _tex=tex)
+                double_sided=double, base_tex=tex is not None, _tex=tex,
+                see=v["opacity"] if isinstance(v["opacity"], str) else 1 - v["opacity"], mixed=True)      # opacity holds coverage and glass in one number, so only their joint effect can be compared
 
 
 def corner_vals(pv, tc, idx, fi, corner0):
@@ -161,7 +163,7 @@ def frame(stage, sec, fix):
                                                      shift=[c.horizontalApertureOffset / c.horizontalAperture, c.verticalApertureOffset / c.horizontalAperture])
             else: d.update(type="orthographic", width=c.horizontalAperture / 10 * K, height=c.verticalAperture / 10 * K)
             out["cameras"].append(d)
-        elif p.HasAPI(UsdLux.LightAPI):
+        elif p.HasAPI(UsdLux.LightAPI) and im.ComputeVisibility(tc) != "invisible":
             l = UsdLux.LightAPI(p); M = W(p); k = p.GetTypeName()
             d = dict(type={"DistantLight": "directional", "SphereLight": "point"}.get(k, k), color=list(l.GetColorAttr().Get(tc)),
                      strength=float(l.GetIntensityAttr().Get(tc)) * 2 ** float(l.GetExposureAttr().Get(tc)), pos=M[:3, 3].tolist(), dir=(-M[:3, 2] / np.linalg.norm(M[:3, 2])).tolist())
