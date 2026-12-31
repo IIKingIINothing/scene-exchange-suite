@@ -1,6 +1,20 @@
 # What glTF and USD conversion loses without saying so
 
-December 31, 2026, release candidate 0.5. Blender 5.2.6 LTS and 5.3.1 for Linux, OpenUSD 26.11, Khronos glTF validator 2.0.0-dev.3.10, Adobe USD-Fileformat-plugins 2026.12 (commit 58ef483) on OpenUSD 25.11. The counted run and its summary ran in Claude Science in the cloud. Scene writing, single fault checks and the short reproductions ran in the same container's shell, outside Claude Science.
+December 31, 2026, release candidate 0.6. Blender 5.2.6 LTS and 5.3.1 for Linux, OpenUSD 26.11, Khronos glTF validator 2.0.0-dev.3.10, Adobe USD-Fileformat-plugins 2026.12 (commit 58ef483) on OpenUSD 25.11. The counted run and its summary ran in Claude Science in the cloud. Scene writing, single fault checks and the short reproductions ran in the same container's shell, outside Claude Science.
+
+## What changed in release candidate 0.6
+
+The measured losses and every verdict are the same as in 0.5. A fresh Claude session attacked the paper and the code, and these points held up:
+
+* **`results/return_trips.csv` was out of date** in ten Blender rows. It is made again from the released `facts.csv` and now matches the table in the paper.
+* **`summarize.py` did not notice a repaired fault or an unknown converter.** It now stops for both, with tests.
+* **Any command line converter can be tested** with `--converter`, with no change to the code.
+* **Silence is checked against all console output** (`--every-line`, `results/losses_every_line.csv`).
+* **Two remedies had not been run:** a Cube turned into a mesh, and times moved to seconds. Both work (`repro/advice_adobe.py`). A mesh needs a transform above it to keep its name.
+* **Shape keys and Apply Modifiers:** the earlier text was too broad. Keys survive on a part with no modifier or with an Armature. They are lost with a modifier that builds geometry, such as Array, and Blender then cannot import its own file (`repro/shape_key_modifier.py`).
+* **Both runs were repeated** from a fresh copy of 0.5. All 1,468 suite verdicts and all 11,627 public verdicts are the same. The largest Blender file, which is over the size limit, ran out of memory this time and is left out either way.
+* **Unlit colours in the plugins' USD:** the OpenPBR material holds them as a colour of emission with no strength, whose default is zero, so a strict reader sees black there too.
+* **Added results:** the glow material by material (`results/glow.csv`), the rotation comparison (`results/causes_rotation.txt`) and the script that recomputes the paper's counts.
 
 ## What changed in release candidate 0.5
 
@@ -118,7 +132,7 @@ A few causes explain most of it. `real/causes.py` shows all but the last in file
 * **A shape key held without animation is dropped from USD, 1 file.** Turning Animation on fixes it.
 * **Simple subdivision is not supported by Blender's USD exporter, 1 file.** Blender says so. USD itself has a bilinear scheme.
 
-Turned on alone in all 37 models, Apply Modifiers leaves 5 affected, Visible Objects 15 and Rest Position Armature off 17. All three together leave none, and none of them harmed a model that was sound before. These are still objects: Apply Modifiers drops shape keys and needs care with animated characters.
+Turned on alone in all 37 models, Apply Modifiers leaves 5 affected, Visible Objects 15 and Rest Position Armature off 17. All three together leave none, and none of them harmed a model that was sound before. These are still objects. With animated characters, Apply Modifiers drops the shape keys of a part that also has a modifier that builds geometry.
 
 **Glass in the common material alone, 20 files.** From glTF to USD, the plugins keep glass in OpenPBR and write an opacity of 1 in the preview surface, which has no input made for it. The table counts these as kept. A program that reads the preview surface alone shows solid objects.
 
