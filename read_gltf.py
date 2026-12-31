@@ -1,9 +1,10 @@
 """Independent glTF 2.0 reader (numpy only). Turns a .glb/.gltf into the neutral dump."""
 import base64, json, math, os, struct, sys
+from urllib.parse import unquote
 import numpy as np
 
 CT = {5120: "i1", 5121: "u1", 5122: "<i2", 5123: "<u2", 5125: "<u4", 5126: "<f4"}
-NC = {"SCALAR": 1, "VEC2": 2, "VEC3": 3, "VEC4": 4, "MAT4": 16, "MAT3": 9, "MAT2": 4}
+NC = {"SCALAR": 1, "VEC2": 2, "VEC3": 3, "VEC4": 4, "MAT4": 16}     # smaller matrices have padding rules of their own, and nothing read here uses them
 YUP = np.array([[1, 0, 0, 0], [0, 0, -1, 0], [0, 1, 0, 0], [0, 0, 0, 1.0]])   # glTF Y up to Z up
 
 
@@ -22,7 +23,15 @@ class G:
         for b in s.j.get("buffers", []):
             u = b.get("uri")
             s.bufs.append(s.bin if u is None else base64.b64decode(u.split(",", 1)[1]) if u.startswith("data:")
-                          else open(os.path.join(s.dir, u), "rb").read())
+                          else open(os.path.join(s.dir, unquote(u)), "rb").read())
+
+    def picture(s, info, alpha=False):
+        """Does this texture reference lead to a picture that is really there? alpha: and can the picture hold alpha? A JPEG cannot."""
+        if not info: return False
+        t = s.j["textures"][info["index"]]; src = [t["source"]] if "source" in t else [e["source"] for e in t.get("extensions", {}).values() if "source" in e]
+        if not src: return False
+        im = s.j["images"][src[0]]; u = im.get("uri"); jpg = "jpeg" in im.get("mimeType", "") or bool(u) and (u.startswith("data:image/jpeg") or unquote(u).lower().endswith((".jpg", ".jpeg")))
+        return ("bufferView" in im or bool(u) and (u.startswith("data:") or os.path.exists(os.path.join(s.dir, unquote(u))))) and not (alpha and jpg)
 
     def _view(s, bv, off, dt, n, nc):
         v = s.j["bufferViews"][bv]; dt = np.dtype(dt); stride = v.get("byteStride") or dt.itemsize * nc
@@ -89,7 +98,7 @@ def sample(tm, v, mode, t, rot):
     return a + u * (b - a)
 
 
-DEFAULT = dict(name=None, base=[1.0, 1.0, 1.0], alpha=1.0, see=0.0, metallic=1.0, roughness=1.0, emission=[0.0, 0.0, 0.0], ior=1.5, transmission=0.0, coat=0.0, coat_rough=0.0, double_sided=False, base_tex=False, unlit=False, implicit=True)
+DEFAULT = dict(name=None, base=[1.0, 1.0, 1.0], alpha=1.0, see=0.0, metallic=1.0, roughness=1.0, emission=[0.0, 0.0, 0.0], ior=1.5, transmission=0.0, coat=0.0, coat_rough=0.0, double_sided=False, base_tex=False, rough_tex=False, metal_tex=False, emit_tex=False, alpha_tex=False, normal_tex=False, unlit=False, implicit=True)
 
 
 def material(g, i, extra):
@@ -103,14 +112,20 @@ def material(g, i, extra):
     bc = p.get("baseColorFactor", [1, 1, 1, 1]); tex = p.get("baseColorTexture")
     em = np.array(m.get("emissiveFactor", [0, 0, 0]), float) * e.get("KHR_materials_emissive_strength", {}).get("emissiveStrength", 1.0)
     mode = m.get("alphaMode", "OPAQUE")
-    r = dict(name=m.get("name"), base=[float(c) for c in bc[:3]], alpha=1.0 if mode == "OPAQUE" else float(bc[3]),
+    mr, at = g.picture(p.get("metallicRoughnessTexture")), mode != "OPAQUE" and g.picture(tex, True)
+    al = 1.0 if mode == "OPAQUE" else float(bc[3]) if mode == "BLEND" or at else float(bc[3] >= m.get("alphaCutoff", .5))      # with no picture, a cut out material is either there or not
+    r = dict(name=m.get("name"), base=[float(c) for c in bc[:3]], alpha=al,
              metallic=p.get("metallicFactor", 1.0), roughness=p.get("roughnessFactor", 1.0), emission=em.tolist(),
              ior=e.get("KHR_materials_ior", {}).get("ior", 1.5),
              transmission=e.get("KHR_materials_transmission", {}).get("transmissionFactor", 0.0),
              coat=e.get("KHR_materials_clearcoat", {}).get("clearcoatFactor", 0.0),
              coat_rough=e.get("KHR_materials_clearcoat", {}).get("clearcoatRoughnessFactor", 0.0),
-             double_sided=m.get("doubleSided", False), base_tex=tex is not None, unlit="KHR_materials_unlit" in e)
-    tr = r["transmission"]; r["see"] = "unresolved: textured transmission" if "transmissionTexture" in e.get("KHR_materials_transmission", {}) else 1 - r["alpha"] * (1 - tr)      # how much light goes straight through, whichever way it is written
+             double_sided=m.get("doubleSided", False), base_tex=g.picture(tex), alpha_tex=at,
+             rough_tex=mr and p.get("roughnessFactor", 1.0) > 0, metal_tex=mr and p.get("metallicFactor", 1.0) > 0, emit_tex=g.picture(m.get("emissiveTexture")) and max(m.get("emissiveFactor", [0, 0, 0])) > 0,       # a factor of 0 switches the picture off
+             normal_tex=g.picture(m.get("normalTexture")), unlit="KHR_materials_unlit" in e)
+    if "metallicRoughnessTexture" in p and not mr: r["roughness"] = r["metallic"] = "unresolved: its picture is missing"
+    if "emissiveTexture" in m and not g.picture(m["emissiveTexture"]): r["emission"] = "unresolved: its picture is missing"
+    tr = r["transmission"]; r["see"] = "unresolved: scattering inside" if tr and "KHR_materials_scatter" in e else "unresolved: textured transmission" if "transmissionTexture" in e.get("KHR_materials_transmission", {}) else 1 - r["alpha"] * (1 - tr)      # how much light goes straight through, whichever way it is written
     if tex:
         x = tex.get("extensions", {}).get("KHR_texture_transform", {})
         r["_uv"] = (x.get("texCoord", tex.get("texCoord", 0)), x.get("offset", [0, 0]), x.get("rotation", 0.0), x.get("scale", [1, 1]))
@@ -235,7 +250,7 @@ def frame(g, t, anims):
                 if k[:3] == ("extensions", "KHR_lights_punctual", "lights") and int(k[3]) == li["light"]: l[k[4]] = x
             d = dict(type=l["type"], color=l.get("color", [1, 1, 1]), strength=l.get("intensity", 1.0), pos=M[:3, 3].tolist(),
                      dir=(-M[:3, 2] / np.linalg.norm(M[:3, 2])).tolist())
-            if "spot" in l: d.update(outer=math.degrees(l["spot"].get("outerConeAngle", math.pi / 4)), inner=math.degrees(l["spot"].get("innerConeAngle", 0)))
+            if l["type"] == "spot": q = l.get("spot", {}); d.update(outer=math.degrees(q.get("outerConeAngle", math.pi / 4)), inner=math.degrees(q.get("innerConeAngle", 0)))
             out["lights"].append(d)
     return out
 
@@ -246,7 +261,9 @@ def read(path, times, clips=()):
     for a in an:
         if a.get("name") in clips: d["clips"][a["name"]] = {t: frame(g, float(t), [a]) for t in times}
     d["clip_names"] = [a.get("name") for a in an]
-    d["props"] = {k: v for n in g.j.get("nodes", []) for k, v in n.get("extras", {}).items()}
+    own = [x for k in ("scenes", "nodes", "meshes", "materials", "cameras") for x in g.j.get(k, [])] + g.j.get("extensions", {}).get("KHR_lights_punctual", {}).get("lights", [])
+    d["prop_list"] = [(k, v) for n in own if isinstance(n.get("extras"), dict) for k, v in n["extras"].items() if k != "targetNames"]      # targetNames is how shape keys are named, not a custom property
+    d["props"] = dict(d["prop_list"])
     d["names"] = [n.get("name", "") for n in g.j.get("nodes", [])]
     d["extensions"] = g.j.get("extensionsUsed", [])
     return d

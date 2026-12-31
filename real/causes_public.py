@@ -24,8 +24,8 @@ def one(x, out, prefix):
                 a = t.GetPrimAtPath(m.GetPath()).GetAttribute("outputs:mtlx:surface")
                 if a: a.SetConnections([])
         L.Save(); q = os.path.join(d, "out.glb"); rc, log = run.adobe(prefix, p, q)
-        got = run.read_file(q, ["0"], ()) if rc == 0 else dict(error=log[-200:]); res = compare.compare(src, got, ["0"])
-        rows.append(dict(id=x["id"], materialx=" ".join(f"{k}:{q}" for k, q in sorted(ids.items())), file=name, **{k.replace(" ", "_"): " ".join(res.get(k, ("absent", ""))) for k in ("material picture", "texture placement", "material base", "material roughness")}, messages=len(run.signals(log))))
+        got = run.read_file(q, ["0"], ()) if os.path.exists(q) else dict(error=log[-200:]); res = compare.compare(src, got, ["0"])      # the plugins can raise an error and still leave a whole file
+        rows.append(dict(id=x["id"], materialx=" ".join(f"{k}:{q}" for k, q in sorted(ids.items())), file=name, **{k.replace(" ", "_"): " ".join(res.get(k, ("absent", ""))) for k in ("material picture", "texture placement", "material base", "material roughness")}, messages=len(run.signals(log)), exit_code=rc, last_message=(log.strip().splitlines() or [""])[-1][:200] if rc else ""))
     return rows
 
 

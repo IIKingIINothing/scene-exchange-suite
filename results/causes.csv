@@ -22,6 +22,8 @@ preview surface alone,"Adobe USD to glTF, picture",True,True,True,
 "beside it, Standard Surface","Adobe USD to glTF, picture",True,False,False,
 "beside it, OpenPBR with the picture wired directly","Adobe USD to glTF, picture",True,True,True,Warning: in followConnectedInput in layerReadMaterialUtils.cpp -- No input texcoord on node /r/mat/d (input base_color) | Warning: in operator() in layerReadMaterial.cpp -- Failed to read input base_c
 "beside it, OpenPBR with a colour conversion node","Adobe USD to glTF, picture",True,False,False,Warning: in _handleShader in layerReadMaterialUtils.cpp -- Expected shader of type ND_UsdUVTexture_23 (or equivalent) but got ND_convert_color4_color3 for prim at /r/mat/c (input base_color) | Warning
+"OpenPBR glow colour black, strength 0","Adobe USD to glTF, glow","[0.0, 0.0, 0.0]","[0.0, 0.0, 0.0]",True,
+"OpenPBR glow colour white, strength 0","Adobe USD to glTF, glow","[0.0, 0.0, 0.0]","[1.0, 1.0, 1.0]",False,
 light with colour white,"Adobe glTF to USD, light colour","[1.0, 1.0, 1.0]","[1.0, 1.0, 1.0]",True,
 light with no colour given,"Adobe glTF to USD, light colour","[1.0, 1.0, 1.0]","[0.0, 0.0, 0.0]",False,
 half covered by alpha,"Adobe glTF to USD, light let through by the preview surface",0.5,0.5,True,

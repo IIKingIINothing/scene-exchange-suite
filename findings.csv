@@ -62,3 +62,8 @@ u_camera,usd,adobe,format or app limit,"glTF cameras have no lens shift",,
 u_camera_ortho,usd,adobe,undocumented,"The full width is written as xmag, which is half the width in glTF, so the view is twice as wide",,
 u_custom_data,usd,adobe,undocumented,"Custom properties are dropped",,
 u_left_handed,usd,adobe,undocumented,"A mesh marked leftHanded is written with its winding unchanged and its normals pointing inward, so the surface is inside out. glTF front faces are always counterclockwise",none found in the plugins' README,
+xf_shear_parent_inverse,usd,"export, one set",undocumented,"Turned part parented with Keep Transform to a stretched parent changes shape, because the default writes move, turn and scale apart",none found,"Matrix as the transform type (tested, exact)"
+geo_attributes,gltf,"export, one set",announced,"A colour attribute that no material uses is left out, with a warning",,"Use Vertex Color: Active (tested)"
+anim_parent_switch,gltf,"export, one set",undocumented,"A part handed over by a constraint moves wrongly in the default animation mode",none found,"Scene animation mode (tested)"
+anim_material_color,gltf,"export, one set",documented,"An animated colour stands still: the pointer option works only in the NLA Tracks and Scene modes, as its tooltip says",tooltip,"Scene animation mode (tested)"
+anim_camera_lens,gltf,"export, one set",documented,"An animated lens stands still: the pointer option works only in the NLA Tracks and Scene modes, as its tooltip says",tooltip,"Scene animation mode (tested)"

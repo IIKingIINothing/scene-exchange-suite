@@ -41,11 +41,11 @@ def run_export(cid, out):
     fresh(); c["build"](); bpy.context.view_layer.update(); sel = c["select"](c["clips"]) if c["select"] else None
     res["native"] = safe(lambda: D.dump(c["times"], c["clips"], sel))
     for fmt in c["formats"]:
-        for prof in ("default", "full", "workaround"):
+        for prof in ("default", "fixed", "full", "workaround"):      # fixed: one set of options for every scene. full: the same with what this scene needs on top
             if prof == "workaround" and not c["fix"][fmt]: continue
             fresh(); c["build"](); bpy.context.view_layer.update()
             path = os.path.join(out, f"{cid}.{prof}." + ("glb" if fmt == "gltf" else "usdc")); op = bpy.ops.export_scene.gltf if fmt == "gltf" else bpy.ops.wm.usd_export
-            kw = {} if prof == "default" else dict(FULL_GLTF if fmt == "gltf" else FULL_USD, **c[fmt], **{}); kw.update(c["fix"][fmt] if prof == "workaround" else {}); kw, skipped = supported(op, kw)
+            kw = {} if prof == "default" else dict(FULL_GLTF if fmt == "gltf" else FULL_USD, **({} if prof == "fixed" else c[fmt])); kw.update(c["fix"][fmt] if prof == "workaround" else {}); kw, skipped = supported(op, kw)
             log, err = quiet(lambda: op(filepath=path, **kw)); r = dict(file=path if os.path.exists(path) else None, log=log, error=err, settings=kw, skipped=skipped)
             if r["file"]:
                 q = bpy.context.scene.render; size = (q.resolution_x, q.resolution_y); fresh()

@@ -1,7 +1,16 @@
 """Turns the open Blender scene into the neutral dump. Uses only Blender's evaluated state."""
-import math
+import math, os
 import bpy
 import numpy as np
+
+
+def picture(im):
+    """Is there a picture behind this node, or only a name?"""
+    if im is None: return False
+    return im.source in ("GENERATED", "VIEWER") or bool(im.packed_file or im.packed_files) or im.source in ("TILED", "SEQUENCE", "MOVIE") or os.path.exists(bpy.path.abspath(im.filepath, library=im.library))
+
+
+def jpeg(im): return im.packed_file.data[:2] == b"\xff\xd8" if im.packed_file else im.filepath.lower().endswith((".jpg", ".jpeg"))
 
 
 def _const(sock, sub=None):
@@ -15,7 +24,8 @@ def _const(sock, sub=None):
     if n.type == "VERTEX_COLOR" and o.name == "Color": return [1.0, 1.0, 1.0], None      # colours stored on the mesh are judged on their own
     if n.type == "RGB": return [float(x) for x in n.outputs[0].default_value][:3], None
     if n.type == "VALUE": return float(n.outputs[0].default_value), None
-    if n.type == "SEPARATE_COLOR": v = _const(n.inputs[0]); return v if isinstance(v, str) else (1.0, v[1])
+    if n.type == "SEPARATE_COLOR":
+        v = _const(n.inputs[0]); return v if isinstance(v, str) else "unresolved: colour model" if n.mode != "RGB" else (v[0][[x.name for x in n.outputs].index(o.name)] if hasattr(v[0], "__len__") else v[0], v[1])
     if n.type == "MIX" and n.data_type == "RGBA":
         s = {x.identifier: x for x in n.inputs}; f = s["Factor_Float"]
         a, b = _const(s["A_Color"]), _const(s["B_Color"])
@@ -35,26 +45,65 @@ def _const(sock, sub=None):
     return "unresolved: node " + n.type
 
 
+PIC = dict(roughness="rough_tex", metallic="metal_tex", alpha="alpha_tex")
+
+
+def seen(v, alpha=False):
+    """Does a picture drive this value? None: not known."""
+    return None if isinstance(v, str) else v[1] is not None and picture(v[1].image) and not (alpha and jpeg(v[1].image))
+
+
+def unlit(ma):
+    """The way the glTF importer builds an unlit material: one Emission node, shown to the camera, with transparency mixed in."""
+    out = ma.node_tree.get_output_node("ALL") if ma.node_tree else None; E = []; al = [1.0, None]
+    def walk(s):
+        if not s.is_linked: return True
+        n = s.links[0].from_node
+        if n.type == "EMISSION": E.append(n); return True
+        if n.type == "BSDF_TRANSPARENT": return True
+        if n.type == "REROUTE": return walk(n.inputs[0])
+        if n.type != "MIX_SHADER": return False
+        f = n.inputs[0]
+        if not (f.is_linked and f.links[0].from_node.type == "LIGHT_PATH"): v = _const(f); al[:] = [v, None] if isinstance(v, str) else v
+        return walk(n.inputs[1]) and walk(n.inputs[2])
+    if out is None or not walk(out.inputs["Surface"]) or len(E) != 1: return None
+    v, st = _const(E[0].inputs["Color"]), _const(E[0].inputs["Strength"])
+    if isinstance(v, str) or isinstance(st, str) or st[1]: return None
+    a = al[0]; known = not isinstance(a, str); a = float(np.mean(a)) if known else a
+    return dict(name=ma.name, unlit=True, base=[x * st[0] for x in v[0]], base_tex=v[1] is not None and picture(v[1].image), alpha=a, alpha_tex=seen(tuple(al), True) if known else None, see=1 - a if known else a, uv_unknown=True, double_sided=not ma.use_backface_culling)
+
+
 def material(ma):
     if ma is None: return None
-    b = next((n for n in ma.node_tree.nodes if n.type == "BSDF_PRINCIPLED"), None) if ma.node_tree else None
-    if b is None: return dict(name=ma.name, base="unresolved: no Principled node")
+    A = [n for n in ma.node_tree.nodes if n.type == "BSDF_PRINCIPLED"] if ma.node_tree else []; b = A[0] if A else None
+    if len(A) > 1:                                          # several: only the one that feeds the output counts
+        e = ma.node_tree.get_output_node("ALL"); s = e.inputs["Surface"] if e else None
+        while s is not None and s.is_linked and s.links[0].from_node.type == "REROUTE": s = s.links[0].from_node.inputs[0]
+        b = s.links[0].from_node if s is not None and s.is_linked else None
+        if b is None or b.type != "BSDF_PRINCIPLED": return dict(name=ma.name, base="unresolved: several Principled nodes")
+    if b is None: return unlit(ma) or dict(name=ma.name, base="unresolved: no Principled node")
     I = b.inputs; r = dict(name=ma.name, double_sided=not ma.use_backface_culling)
     for k, s in (("base", "Base Color"), ("alpha", "Alpha"), ("metallic", "Metallic"), ("roughness", "Roughness"), ("ior", "IOR"),
                  ("transmission", "Transmission Weight"), ("coat", "Coat Weight"), ("coat_rough", "Coat Roughness")):
         v = _const(I[s]); r[k] = v if isinstance(v, str) else v[0]
         if k == "base": tex = None if isinstance(v, str) else v[1]
+        if k == "transmission": r["trans_tex"] = seen(v)
+        if k in PIC: r[PIC[k]] = seen(v, k == "alpha")
+        if k in PIC and r[PIC[k]] is False and v[1] is not None and not picture(v[1].image): r[k] = "unresolved: its picture is missing"
+    s = I["Normal"]; n = s.links[0].from_node if s.is_linked else None; r["normal_tex"] = False if n is None else seen(_const(n.inputs["Color"])) if n.type == "NORMAL_MAP" else None
     e, st = _const(I["Emission Color"]), _const(I["Emission Strength"])
     r["emission"] = e if isinstance(e, str) else st if isinstance(st, str) else [x * st[0] for x in e[0]]
-    r["base_tex"] = True if tex is not None else ("TEX_" in r["base"] or None) if isinstance(r["base"], str) else False      # None: not known
+    r["emit_tex"] = False if not isinstance(st, str) and st[1] is None and st[0] == 0 else seen(e)
+    r["base_tex"] = picture(tex.image) if tex is not None else ("TEX_" in r["base"] or None) if isinstance(r["base"], str) else False      # None: not known
     r["see"] = "unresolved: see through" if isinstance(r["alpha"], str) or isinstance(r["transmission"], str) else 1 - float(np.mean(r["alpha"])) * (1 - float(np.mean(r["transmission"])))      # a picture leaves its factor, once per channel
     if tex is not None:
-        uv, xf = None, None; s = tex.inputs["Vector"]
+        uv, xf = None, []; s = tex.inputs["Vector"]
         while s.is_linked:
             n = s.links[0].from_node
             if n.type == "MAPPING":
                 g = lambda k: np.array(n.inputs[k].default_value)
-                xf = (n.vector_type, g("Location")[:2] if "Location" in n.inputs else np.zeros(2), float(g("Rotation")[2]), g("Scale")[:2]); s = n.inputs["Vector"]
+                if n.vector_type == "NORMAL" or any(x.is_linked for x in n.inputs if x.name != "Vector") or any(abs(q) > 1e-6 for q in g("Rotation")[:2]): r["_uv"] = "unresolved"; r["uv_unknown"] = True; break
+                xf.append((n.vector_type, g("Location")[:2] if "Location" in n.inputs and n.vector_type != "VECTOR" else np.zeros(2), float(g("Rotation")[2]), g("Scale")[:2])); s = n.inputs["Vector"]
             elif n.type == "UVMAP": uv = n.uv_map; break
             elif n.type == "ATTRIBUTE": uv = n.attribute_name; break
             elif n.type in ("TEX_COORD", "REROUTE"):
@@ -66,17 +115,19 @@ def material(ma):
 
 
 def _xf(uv, xf):
-    if xf is None: return uv
-    ty, l, a, s = xf; c, si = math.cos(a), math.sin(a); out = []
+    if len(xf) != 1:                                        # none, or a chain: the node furthest from the picture works first
+        for x in reversed(xf): uv = _xf(uv, [x])
+        return uv
+    ty, l, a, s = xf[0]; c, si = math.cos(a), math.sin(a); out = []
     for u, v in uv:
-        if ty == "POINT": x, y = u * s[0], v * s[1]; out.append([c * x - si * y + l[0], si * x + c * y + l[1]])
+        if ty != "TEXTURE": x, y = u * s[0], v * s[1]; out.append([c * x - si * y + l[0], si * x + c * y + l[1]])
         else: x, y = u - l[0], v - l[1]; out.append([(c * x + si * y) / s[0], (-si * x + c * y) / s[1]])
     return [[float(p) for p in q] for q in out]
 
 
 def frame(sec, unit):
     sc = bpy.context.scene; fps = sc.render.fps / sc.render.fps_base; f = sec * fps
-    sc.frame_set(int(math.floor(f + 1e-6)), subframe=max(0.0, min(.9999, f - math.floor(f + 1e-6))) if abs(f - round(f)) > 1e-4 else 0.0)
+    k = round(f) if abs(f - round(f)) <= 1e-4 else math.floor(f); sc.frame_set(int(k), subframe=min(.9999, max(0.0, f - k)))
     dg = bpy.context.evaluated_depsgraph_get(); out = dict(objects=[], cameras=[], lights=[]); U = np.diag([unit, unit, unit, 1.0])
     for it in dg.object_instances:
         ob = it.object; M = U @ np.array(it.matrix_world); org = ob.original
@@ -113,7 +164,7 @@ def frame(sec, unit):
                     if "COLOR" in a.data_type:
                         if d["col"] is None: d["col"] = g
                     else: d["attr_" + a.name.lower().lstrip("_")] = g
-                n = [Ni @ np.array(me.corner_normals[i].vector) for i in li]; d["nrm"] = [(x / np.linalg.norm(x)).tolist() for x in n]
+                n = [Ni @ np.array(me.corner_normals[i].vector) for i in li]; d["nrm"] = [(x / max(np.linalg.norm(x), 1e-30)).tolist() for x in n]
                 faces.append(d)
             if faces: out["objects"].append(dict(name=org.name, path=path, data=f"{org.type}:{ob.data.name}", visible=vis, faces=faces))
             ob.to_mesh_clear()
@@ -124,15 +175,27 @@ def frame(sec, unit):
             else: d.update(type="orthographic", width=w * unit, height=h * unit)
             out["cameras"].append(d)
         elif ob.type == "LIGHT" and vis:
-            l = ob.data; d = dict(type={"SUN": "directional"}.get(l.type, l.type.lower()), color=list(l.color), strength=l.energy * 2 ** getattr(l, "exposure", 0),
+            l = ob.data; col = [a * b for a, b in zip(l.color, l.temperature_color)] if getattr(l, "use_temperature", False) else list(l.color)
+            d = dict(type={"SUN": "directional"}.get(l.type, l.type.lower()), color=col, strength=l.energy * 2 ** getattr(l, "exposure", 0) * (1.0 if getattr(l, "normalize", True) else area(l, M)),
                                   pos=M[:3, 3].tolist(), dir=(-M[:3, 2] / np.linalg.norm(M[:3, 2])).tolist())
             if l.type == "SPOT": d.update(outer=math.degrees(l.spot_size) / 2, inner=None)
             out["lights"].append(d)
     return out
 
 
+def area(l, M):
+    """With Normalize off, a light grows with the size of its lamp."""
+    x, y, z = np.linalg.norm(M[:3, :3], axis=0)
+    if l.type == "AREA": return l.size * x * (l.size_y if l.shape in ("RECTANGLE", "ELLIPSE") else l.size) * y * (1 if l.shape in ("SQUARE", "RECTANGLE") else math.pi / 4)
+    return 4 * math.pi * l.shadow_soft_size ** 2 * (x * y * z) ** (2 / 3) if l.type in ("POINT", "SPOT") and l.shadow_soft_size else 1.0
+
+
 def _py(v):
-    return v.to_list() if hasattr(v, "to_list") else v
+    if hasattr(v, "to_dict"): v = v.to_dict()
+    if isinstance(v, dict): return {k: _py(w) for k, w in v.items()}
+    if hasattr(v, "to_list"): v = v.to_list()
+    if isinstance(v, (list, tuple)): return [_py(w) for w in v]
+    return v.name if isinstance(v, bpy.types.ID) else v     # a link to another part of the file becomes its name
 
 
 def dump(times, clips=(), select=None):
@@ -142,6 +205,7 @@ def dump(times, clips=(), select=None):
         if select and select(c): d["clips"][c] = {t: frame(float(t), unit) for t in times}
     if select: select(None)
     d["frames"] = {t: frame(float(t), unit) for t in times}
-    d["props"] = {k: _py(v) for g in (bpy.data.materials, bpy.data.lights, bpy.data.cameras, bpy.data.meshes, bpy.data.objects) for o in g for k, v in o.items() if isinstance(v, (int, float, str)) or hasattr(v, "to_list")}
+    d["prop_list"] = [(k, _py(v)) for g in (bpy.data.scenes, bpy.data.materials, bpy.data.lights, bpy.data.cameras, bpy.data.meshes, bpy.data.objects) for o in g for k, v in o.items() if isinstance(v, (int, float, str)) or hasattr(v, "to_list") or hasattr(v, "to_dict")]
+    d["props"] = dict(d["prop_list"])
     d["names"] = [o.name for o in bpy.data.objects]
     return d

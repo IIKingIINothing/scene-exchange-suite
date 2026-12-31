@@ -74,12 +74,14 @@ def one(x, out, exe, prefix):
         rd = read_gltf if x["kind"] == "gltf" else read_usd; S = rd.read(x["path"], T)
         if x["kind"] == "usd":
             bad = sum(1 for o in S["frames"][T[0]]["objects"] if any(f.get("mat") and f["mat"].get("base_tex") and f.get("tuv") is None for f in o["faces"][:1])); add("info", {"parts whose picture asks for a missing UV map": ("info", str(bad))})
+        if x["kind"] == "gltf" and len(read_gltf.G(x["path"]).j.get("animations", [])) > 1:       # several clips: whatever they move has no one right value
+            g = read_gltf.G(x["path"]); rest = read_gltf.frame(g, 0.0, []); I["skip"].update({k: "more than one animation" for k in ("cameras", "lights") if any(json.dumps(S["frames"][t][k]) != json.dumps(rest[k]) for t in T)}); I["skip"]["animated"] = "more than one animation"
         bad = compare.control(S, T, subdiv=I["subdiv"]); I["skip"].update(bad); add("info", {"not judged after the self check": ("info", " ".join(bad))})
         pk = os.path.join(d, "b.pkl"); bk = os.path.join(d, "b_back" + (".glb" if x["kind"] == "gltf" else ".usdc")); q = blender("import", x["path"], pk, ",".join(T), bk)
         r = pickle.load(open(pk, "rb")) if os.path.exists(pk) else dict(back=dict(error="Blender stopped: " + (q.stdout + q.stderr)[-150:]), log="", error="crash")
         if os.path.exists(pk): os.remove(pk)
-        if not r["error"] and r["back"].get("error"): add("all", {"file": ("skipped", "our reader failed: " + r["back"]["error"][-150:])}); return rows      # our fault, never the application's
-        stop = r["error"]; add("Blender import", refused(stop) if stop else compare.compare(S, r["back"], T, I["subdiv"], I["skip"]), r["log"], r["error"]); lg, er = r.get("log2", ""), r.get("error2", ""); del r
+        ours = not r["error"] and r["back"].get("error")      # our fault, never the application's
+        stop = r["error"]; add("Blender import", {"file": ("unresolved", "our reader failed: " + ours[-150:])} if ours else refused(stop) if stop else compare.compare(S, r["back"], T, I["subdiv"], I["skip"]), r["log"], r["error"]); lg, er = r.get("log2", ""), r.get("error2", ""); del r
         if not stop: add("Blender and back", refused(er) if er else compare.compare(S, readf(rd, bk, T), T, I["subdiv"], I["skip"]), lg, er)
         o = os.path.join(d, "a" + (".usdc" if x["kind"] == "gltf" else ".glb")); rc, log = run.adobe(prefix, x["path"], o)
         R = readf(read_usd if x["kind"] == "gltf" else read_gltf, o, T, "" if rc == 0 else (log.strip().splitlines() or ["no message"])[-1])

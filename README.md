@@ -1,4 +1,4 @@
-# Scene Exchange Suite (release candidate 0.4)
+# Scene Exchange Suite (release candidate 0.5)
 
 Small 3D scenes with answers known in advance, used to find out what a glTF or OpenUSD conversion loses, changes or keeps.
 
@@ -37,9 +37,11 @@ The plugins are free under the Apache 2.0 licence and are not part of this packa
     python real/analyse.py out_real/real_facts.csv out_real
     python real/causes.py out_causes --blender /path/to/blender --adobe adobe
     python real/causes_public.py list.csv out_mtlx --adobe adobe        # the Poly Haven USD files again, with MaterialX taken out
+    python real/validate_public.py list.csv out_val [--converted out_real]   # the Khronos validator on every glTF file
+    python real/causes_rotation.py list.csv --blender /path/to/blender   # why three rotations differ between keys
     python real/options.py list.csv out_options --blender /path/to/blender   # each export option alone and combined
 
-Clone [glTF-Sample-Assets](https://github.com/KhronosGroup/glTF-Sample-Assets) at `6927e3f7` and the [USD Working Group assets](https://github.com/usd-wg/assets) at `091bb5c6` for the same files. The full run takes about 18 minutes on four cores. The files themselves are not in this package. Each keeps its own licence, listed with its credit in `results/real_files.csv`.
+Clone [glTF-Sample-Assets](https://github.com/KhronosGroup/glTF-Sample-Assets) at `6927e3f7` and the [USD Working Group assets](https://github.com/usd-wg/assets) at `091bb5c6` for the same files. The main run takes about 19 minutes on four cores. The files themselves are not in this package. Each keeps its own licence, listed with its credit in `results/real_files.csv`.
 
 ## Files
 
@@ -57,4 +59,4 @@ Blender (GPL) and Adobe's plugins (Apache 2.0) are separate programs and are not
 
 ## How this was made
 
-Designed, written and run by Claude (Anthropic) for Christian Lunsford's independent lab, December 30, 2026. GPT (OpenAI) reviewed the paper and code before release candidate 0.4, at Christian Lunsford's request, and the errors it found are listed in REPORT.md. The findings have not yet been reviewed by a person who maintains these tools.
+Designed, written and run by Claude (Anthropic) for Christian Lunsford's independent lab, December 30, 2026. At Christian Lunsford's request, GPT (OpenAI) reviewed the paper and code before release candidate 0.4 and Gemini (Google) before release candidate 0.5. The errors they found are listed in REPORT.md. The findings have not yet been reviewed by a person who maintains these tools.

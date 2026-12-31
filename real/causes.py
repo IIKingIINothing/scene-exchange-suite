@@ -86,6 +86,9 @@ if __name__ == "__main__":
     for q, (n, x) in enumerate(MTLX.items()):
         p = f"{d}/material{q}.usda"; open(p, "w").write(USD % x); rc, log = run.adobe(a.adobe, p, p[:-5] + ".glb")
         add(n, "Adobe USD to glTF, picture", True, read_gltf.read(p[:-5] + ".glb", ["0"])["frames"]["0"]["objects"][0]["faces"][0]["mat"]["base_tex"], log)
+    for q, (n, c) in enumerate((("OpenPBR glow colour black, strength 0", "0, 0, 0"), ("OpenPBR glow colour white, strength 0", "1, 1, 1"))):
+        p = f"{d}/glow{q}.usda"; open(p, "w").write((USD % (X, NODE % ("ND_open_pbr_surface_surfaceshader", f"color3f inputs:emission_color = ({c})\n      float inputs:emission_luminance = 0"))).replace("token outputs:surface.connect = </r/mat/p.outputs:surface>", "")); rc, log = run.adobe(a.adobe, p, p[:-5] + ".glb")
+        add(n, "Adobe USD to glTF, glow", [0.0] * 3, [float(v) for v in read_gltf.read(p[:-5] + ".glb", ["0"])["frames"]["0"]["objects"][0]["faces"][0]["mat"]["emission"]], log)
     for n, c in (("light with colour white", dict(color=[1, 1, 1])), ("light with no colour given", {})):
         p = f"{d}/light{len(c)}.gltf"; json.dump(dict(asset=dict(version="2.0"), extensionsUsed=["KHR_lights_punctual"], extensions=dict(KHR_lights_punctual=dict(lights=[dict(type="point", intensity=10, **c)])), scene=0, scenes=[dict(nodes=[0])], nodes=[dict(name="l", extensions=dict(KHR_lights_punctual=dict(light=0)))]), open(p, "w"))
         rc, log = run.adobe(a.adobe, p, p[:-5] + ".usdc"); add(n, "Adobe glTF to USD, light colour", [1.0] * 3, [round(float(v), 3) for v in read_usd.read(p[:-5] + ".usdc", ["0"])["frames"]["0"]["lights"][0]["color"]], log)
@@ -94,6 +97,6 @@ if __name__ == "__main__":
     for n, m, want in (("half covered by alpha", dict(alphaMode="BLEND", pbrMetallicRoughness=dict(baseColorFactor=[1, 1, 1, .5])), .5), ("clear glass by transmission", dict(extensions=dict(KHR_materials_transmission=dict(transmissionFactor=1))), 1.0)):
         p = f"{d}/glass{int(want == 1)}.gltf"; json.dump(dict(asset=dict(version="2.0"), extensionsUsed=["KHR_materials_transmission"], scene=0, scenes=[dict(nodes=[0])], nodes=[dict(name="g", mesh=0)], materials=[m], meshes=[dict(primitives=[dict(attributes=dict(POSITION=0), material=0)])],
             buffers=[dict(byteLength=36, uri="data:application/octet-stream;base64," + tri)], bufferViews=[dict(buffer=0, byteLength=36)], accessors=[dict(bufferView=0, componentType=5126, count=3, type="VEC3", min=[0, 0, 0], max=[1, 1, 0])]), open(p, "w"))
-        rc, log = run.adobe(a.adobe, p, p[:-5] + ".usdc"); add(n, "Adobe glTF to USD, light let through by the preview surface", want, round(read_usd.read(p[:-5] + ".usdc", ["0"])["frames"]["0"]["objects"][0]["faces"][0]["mat"]["see"], 3), log)
+        rc, log = run.adobe(a.adobe, p, p[:-5] + ".usdc"); add(n, "Adobe glTF to USD, light let through by the preview surface", want, round(read_usd.read(p[:-5] + ".usdc", ["0"])["frames"]["0"]["objects"][0]["faces"][0]["mat"]["see_preview"], 3), log)
     with open(f"{d}/causes.csv", "w", newline="") as fh: w = csv.DictWriter(fh, rows[0].keys()); w.writeheader(); w.writerows(rows)
     for r in rows: print(r)

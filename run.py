@@ -78,7 +78,7 @@ def main():
         for i, f in enumerate(r["facts"]):
             c, b = common.check(ctrl, f), common.check(q, f)
             rows.append(dict(version=app, route="reference to " + app.split()[0], format=r["fmt"], profile="default", case=k, topic=r["topic"], fact=i, what=f["kind"] + ":" + str(f.get("key") or f.get("obj") or ""),
-                             control=c[0], file="", file_detail=c[1], back=b[0], back_detail=b[1], signals=" | ".join(signals(log))[:400] if rc == 0 else "", error="" if rc == 0 and made else last[:200], note=r["note"]))
+                             control=c[0], file="", file_detail=c[1], back=b[0], back_detail=b[1], signals=" | ".join(signals(log))[:4000] if rc == 0 else "", error="" if rc == 0 and made else last[:200], note=r["note"]))
     paths = [r["path"] for r in R.values()] + [q for app, _, q, _ in conv if app == ADOBE and os.path.exists(q)]
     for v, mode, k, d, fu in jobs:
         rc, log = fu.result()
@@ -88,7 +88,7 @@ def main():
             for i, f in enumerate(r["facts"]):
                 c = common.check(ctrl, f); b = common.check(back["back"], f)
                 rows.append(dict(version=v, route="reference to Blender", format=r["fmt"], profile="default", case=k, topic=r["topic"], fact=i, what=f["kind"] + ":" + str(f.get("key") or f.get("obj") or ""),
-                                 control=c[0], file="", file_detail=c[1], back=b[0], back_detail=b[1], signals=" | ".join(signals(back.get("log")))[:400], error=(back.get("error") or "")[:200], note=r["note"]))
+                                 control=c[0], file="", file_detail=c[1], back=b[0], back_detail=b[1], signals=" | ".join(signals(back.get("log")))[:4000], error=(back.get("error") or "")[:200], note=r["note"]))
             continue
         c = C.CASES[k]; js = os.path.join(d, k + ".json")
         if not os.path.exists(js): print("CRASH", v, k, log[-1500:]); continue
@@ -100,7 +100,7 @@ def main():
                 n = common.check(res["native"], f); q = ("unresolved", "unit differs by format") if f.get("native_only") else common.check(D, f)
                 b = ("unresolved", "clips are not read back") if f.get("clip") else common.check(r.get("back"), f)
                 rows.append(dict(version=v, route="Blender to file", format=fmt, profile=prof, case=k, topic=c["topic"], fact=i, what=f["kind"] + ":" + str(f.get("key") or f.get("obj") or "") + (f"@{f['clip']}" if f.get("clip") else ""),
-                                 control=n[0], file=q[0], file_detail=q[1], back=b[0], back_detail=b[1], signals=" | ".join(signals(r["log"]))[:400], error=(r["error"] or "")[:200], note=c["note"]))
+                                 control=n[0], file=q[0], file_detail=q[1], back=b[0], back_detail=b[1], signals=" | ".join(signals(r["log"]))[:4000], error=(r["error"] or "")[:200], note=c["note"]))
     with open(os.path.join(out, "facts.csv"), "w", newline="") as fh:
         w = csv.DictWriter(fh, rows[0].keys()); w.writeheader(); w.writerows(rows)
     val = validate(paths)

@@ -153,6 +153,7 @@ def check(dump, fact):
         if not objs:
             return "lost", "object absent"
         n = len({o["data"] for o in objs})
+        if len(objs) == 1 and fact.get("of", 2) > 1: return "lost", "one placement is left, so nothing is shared"
         return ("preserved" if n == exp else "lost"), f"{len(objs)} placements of {n} meshes, expected {exp}"
     if kind == "placements":
         n = len([o for o in pick(f0, obj) if o["visible"]])
