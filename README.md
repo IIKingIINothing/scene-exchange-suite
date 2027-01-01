@@ -1,6 +1,8 @@
-# Scene Exchange Suite (release candidate 0.6)
+# Scene Exchange Suite (release candidate 0.7)
 
 Small 3D scenes with answers known in advance, used to find out what a glTF or OpenUSD conversion loses, changes or keeps.
+
+**Correction in 0.7:** earlier releases said that three export options repair all 37 Blender models that we tested. Five still lose something, and a sixth looks different. Materials that mix several shaders, such as leaves, grass and glass, need a look after every export. REPORT.md says how the mistake happened.
 
 Most existing tests compare a new export with an older export. This suite compares it with values written by hand or worked out from plain maths, so a long standing fault shows up too.
 
@@ -51,6 +53,7 @@ The plugins are free under the Apache 2.0 licence and are not part of this packa
     python real/causes_rotation.py list.csv --blender /path/to/blender   # why three rotations differ between keys
     python real/glow.py list.csv out_real out_glow          # which files gain a glow, material by material
     python real/options.py list.csv out_options --blender /path/to/blender   # each export option alone and combined
+    python real/render_check.py list.csv out_renders --blender /path/to/blender   # source and glTF copy as pictures, needs Pillow
 
 Clone [glTF-Sample-Assets](https://github.com/KhronosGroup/glTF-Sample-Assets) at `6927e3f7` and the [USD Working Group assets](https://github.com/usd-wg/assets) at `091bb5c6` for the same files. The main run takes 19 to 24 minutes on four cores. `make_list.py` now lists one file more than the 287 in the results, Khronos' test of non-English file names, which was left out of the counted run and passes in both applications. The files themselves are not in this package. Each keeps its own licence, listed with its credit in `results/real_files.csv`.
 
@@ -60,7 +63,7 @@ Clone [glTF-Sample-Assets](https://github.com/KhronosGroup/glTF-Sample-Assets) a
 
 ## Limits
 
-Two applications so far, both on Linux. Scenes are chosen to probe single features, so their counts say nothing about how often a loss happens in real work. The public files give rates for three collections only. Light strength in the file itself is not judged with known answers, only after a full round trip. In public files, brightness is compared with the brightest light of the same type. Custom properties of Blender files are not judged. All three readers rest partly on OpenUSD or Blender code, so a fault shared with those libraries would not show.
+Two applications so far, both on Linux. Scenes are chosen to probe single features, so their counts say nothing about how often a loss happens in real work. The public files give rates for three collections only. Light strength in the file itself is not judged with known answers, only after a full round trip. The comparison reads values, so a look at a picture of both sides is still worth it: that is how the mistake in 0.6 came out. In public files, brightness is compared with the brightest light of the same type. Custom properties of Blender files are not judged. All three readers rest partly on OpenUSD or Blender code, so a fault shared with those libraries would not show.
 
 ## Licence
 

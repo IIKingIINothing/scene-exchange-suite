@@ -4,9 +4,9 @@ import math
 import numpy as np
 from scipy.optimize import linear_sum_assignment
 from scipy.spatial import cKDTree
-KEYS = ("base", "alpha", "metallic", "roughness", "emission")
+KEYS = ("base", "alpha", "metallic", "roughness", "emission", "translucent")
 PIC = dict(roughness="rough_tex", metallic="metal_tex", emission="emit_tex", alpha="alpha_tex"); PICS = ("base_tex", "normal_tex", *PIC.values())
-NAMES = dict(base_tex="picture", rough_tex="roughness picture", metal_tex="metallic picture", emit_tex="emission picture", alpha_tex="alpha picture", normal_tex="normal picture")
+NAMES = dict(base_tex="picture", rough_tex="roughness picture", metal_tex="metallic picture", emit_tex="emission picture", alpha_tex="alpha picture", normal_tex="normal picture", translucent="light through leaves")
 PREVIEW = "preview surface alone: see through"      # told apart from a loss: the file holds the glass in its richer material, and a program that reads the preview surface alone shows none
 
 
@@ -59,9 +59,16 @@ def named(x):
 def num(x): return isinstance(x, (int, float, bool)) or (isinstance(x, (list, tuple)) and all(isinstance(q, (int, float)) for q in x))
 
 
+def unread(m, k):
+    """Does the source hold something here that the reader could not work out? Such a corner counts as not judged, and never as absent."""
+    if not m or m.get("implicit") or m.get("unlit") and k not in ("base", "alpha", "base_tex", "alpha_tex"): return False
+    return isinstance(m.get(k), str) or m.get(k) is None and (k in PICS and k in m or k != "translucent" and set(m) <= {"name", "base"} and isinstance(m.get("base"), str))
+
+
 def look(m, k, mixed):
     """One material value. When either side is a USD preview surface, what counts for alpha is how much light goes straight through."""
     if m is None: return "absent"
+    if k == "translucent": return m.get(k, m.get("diffuse_transmission", 0.0 if not isinstance(m.get("base"), str) or "see" in m else None))      # only a Blender scene asks for it here; a file without the extension has none
     return m.get("see") if k == "alpha" and mixed else m.get(k)
 
 
@@ -75,7 +82,7 @@ def materials(a, ix, hit, keys=KEYS + PICS, only=None):
     out = {}
     def held(m, k): return m and not m.get("implicit") and m.get(k) is not None and num(m[k]) and not (m.get("unlit") and k in ("metallic", "roughness", "emission", "rough_tex", "metal_tex", "emit_tex", "normal_tex")) and not (k in PICS and not m[k])      # an unlit material shows its base colour alone; only a corner that has a picture can lose it
     for k in keys:
-        v = []; ex = ""; total = sum(bool(held(a["F"][i][0].get("mat"), k)) and (only is None or only(i, k)) for i in ix)
+        v = []; ex = ""; total = sum(bool(held(a["F"][i][0].get("mat"), k) or unread(a["F"][i][0].get("mat"), k)) and (only is None or only(i, k)) for i in ix)
         for f, i, C, n in hit:
             m = f.get("mat")
             if not held(m, k) or only is not None and not only(n, k): continue
@@ -92,6 +99,7 @@ def materials(a, ix, hit, keys=KEYS + PICS, only=None):
             v.append(t); h = [q for q in g if num(q)]
             if not t and not ex: ex = f", e.g. {'share of light let through ' if k == 'alpha' and mixed else ''}{np.round(np.asarray(look(m, k, mixed), float), 3).tolist()} became {np.round(np.asarray(h[0], float), 3).tolist() if h else 'no material'}"
         if v: out[k] = judge(v, ex, total)
+        elif only is None and any(unread(a["F"][i][0].get("mat"), k) for i in ix): out[k] = ("unresolved", "the reader cannot follow this material")
     return out
 
 
@@ -190,7 +198,7 @@ def compare(S, R, times, subdiv=False, skip=()):
 
 def best(truths, R, times, **kw):
     """A Blender file has two readings, as shown in the viewport and as rendered. The export is judged by the one it follows more closely."""
-    return min((compare(S, R, times, **kw) for S in truths), key=lambda c: sum(v[0] in ("changed", "lost") for v in c.values()))
+    return min((compare(S, R, times, **kw) for S in truths), key=lambda c: (c.get("shape", ("",))[0] in ("changed", "lost"), sum(v[0] in ("changed", "lost") for v in c.values())))      # the shape first: a reading whose parts lie elsewhere leaves little to judge, and would win by silence
 
 
 def control(S, times, **kw):

@@ -13,36 +13,68 @@ def picture(im):
 def jpeg(im): return im.packed_file.data[:2] == b"\xff\xd8" if im.packed_file else im.filepath.lower().endswith((".jpg", ".jpeg"))
 
 
-def _const(sock, sub=None):
-    """Follow a socket to constants. Returns (value, texture node or None) or 'unresolved: ...'."""
+def _const(sock, sub=()):
+    """Follow a socket to constants. Returns (value, texture node or None) or 'unresolved: ...'. sub: the group nodes we are inside of, outermost first."""
     if not sock.is_linked:
         v = sock.default_value
         return ([float(x) for x in v][:3] if hasattr(v, "__len__") else float(v)), None
     n = sock.links[0].from_node; o = sock.links[0].from_socket
     if n.type == "TEX_IMAGE": return [1.0, 1.0, 1.0], n
-    if n.type == "REROUTE": return _const(n.inputs[0])
+    if n.type == "REROUTE": return _const(n.inputs[0], sub)
+    if n.type == "GROUP_INPUT" and sub: return _const(next(x for x in sub[-1].inputs if x.identifier == o.identifier), sub[:-1])
     if n.type == "VERTEX_COLOR" and o.name == "Color": return [1.0, 1.0, 1.0], None      # colours stored on the mesh are judged on their own
     if n.type == "RGB": return [float(x) for x in n.outputs[0].default_value][:3], None
     if n.type == "VALUE": return float(n.outputs[0].default_value), None
     if n.type == "SEPARATE_COLOR":
-        v = _const(n.inputs[0]); return v if isinstance(v, str) else "unresolved: colour model" if n.mode != "RGB" else (v[0][[x.name for x in n.outputs].index(o.name)] if hasattr(v[0], "__len__") else v[0], v[1])
+        v = _const(n.inputs[0], sub); return v if isinstance(v, str) else "unresolved: colour model" if n.mode != "RGB" else (v[0][[x.name for x in n.outputs].index(o.name)] if hasattr(v[0], "__len__") else v[0], v[1])
     if n.type == "MIX" and n.data_type == "RGBA":
         s = {x.identifier: x for x in n.inputs}; f = s["Factor_Float"]
-        a, b = _const(s["A_Color"]), _const(s["B_Color"])
-        if isinstance(a, str) or isinstance(b, str) or f.is_linked: return "unresolved: mix"
-        k = f.default_value
+        a, b, k = _const(s["A_Color"], sub), _const(s["B_Color"], sub), _const(f, sub)
+        if isinstance(a, str) or isinstance(b, str) or isinstance(k, str) or k[1]: return "unresolved: mix"
+        k = float(np.mean(k[0]))
         if n.blend_type == "MULTIPLY": return [x * (1 - k + k * y) for x, y in zip(a[0], b[0])], a[1] or b[1]
         if n.blend_type == "MIX" and not (a[1] or b[1]): return [x * (1 - k) + k * y for x, y in zip(a[0], b[0])], None
     if n.type == "MATH" and n.operation in ("MULTIPLY", "SUBTRACT", "ADD"):
-        a, b = _const(n.inputs[0]), _const(n.inputs[1])
+        a, b = _const(n.inputs[0], sub), _const(n.inputs[1], sub)
         if isinstance(a, str) or isinstance(b, str): return "unresolved: math"
         f = {"MULTIPLY": lambda x, y: x * y, "SUBTRACT": lambda x, y: x - y, "ADD": lambda x, y: x + y}[n.operation]
         x, y = (np.mean(a[0]), np.mean(b[0])); return float(f(x, y)), a[1] or b[1]
     if n.type == "VECT_MATH" and n.operation in ("MULTIPLY", "MULTIPLY_ADD"):
-        v = [_const(x) for x in n.inputs[:3 if n.operation == "MULTIPLY_ADD" else 2]]
+        v = [_const(x, sub) for x in n.inputs[:3 if n.operation == "MULTIPLY_ADD" else 2]]
         if any(isinstance(x, str) for x in v) or (len(v) == 3 and any(v[2][0])): return "unresolved: vector math"
         return [x * y for x, y in zip(v[0][0], v[1][0])], v[0][1] or v[1][1]
     return "unresolved: node " + n.type
+
+
+def pictured(sock, sub=()):
+    """Is there a picture behind nodes that only change its colours? For a value that _const cannot work out."""
+    if not sock.is_linked: return False
+    n, o = sock.links[0].from_node, sock.links[0].from_socket
+    if n.type == "TEX_IMAGE": return picture(n.image)
+    if n.type == "GROUP_INPUT" and sub: return pictured(next(x for x in sub[-1].inputs if x.identifier == o.identifier), sub[:-1])
+    if n.type in ("REROUTE", "HUE_SAT", "CURVE_RGB", "BRIGHTCONTRAST", "GAMMA", "INVERT", "MIX"): return any(pictured(x, sub) for x in n.inputs if x.type in ("RGBA", "SHADER") or n.type == "REROUTE")
+    return False
+
+
+def shaders(ma):
+    """Every shader that reaches the output: (node, group nodes it sits in, its share, whether a picture drives the share). A share that cannot be worked out is None."""
+    out = ma.node_tree.get_output_node("ALL") if ma.node_tree else None; L = []
+    def walk(s, sub, w, pic):
+        if not s.is_linked: return
+        n, o = s.links[0].from_node, s.links[0].from_socket
+        if n.type == "REROUTE": walk(n.inputs[0], sub, w, pic)
+        elif n.type == "GROUP_INPUT" and sub: walk(next(x for x in sub[-1].inputs if x.identifier == o.identifier), sub[:-1], w, pic)
+        elif n.type == "GROUP" and n.node_tree:
+            e = next((x for x in n.node_tree.nodes if x.type == "GROUP_OUTPUT" and x.is_active_output), None)
+            if e: walk(next(x for x in e.inputs if x.identifier == o.identifier), (*sub, n), w, pic)
+        elif n.type == "ADD_SHADER":
+            for x in n.inputs: walk(x, sub, w, pic)
+        elif n.type == "MIX_SHADER":
+            f = _const(n.inputs[0], sub); k = None if isinstance(f, str) else float(np.mean(f[0])); p = isinstance(f, str) or f[1] is not None
+            walk(n.inputs[1], sub, None if k is None or w is None else w * (1 - k), pic or p); walk(n.inputs[2], sub, None if k is None or w is None else w * k, pic or p)      # a picture leaves its factor
+        else: L.append((n, sub, w, pic))
+    if out is not None: walk(out.inputs["Surface"], (), 1.0, False)
+    return L
 
 
 PIC = dict(roughness="rough_tex", metallic="metal_tex", alpha="alpha_tex")
@@ -75,27 +107,36 @@ def unlit(ma):
 
 def material(ma):
     if ma is None: return None
-    A = [n for n in ma.node_tree.nodes if n.type == "BSDF_PRINCIPLED"] if ma.node_tree else []; b = A[0] if A else None
-    if len(A) > 1:                                          # several: only the one that feeds the output counts
-        e = ma.node_tree.get_output_node("ALL"); s = e.inputs["Surface"] if e else None
-        while s is not None and s.is_linked and s.links[0].from_node.type == "REROUTE": s = s.links[0].from_node.inputs[0]
-        b = s.links[0].from_node if s is not None and s.is_linked else None
-        if b is None or b.type != "BSDF_PRINCIPLED": return dict(name=ma.name, base="unresolved: several Principled nodes")
-    if b is None: return unlit(ma) or dict(name=ma.name, base="unresolved: no Principled node")
+    L = shaders(ma); A = list({x[0].as_pointer(): x[:2] for x in L if x[0].type == "BSDF_PRINCIPLED"}.values())
+    if not L and ma.node_tree: A = [(n, ()) for n in ma.node_tree.nodes if n.type == "BSDF_PRINCIPLED"][:1]
+    if len(A) > 1: return dict(name=ma.name, base="unresolved: several Principled nodes")
+    if not A: return unlit(ma) or dict(name=ma.name, base="unresolved: no Principled node")
+    b, sub = A[0]; rest = sorted({x[0].type for x in L} - {"BSDF_PRINCIPLED", "BSDF_TRANSPARENT", "BSDF_TRANSLUCENT"})
+    if rest: return dict(name=ma.name, base="unresolved: mixed with " + " ".join(rest))
     I = b.inputs; r = dict(name=ma.name, double_sided=not ma.use_backface_culling)
     for k, s in (("base", "Base Color"), ("alpha", "Alpha"), ("metallic", "Metallic"), ("roughness", "Roughness"), ("ior", "IOR"),
                  ("transmission", "Transmission Weight"), ("coat", "Coat Weight"), ("coat_rough", "Coat Roughness")):
-        v = _const(I[s]); r[k] = v if isinstance(v, str) else v[0]
+        v = _const(I[s], sub); r[k] = v if isinstance(v, str) else v[0]
         if k == "base": tex = None if isinstance(v, str) else v[1]
         if k == "transmission": r["trans_tex"] = seen(v)
         if k in PIC: r[PIC[k]] = seen(v, k == "alpha")
         if k in PIC and r[PIC[k]] is False and v[1] is not None and not picture(v[1].image): r[k] = "unresolved: its picture is missing"
-    s = I["Normal"]; n = s.links[0].from_node if s.is_linked else None; r["normal_tex"] = False if n is None else seen(_const(n.inputs["Color"])) if n.type == "NORMAL_MAP" else None
-    e, st = _const(I["Emission Color"]), _const(I["Emission Strength"])
+    s = I["Normal"]
+    while s.is_linked and s.links[0].from_node.type == "REROUTE": s = s.links[0].from_node.inputs[0]
+    n = s.links[0].from_node if s.is_linked else None; r["normal_tex"] = False if n is None else seen(_const(n.inputs["Color"], sub)) if n.type == "NORMAL_MAP" else None
+    e, st = _const(I["Emission Color"], sub), _const(I["Emission Strength"], sub)
     r["emission"] = e if isinstance(e, str) else st if isinstance(st, str) else [x * st[0] for x in e[0]]
     r["emit_tex"] = False if not isinstance(st, str) and st[1] is None and st[0] == 0 else seen(e)
-    r["base_tex"] = picture(tex.image) if tex is not None else ("TEX_" in r["base"] or None) if isinstance(r["base"], str) else False      # None: not known
+    r["base_tex"] = picture(tex.image) if tex is not None else ("TEX_" in r["base"] or pictured(I["Base Color"], sub) or None) if isinstance(r["base"], str) else False      # None: not known
     r["see"] = "unresolved: see through" if isinstance(r["alpha"], str) or isinstance(r["transmission"], str) else 1 - float(np.mean(r["alpha"])) * (1 - float(np.mean(r["transmission"])))      # a picture leaves its factor, once per channel
+    T, S = ([x for x in L if x[0].type == t] for t in ("BSDF_TRANSPARENT", "BSDF_TRANSLUCENT"))
+    if T:                                                   # a transparent shader beside the main one: a second way to write opacity
+        w = [None if x[2] is None else x[2] * float(np.mean(_const(x[0].inputs["Color"], x[1])[0])) if not isinstance(_const(x[0].inputs["Color"], x[1]), str) else None for x in T]; t = None if None in w else min(1.0, sum(w))
+        if any(x[3] for x in T): r["alpha_tex"] = True if all(x[2] == 0 for x in T if x[3]) else None; r["alpha"] = r["alpha"] if t == 0 else "unresolved: a picture turned round"
+        elif t is None: r["alpha"] = r["see"] = "unresolved: mixed shaders"
+        elif sum(x[2] or 0 for x in L) > 1.001: r.update(alpha=1 - t, see=1.0 if t == 1 else "unresolved: added shaders", mixed=True)      # added, the surface lies on top of all that is behind it
+        elif not isinstance(r["alpha"], str): r["alpha"] = float(np.mean(r["alpha"])) * (1 - t); r["see"] = r["see"] if isinstance(r["see"], str) else 1 - (1 - r["see"]) * (1 - t)
+    if S: r["translucent"] = "unresolved: mixed shaders" if None in [x[2] for x in S] else sum(x[2] for x in S) or "unresolved: a picture turned round"
     if tex is not None:
         uv, xf = None, []; s = tex.inputs["Vector"]
         while s.is_linked:
