@@ -1,6 +1,27 @@
 # What glTF and USD conversion loses without saying so
 
-December 31, 2026, release candidate 0.6. Blender 5.2.6 LTS and 5.3.1 for Linux, OpenUSD 26.11, Khronos glTF validator 2.0.0-dev.3.10, Adobe USD-Fileformat-plugins 2026.12 (commit 58ef483) on OpenUSD 25.11. The counted run and its summary ran in Claude Science in the cloud. Scene writing, single fault checks and the short reproductions ran in the same container's shell, outside Claude Science.
+January 1, 2027, release candidate 0.7. Blender 5.2.6 LTS and 5.3.1 for Linux, OpenUSD 26.11, Khronos glTF validator 2.0.0-dev.3.10, Adobe USD-Fileformat-plugins 2026.12 (commit 58ef483) on OpenUSD 25.11. The counted run and its summary ran in Claude Science in the cloud. Scene writing, single fault checks and the short reproductions ran in the same container's shell, outside Claude Science.
+
+## What changed in release candidate 0.7: a correction
+
+**Releases up to 0.6 said that three export options leave none of the 37 Blender models with a loss in glTF. That was wrong.** Five still lose something with all three options on, and a sixth looks different in a picture. All six build a material from several shaders. Every one is a plant, grass or glass.
+
+The mistake was ours. We found it by rendering each model beside its copy, which the earlier releases never did.
+
+* **Mixed shaders were not read.** The Blender reader took the main shader of a material and ignored what is mixed into it, such as a transparent shader that cuts out a blade of grass or a translucent one that lets light through a leaf. It follows both now, and goes into node groups.
+* **Corners that the reader could not follow were left out before the coverage rule.** A verdict needs at least half of the sampled corners. Materials that we could not read were missing from that count, so the grass passed on 10 of 1,500 corners. They count as not judged now.
+* **A USD material with no surface at all** was marked as unreadable. It counts as lost now.
+* **Of a Blender file's two readings**, as shown on screen and as rendered, the one with the right shape is used. The older rule could pick a reading that says little.
+
+| Blender models with a loss, of 37 | Release 0.6 | Release 0.7 |
+|---|---:|---:|
+| glTF, default settings | 18 | 19 |
+| glTF, preserving options on | 5 | 9 |
+| glTF, Apply Modifiers, Visible Objects and Rest Position Armature off | 0 | 5, and a sixth by its picture |
+| USD, default settings | 2 | 7 |
+| USD, preserving options on | 1 | 6 |
+
+All 1,468 verdicts on known answers are the same, and so is every other rate in the public files. Each correction has a test that fails on the old code. New scripts: `repro/mixed_shaders.py` checks the Blender reader on one square wired in six ways and shows both faults on 5.2.6 and 5.3.1, and `real/render_check.py` makes the pictures (`results/renders_public.csv`).
 
 ## What changed in release candidate 0.6
 
@@ -106,10 +127,10 @@ The scripts in `real/` took 287 public files through both applications: 40 Poly 
 
 | Route | Files with a loss | 95% interval |
 |---|---:|---:|
-| Blender to glTF, default settings, Poly Haven | 18 of 37 | 33 to 64% |
-| Blender to glTF, preserving options on | 5 of 37 | 6 to 28% |
-| Blender to USD, default settings | 2 of 37 | 1 to 18% |
-| Blender to USD, preserving options on | 1 of 37 | 0 to 14% |
+| Blender to glTF, default settings, Poly Haven | 19 of 37 | 36 to 67% |
+| Blender to glTF, preserving options on | 9 of 37 | 13 to 40% |
+| Blender to USD, default settings | 7 of 37 | 9 to 34% |
+| Blender to USD, preserving options on | 6 of 37 | 8 to 31% |
 | glTF into Blender, ordinary objects | 0 of 78 | 0 to 5% |
 | glTF into Blender, feature tests | 5 of 88 | 2 to 13% |
 | USD into Blender | 1 of 49 | 0 to 11% |
@@ -121,7 +142,7 @@ The scripts in `real/` took 287 public files through both applications: 40 Poly 
 
 The intervals treat files as independent. Many are related, so the true uncertainty is wider. Blender also refused two feature tests that require an extension for hidden nodes, with a clear message. Those are not counted as losses.
 
-A few causes explain most of it. `real/causes.py` shows all but the last in files of a few triangles, each with a control. `real/options.py` exported every Blender file again with each option alone and combined (`results/options.csv`). `real/causes_public.py` converted the Poly Haven USD files again without MaterialX (`results/causes_public.csv`).
+A few causes explain most of it. `real/causes.py` and, for the shaders, `repro/mixed_shaders.py` show all but simple subdivision in files of a few triangles, each with a control. `real/options.py` exported every Blender file again with each option alone and combined (`results/options.csv`). `real/causes_public.py` converted the Poly Haven USD files again without MaterialX (`results/causes_public.csv`).
 
 * **Pictures dropped by the Adobe plugins, 36 files, two causes.** Base colour and normal pictures go in all 36, roughness in 31, metallic in 23 and opacity in four. The Poly Haven USD files hold a MaterialX material beside a preview surface, and the plugins read the MaterialX one. In 19 files it is a kind they do not support (Standard Surface or a plain MaterialX surface), and the picture is lost with no message. In 17 it is OpenPBR, which they do support, with the base colour behind an `ND_convert_color4_color3` node that they do not follow; the picture is lost with a warning and the colour comes out black. They do not fall back to the preview surface in either case. With MaterialX removed, 31 of the 36 came through with pictures and placement. The other five raise an error over a roughness picture that is missing from the published package, and the file left behind holds the base colour pictures. A separate check of all 40 models, without the size limit, found 22 with an unsupported surface, 17 with OpenPBR and one with no preview surface.
 * **White glow, 16 files.** One is a laptop screen with too few corners for the sampled comparison, which counts 15. OpenPBR holds a colour of emission and a strength. These files set the strength to zero. The plugins write the colour to glTF and leave the strength out, so the material glows at full strength. No message mentions it.
@@ -132,18 +153,22 @@ A few causes explain most of it. `real/causes.py` shows all but the last in file
 * **A shape key held without animation is dropped from USD, 1 file.** Turning Animation on fixes it.
 * **Simple subdivision is not supported by Blender's USD exporter, 1 file.** Blender says so. USD itself has a bilinear scheme.
 
-Turned on alone in all 37 models, Apply Modifiers leaves 5 affected, Visible Objects 15 and Rest Position Armature off 17. All three together leave none, and none of them harmed a model that was sound before. These are still objects. With animated characters, Apply Modifiers drops the shape keys of a part that also has a modifier that builds geometry.
+* **Shaders mixed into the main one are dropped by both of Blender's exporters, 6 files.** Many plants are built this way. A Transparent shader mixed in cuts out the leaf or the blade, and a Translucent one lets light shine through. The exporter keeps the main shader alone. The cut out shape is lost in four files and the light in five. glTF has a place for the first, its alpha channel, and the exporter leaves it empty. For the second there is an optional extension, `KHR_materials_diffuse_transmission`, which Blender does not write. The sixth file is the glass of a lantern, which our comparison leaves unresolved and the picture shows. No message names the loss in any of them. What helps: put the opacity picture into the Alpha input of the Principled shader.
+* **A main shader inside a node group leaves the USD file with no surface, 2 files.** The grass and the shrub arrive with no material, and Blender says nothing. Take the shader out of the group first. glTF export follows the group.
+
+Turned on alone in all 37 models, Apply Modifiers leaves 9 affected, Visible Objects 17 and Rest Position Armature off 18, of 19 at the defaults. All three together leave 5: anthurium_botany_01, grass_bermuda_01, potted_plant_01, potted_plant_02 and shrub_04, all from mixed shaders. None of the options harmed a model that was sound before. These are still objects. With animated characters, Apply Modifiers drops the shape keys of a part that also has a modifier that builds geometry.
 
 **Glass in the common material alone, 20 files.** From glTF to USD, the plugins keep glass in OpenPBR and write an opacity of 1 in the preview surface, which has no input made for it. The table counts these as kept. A program that reads the preview surface alone shows solid objects.
 
-On return trips, 200 values were wrong in the Adobe middle files and four looked right at the end, all of which started as glTF. In Blender it was none of six.
+On return trips, 199 values were wrong in the Adobe middle files and four looked right at the end, all of which started as glTF. In Blender it was none of six.
 
 ## How far to trust it
 
-* Public files are judged against our own reader. Blender's importer serves as a second opinion on 206 values that the plugins changed. It agreed on all 174 from Poly Haven, whose files Blender wrote, and on 27 of the 32 others.
+* Public files are judged against our own reader. Blender's importer serves as a second opinion on 205 values that the plugins changed. It agreed on all 173 from Poly Haven, whose files Blender wrote, and on 27 of the 32 others.
 * The public collections are no sample of all work. Poly Haven's glTF and USD files were written by Blender, which may favour Blender's importer.
-* The counted public table joins three passes of the final readers over the files: Blender, the Adobe plugins, and 42 files again after one last small fix. The 1021 Adobe values that ran twice agree in full.
-* Tangents, clearcoat, sheen, points, lines, occlusion, colour spaces, picture contents and renders are not compared in public files. A number that an application moves into a new picture is left unresolved. The brightness of a scene's only light of its type always passes. Custom properties of Blender files, and motion in files with several clips, are left out.
+* The counted public table is one pass of the 0.7 readers over all 287 files, with the largest, which is over the size limit, run alone for lack of memory. Outside the corrected materials it agrees with release 0.6 in every verdict. Eight verdicts on two USD files, a lantern and StandardShaderBall, became unresolved because too few of their corners can be read.
+* Tangents, clearcoat, sheen, points, lines, occlusion, colour spaces and picture contents are not compared in public files. Light shining through a surface is judged for Blender files only. Renders are compared for the 37 Blender models and their glTF files, in Blender alone. They show that something differs and cannot say what. A number that an application moves into a new picture is left unresolved. The brightness of a scene's only light of its type always passes. Custom properties of Blender files, and motion in files with several clips, are left out.
+* **Pictures as a second opinion.** With the three options on, 33 of the 37 models look the same after export: fewer than 0.5% of the pixels differ by more than a tenth of full brightness. potted_plant_02, grass_bermuda_01, potted_plant_01 and lantern_chandelier_01 differ in 1.9 to 3.7%. The anthurium and the shrub lose values and look nearly the same from this camera. Blender reads the glTF back for the picture, so a fault of its importer could show too.
 * The readers use none of the exporters or importers under test. They do rest on the OpenUSD library and on Blender's own evaluation of a scene, so a fault inside those would not show.
 * The suite holds 101 scenes: 54 built in Blender and 47 files written by hand. Every control passes, so each expected value matches Blender's own scene or the hand written file as read by a separate reader.
 * The controls caught mistakes of mine in four scenes and several in the readers. All were fixed before the counted run.

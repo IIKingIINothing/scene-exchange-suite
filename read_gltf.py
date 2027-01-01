@@ -122,7 +122,7 @@ def material(g, i, extra):
              coat_rough=e.get("KHR_materials_clearcoat", {}).get("clearcoatRoughnessFactor", 0.0),
              double_sided=m.get("doubleSided", False), base_tex=g.picture(tex), alpha_tex=at,
              rough_tex=mr and p.get("roughnessFactor", 1.0) > 0, metal_tex=mr and p.get("metallicFactor", 1.0) > 0, emit_tex=g.picture(m.get("emissiveTexture")) and max(m.get("emissiveFactor", [0, 0, 0])) > 0,       # a factor of 0 switches the picture off
-             normal_tex=g.picture(m.get("normalTexture")), unlit="KHR_materials_unlit" in e)
+             normal_tex=g.picture(m.get("normalTexture")), unlit="KHR_materials_unlit" in e, **({"diffuse_transmission": e["KHR_materials_diffuse_transmission"].get("diffuseTransmissionFactor", 0.0)} if "KHR_materials_diffuse_transmission" in e else {}))
     if "metallicRoughnessTexture" in p and not mr: r["roughness"] = r["metallic"] = "unresolved: its picture is missing"
     if "emissiveTexture" in m and not g.picture(m["emissiveTexture"]): r["emission"] = "unresolved: its picture is missing"
     tr = r["transmission"]; r["see"] = "unresolved: scattering inside" if tr and "KHR_materials_scatter" in e else "unresolved: textured transmission" if "transmissionTexture" in e.get("KHR_materials_transmission", {}) else 1 - r["alpha"] * (1 - tr)      # how much light goes straight through, whichever way it is written

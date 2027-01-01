@@ -361,3 +361,31 @@ def test_findings_must_be_complete_and_current(tmp_path, change, code):
     with open(tmp_path / "facts.csv", "w", newline="") as fh: w = csv.DictWriter(fh, rows[0].keys()); w.writeheader(); w.writerows(rows)
     p = subprocess.run([sys.executable, os.path.join(here, "summarize.py"), str(tmp_path)], capture_output=True, text=True); assert p.returncode == code, p.stdout[-800:] + p.stderr
     assert change != "repaired" or "u_cube" in p.stdout.split("NO LONGER SEEN")[1]
+
+
+# ------------------------------------------------- found by rendering both sides, release candidate 0.7
+def test_unreadable_materials_count_against_the_half():
+    lost = dict(name="grouped", base="unresolved: no Principled node")
+    f = lambda k: RC.compare(scene([tri(x, m()) for x in range(0, 2 * k, 2)] + [tri(x, lost) for x in range(2 * k, 20, 2)]), scene([tri(x, m()) for x in range(0, 20, 2)]), ["0"])["material base"][0]
+    assert f(6) == "preserved" and f(4) == "unresolved" and f(0) == "unresolved"
+
+
+def test_known_absence_is_still_no_picture():
+    r = RC.compare(scene([tri(0, m(base_tex=True)), tri(5, m()), tri(10, m()), tri(15, m())]), scene([tri(x, m(base_tex=x == 0)) for x in (0, 5, 10, 15)]), ["0"]); assert r["material picture"][0] == "preserved"
+
+
+def test_light_through_leaves_is_judged():
+    f = lambda q: RC.compare(scene([tri(0, m(translucent=.5))]), scene([tri(0, q)]), ["0"]).get("material light through leaves", ("none",))[0]
+    assert f(m()) == "lost" and f(m(diffuse_transmission=.5)) == "preserved" and f(dict(name="x", base="unresolved: no preview surface")) == "unresolved"
+    assert "material light through leaves" not in RC.compare(scene([tri(0, m())]), scene([tri(0, m(translucent=.5))]), ["0"])
+
+
+def test_material_with_no_surface_is_no_material():
+    from pxr import Usd, UsdGeom, UsdShade
+    s = Usd.Stage.CreateInMemory(); g = UsdGeom.Mesh.Define(s, "/M"); w = UsdShade.Material.Define(s, "/W"); UsdShade.MaterialBindingAPI.Apply(g.GetPrim()).Bind(w)
+    assert read_usd.material(g.GetPrim(), 0, False) is None
+
+
+def test_best_reading_is_the_one_whose_shape_agrees():
+    leaf = m(base_tex=True, alpha_tex=True); right, wrong, out = (scene([tri(x + d, q) for x in range(0, 40, 2)]) for d, q in ((0, leaf), (.3, leaf), (0, m(alpha_tex=False))))
+    for r in ([right, wrong], [wrong, right]): b = RC.best(r, out, ["0"]); assert b["shape"][0] == "preserved" and b["material picture"][0] == b["material alpha picture"][0] == "lost"

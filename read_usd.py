@@ -61,6 +61,7 @@ def material(prim, tc, double):
     m, rel = UsdShade.MaterialBindingAPI(prim).ComputeBoundMaterial()
     if not m: return None
     s = m.ComputeSurfaceSource()[0]
+    if not s and not any(o.HasConnectedSource() for o in m.GetSurfaceOutputs()): return None      # a material with no surface at all shows nothing of its own
     if not s or s.GetIdAttr().Get() != "UsdPreviewSurface":
         return dict(name=m.GetPrim().GetName(), base="unresolved: no preview surface")
     v = {}; tex = None; pic = {}

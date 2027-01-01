@@ -1931,7 +1931,6 @@ lantern_chandelier_01,usd,Poly Haven,Adobe,material emission,wrong,wrong,"97.4% 
 lantern_chandelier_01,usd,Poly Haven,Adobe,material metallic picture,wrong,wrong,"0.0% of 1461 sampled corners agree, e.g. 1.0 became 0.0","0.0% of 1461 sampled corners agree, e.g. 1.0 became 0.0"
 lantern_chandelier_01,usd,Poly Haven,Adobe,material normal picture,wrong,wrong,"0.0% of 1461 sampled corners agree, e.g. 1.0 became 0.0","0.0% of 1461 sampled corners agree, e.g. 1.0 became 0.0"
 lantern_chandelier_01,usd,Poly Haven,Adobe,material picture,wrong,wrong,"0.0% of 1461 sampled corners agree, e.g. 1.0 became 0.0","0.0% of 1461 sampled corners agree, e.g. 1.0 became 0.0"
-lantern_chandelier_01,usd,Poly Haven,Adobe,material roughness,wrong,wrong,"0.0% of 39 sampled corners agree, e.g. 0.166 became 0.5","0.0% of 39 sampled corners agree, e.g. 0.166 became 0.5"
 lantern_chandelier_01,usd,Poly Haven,Adobe,normals,right,right,100.0% of 1500 sampled corners agree,100.0% of 1500 sampled corners agree
 lantern_chandelier_01,usd,Poly Haven,Adobe,shape,right,right,"max error 2.5e-16 of the size, area x1.000","max error 9.7e-08 of the size, area x1.000"
 lantern_chandelier_01,usd,Poly Haven,Adobe,texture coordinates,right,right,100.0% of 1500 sampled corners agree,100.0% of 1500 sampled corners agree
@@ -2240,7 +2239,6 @@ StandardShaderBall,usd,USD Working Group,Adobe,cameras,right,right,1,1
 StandardShaderBall,usd,USD Working Group,Adobe,lights,wrong,wrong,type area became point; type area became point; type area became point; type area became point; type area became point,type area became point; type area became point; type area became point; type area became point; type area became point
 StandardShaderBall,usd,USD Working Group,Adobe,material alpha,right,right,100.0% of 421 sampled corners agree,100.0% of 421 sampled corners agree
 StandardShaderBall,usd,USD Working Group,Adobe,material base,right,right,100.0% of 296 sampled corners agree,100.0% of 296 sampled corners agree
-StandardShaderBall,usd,USD Working Group,Adobe,material emission,right,right,100.0% of 125 sampled corners agree,100.0% of 125 sampled corners agree
 StandardShaderBall,usd,USD Working Group,Adobe,material metallic,right,right,100.0% of 421 sampled corners agree,100.0% of 421 sampled corners agree
 StandardShaderBall,usd,USD Working Group,Adobe,material picture,wrong,wrong,"0.0% of 296 sampled corners agree, e.g. 1.0 became 0.0","0.0% of 296 sampled corners agree, e.g. 1.0 became 0.0"
 StandardShaderBall,usd,USD Working Group,Adobe,material roughness,wrong,wrong,"0.0% of 421 sampled corners agree, e.g. 1.0 became 0.0","0.0% of 421 sampled corners agree, e.g. 1.0 became 0.0"
@@ -4239,7 +4237,6 @@ lantern_chandelier_01,usd,Poly Haven,Blender,material metallic,right,right,100.0
 lantern_chandelier_01,usd,Poly Haven,Blender,material metallic picture,right,right,100.0% of 1461 sampled corners agree,100.0% of 1461 sampled corners agree
 lantern_chandelier_01,usd,Poly Haven,Blender,material normal picture,right,right,100.0% of 1461 sampled corners agree,100.0% of 1461 sampled corners agree
 lantern_chandelier_01,usd,Poly Haven,Blender,material picture,right,right,100.0% of 1461 sampled corners agree,100.0% of 1461 sampled corners agree
-lantern_chandelier_01,usd,Poly Haven,Blender,material roughness,right,right,100.0% of 39 sampled corners agree,100.0% of 39 sampled corners agree
 lantern_chandelier_01,usd,Poly Haven,Blender,normals,right,right,100.0% of 1500 sampled corners agree,100.0% of 1500 sampled corners agree
 lantern_chandelier_01,usd,Poly Haven,Blender,shape,right,right,"max error 1.3e-14 of the size, area x1.000","max error 0.0e+00 of the size, area x1.000"
 lantern_chandelier_01,usd,Poly Haven,Blender,texture coordinates,right,right,100.0% of 1500 sampled corners agree,100.0% of 1500 sampled corners agree
@@ -4610,7 +4607,6 @@ StandardShaderBall,usd,USD Working Group,Blender,cameras,right,right,1,1
 StandardShaderBall,usd,USD Working Group,Blender,lights,right,right,5,5
 StandardShaderBall,usd,USD Working Group,Blender,material alpha,right,right,100.0% of 421 sampled corners agree,100.0% of 421 sampled corners agree
 StandardShaderBall,usd,USD Working Group,Blender,material base,right,right,100.0% of 421 sampled corners agree,100.0% of 421 sampled corners agree
-StandardShaderBall,usd,USD Working Group,Blender,material emission,right,right,100.0% of 125 sampled corners agree,100.0% of 125 sampled corners agree
 StandardShaderBall,usd,USD Working Group,Blender,material metallic,right,right,100.0% of 421 sampled corners agree,100.0% of 421 sampled corners agree
 StandardShaderBall,usd,USD Working Group,Blender,material picture,right,right,100.0% of 296 sampled corners agree,100.0% of 296 sampled corners agree
 StandardShaderBall,usd,USD Working Group,Blender,material roughness,right,right,100.0% of 421 sampled corners agree,100.0% of 421 sampled corners agree
